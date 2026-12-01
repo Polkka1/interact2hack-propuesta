@@ -20,6 +20,7 @@
   --exito:#7CF29A; --exitoFondo:#0E2A18;
   --error:#FF7A7A; --errorFondo:#2E0F16;
   --aviso:#FFC145; --avisoFondo:#2B1F05;
+  --cajaNooby:#E4D6FF;
   --pixel:"Jersey 10", ui-monospace, monospace;
   --sora:"Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -79,8 +80,8 @@ ul.reglas b{color:var(--texto)}
 .minimos img{display:block;margin:0 auto 8px}
 
 /* Caja de Nooby (CajaNooby) */
-.caja-nooby{background:var(--profundo);border:2px solid var(--sobrePrimario);box-shadow:4px 4px 0 var(--primario);display:flex;align-items:center;justify-content:center;position:relative;image-rendering:pixelated}
-.caja-nooby img{width:80%;height:80%;object-fit:contain;image-rendering:pixelated}
+.caja-nooby{background:var(--cajaNooby);border:2px solid var(--sobrePrimario);box-shadow:4px 4px 0 var(--profundo);display:flex;align-items:center;justify-content:center;position:relative}
+.caja-nooby img{width:84%;height:84%;object-fit:contain}
 .caja-nooby .pend{display:none;font:400 16px/1.25 var(--pixel);letter-spacing:.06em;text-transform:uppercase;text-align:center;color:var(--texto);padding:8px}
 .caja-nooby.pendiente{background:repeating-linear-gradient(45deg,var(--profundo) 0 8px,#4E2499 8px 16px)}
 .caja-nooby.pendiente img{display:none}
@@ -278,15 +279,15 @@ footer{border-top:2px solid var(--borde);padding-block:32px 48px;color:var(--tex
       <h3>Nooby · la caja del personaje</h3>
       <div class="fila" style="align-items:flex-start;gap:20px">
         <div class="caja-nooby" style="width:168px;height:168px" data-nooby><img src="marca/nooby.png" alt="Nooby, la mascota de Interact2Hack"><span class="pend">Nooby<br>archivo pendiente<br>(PRD · A11)</span></div>
-        <div class="caja-nooby" style="width:96px;height:96px" data-nooby><img src="marca/nooby.png" alt=""><span class="pend">96 px<br>mínimo</span></div>
+        <div class="caja-nooby" style="width:96px;height:96px" data-nooby><img src="marca/nooby-fuego.png" alt="Nooby en llamas, segunda versión del cliente"><span class="pend">96 px<br>mínimo</span></div>
       </div>
       <ul class="reglas" style="margin-top:16px">
-        <li><b>Siempre dentro de su caja:</b> un cuadro <code>profundo</code> con borde tinta y sombra dura <code>primario</code>, como la vista previa de un personaje en un juego (referencia R2).</li>
-        <li><b>Estilo 8 bit</b>: chibi, contorno oscuro de un pixel, 2 o 3 tonos planos por color. Se escala por múltiplos enteros (×2, ×3…) para que el pixel no se deforme.</li>
+        <li><b>Siempre dentro de su caja:</b> un cuadro lavanda <code>cajaNooby</code> con borde tinta y sombra dura <code>profundo</code>, como la vista previa de un personaje en un juego (referencia R2). Es el único fondo claro de la app: Nooby es morado y sobre los morados del sistema se pierde.</li>
+        <li><b>Hoy, el arte original del cliente</b> (cuerpo entero y la versión en llamas). <b>Versión 8 bit (pendiente):</b> chibi, contorno oscuro de un pixel, 2 o 3 tonos planos por color, escalada por múltiplos enteros (×2, ×3…).</li>
         <li><b>Mínimo 96 px</b> y 16 px libres alrededor de la caja.</li>
-        <li><b>Dónde:</b> en el splash (168 px) y en los estados vacío, error y sin conexión (96 px). Nunca encima de información ni decorando tarjetas.</li>
+        <li><b>Dónde:</b> en el splash (168 px) y en los estados vacío y error (96 px; en llamas para el error). Nunca encima de información ni decorando tarjetas.</li>
       </ul>
-      <p class="nota">Hasta que llegue el archivo del cliente, la caja muestra el aviso de pendiente. Al copiar <code>marca/nooby.png</code>, aparece solo.</p>
+      <p class="nota">Las dos imágenes son capas de <code>ARTE MADRE.psd</code> del cliente, exportadas sin modificar (sin la sombra del póster). Cuando lleguen los PNG oficiales del equipo de diseño, se reemplazan los archivos de <code>marca/</code> y el board se actualiza solo.</p>
     </div>
   </div>
 </div></section>
@@ -308,6 +309,7 @@ footer{border-top:2px solid var(--borde);padding-block:32px 48px;color:var(--tex
     <div class="mu"><div class="chip" style="background:var(--exitoFondo);color:var(--exito)">✓ 11,0:1</div><div class="info"><span class="nom">exito / exitoFondo</span>#7CF29A · #0E2A18 · Confirmaciones</div></div>
     <div class="mu"><div class="chip" style="background:var(--errorFondo);color:var(--error)">✕ 7,0:1</div><div class="info"><span class="nom">error / errorFondo</span>#FF7A7A · #2E0F16 · Errores de campo y de carga</div></div>
     <div class="mu"><div class="chip" style="background:var(--avisoFondo);color:var(--aviso)">! 10,0:1</div><div class="info"><span class="nom">aviso / avisoFondo</span>#FFC145 · #2B1F05 · Sin conexión</div></div>
+    <div class="mu"><div class="chip" style="background:var(--cajaNooby);color:var(--sobrePrimario)">Nooby</div><div class="info"><span class="nom">cajaNooby</span>#E4D6FF · Solo el fondo de la caja de Nooby</div></div>
   </div>
 
   <h3 style="margin-top:36px">Contraste de cada texto sobre su fondo (WCAG 2.1, mínimo 4,5:1)</h3>
@@ -466,7 +468,7 @@ footer{border-top:2px solid var(--borde);padding-block:32px 48px;color:var(--tex
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px">
         <div class="estado" role="status"><div class="carga anim"><i></i><i></i><i></i><i></i><i></i></div><div class="tit">Cargando…</div></div>
         <div class="estado"><div class="caja-nooby" style="width:96px;height:96px" data-nooby><img src="marca/nooby.png" alt=""><span class="pend">Nooby</span></div><div class="tit">Sin avisos</div><p>Todavía no hay avisos. Nooby te cuenta cuando haya novedades.</p></div>
-        <div class="estado error" role="alert"><div class="tit">✕ No cargó la agenda</div><p>Algo falló de nuestro lado. Toca reintentar en un momento.</p><a class="boton secundario" href="#componentes">Reintentar</a></div>
+        <div class="estado error" role="alert"><div class="caja-nooby" style="width:96px;height:96px" data-nooby><img src="marca/nooby-fuego.png" alt=""><span class="pend">Nooby</span></div><div class="tit">✕ No cargó la agenda</div><p>Algo falló de nuestro lado. Toca reintentar en un momento.</p><a class="boton secundario" href="#componentes">Reintentar</a></div>
         <div class="estado sinred" role="alert"><svg class="ico" viewBox="0 0 12 12" data-icono="sinred" style="color:var(--aviso)"></svg><div class="tit">! Estás sin conexión</div><p>Conéctate para ver la información al día. No mostramos datos viejos.</p><a class="boton secundario" href="#componentes">Reintentar</a></div>
       </div>
     </div>
@@ -490,7 +492,7 @@ footer{border-top:2px solid var(--borde);padding-block:32px 48px;color:var(--tex
         <div class="status"><span>9:41</span><span>▮▮▮ 5G</span></div>
         <div class="splash">
           <img class="logo" src="marca/logo-i2h.png" alt="">
-          <div class="caja-nooby" data-nooby><img src="marca/nooby.png" alt=""><span class="pend">Nooby<br>pendiente</span></div>
+          <div class="caja-nooby" data-nooby><img src="marca/nooby.png" alt="Nooby"><span class="pend">Nooby<br>pendiente</span></div>
           <div class="carga anim" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="escena anim" data-escena></div>
         </div>

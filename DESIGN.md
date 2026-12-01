@@ -40,6 +40,7 @@ Solo modo oscuro. Los de marca (`fondo`, `primario`, `profundo`, `acento`, `sobr
 | `colores.exito` / `colores.exitoFondo` | `#7CF29A` / `#0E2A18` | Confirmaciones | 11,0:1 |
 | `colores.error` / `colores.errorFondo` | `#FF7A7A` / `#2E0F16` | Errores de campo y de carga | 7,0:1 (7,5:1 sobre `superficie`) |
 | `colores.aviso` / `colores.avisoFondo` | `#FFC145` / `#2B1F05` | Sin conexión | 10,0:1 |
+| `colores.cajaNooby` | `#E4D6FF` | Solo el fondo de la `CajaNooby`: Nooby es morado y sobre los morados del sistema se pierde | Sin texto encima |
 
 Combinaciones verificadas dentro de los estados: `textoSuave` y `primario` sobre `errorFondo` (7,2 y 5,1:1) y sobre `avisoFondo` (6,6 y 4,7:1).
 
@@ -154,8 +155,8 @@ Todos vivirán en `src/components/`, con props en español y estilos que usan so
 - Cuadrado `profundo` con borde 2 `primario` e iniciales en Jersey 10. Con foto (PRD D5), la foto ocupa el cuadrado.
 
 ### `CajaNooby`
-- Props: `tamano` (`'splash' | 'estado'`: 168 o 96).
-- Cuadro `profundo`, borde 2 `sobrePrimario` y sombra dura `primario`; dentro, Nooby en 8 bit escalado por múltiplos enteros. Ver §5.
+- Props: `tamano` (`'splash' | 'estado'`: 168 o 96), `variante` (`'cuerpo' | 'fuego'`).
+- Cuadro `cajaNooby` (lavanda), borde 2 `sobrePrimario` y `sombra.dura` en `profundo`. Dentro, Nooby ocupa el 84 % con `resizeMode="contain"`. Es el único fondo claro de la app. Ver §5.
 
 ### `EscenaPixel`
 - Paisaje pixel nocturno en 3 capas (cielo con estrellas, edificios lejanos y cercanos con ventanas `primario` y alguna `acento`). Las capas se desplazan a distinta velocidad (paralaje) en un bucle horizontal.
@@ -165,7 +166,7 @@ Todos vivirán en `src/components/`, con props en español y estilos que usan so
 - Props: `tipo` (`'cargando' | 'vacio' | 'error' | 'sinConexion'`), `titulo`, `mensaje`, `alReintentar?`.
 - `cargando`: cinco bloques que se llenan en orden y «CARGANDO…»; `accessibilityRole="progressbar"`.
 - `vacio`: `CajaNooby` de 96, título y mensaje.
-- `error`: fondo `errorFondo`, borde `error`, título «✕ …», mensaje y `Boton` secundario «Reintentar».
+- `error`: fondo `errorFondo`, borde `error`, `CajaNooby` de 96 en variante `fuego`, título «✕ …», mensaje y `Boton` secundario «Reintentar».
 - `sinConexion`: fondo `avisoFondo`, borde `aviso`, ícono sin señal, «! ESTÁS SIN CONEXIÓN», mensaje y «Reintentar». Reemplaza **todo** el contenido de la sección (PRD S8). `accessibilityRole="alert"`.
 
 ### `IconoPixel`
@@ -191,8 +192,9 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Cualqu
 
 - Se usan los archivos de [`docs/diseno/marca/`](docs/diseno/marca/LEEME.md) **sin modificar**: no se recolorean, deforman, rotan ni redibujan, y no se les aplican filtros (tampoco efectos pixel al logo).
 - **Logo:** solo sobre `fondo`, `superficie` o `profundo`, nunca sobre fondos claros (desaparece «HACK»). Mide al menos 96 de ancho, con un margen libre igual a la altura del «2». El ícono de la app es el monograma «I2H» del cliente (`icono-i2h.png`).
-- **Nooby:** siempre dentro de su `CajaNooby`. El cliente permite reinterpretarlo en 8 bit si se mantiene su diseño (PRD D12): chibi, contorno oscuro de un pixel, 2 o 3 tonos planos por color (referencia R2). Se escala por múltiplos enteros (×2, ×3) con `resizeMode` que no suavice el pixel.
-- Nooby mide al menos 96, con 16 libres alrededor de su caja. Aparece en el splash y en los estados vacío, error y sin conexión. Nunca encima de información, en tarjetas ni en encabezados.
+- **Nooby** es un gato morado con dos antenas verdes. Hay dos versiones del cliente: `nooby.png` (cuerpo entero, para el splash y los vacíos) y `nooby-fuego.png` (cabeza en llamas, para el error). Siempre va dentro de su `CajaNooby`.
+- **Versión 8 bit (pendiente):** el cliente permite reinterpretarlo en 8 bit si se mantiene su diseño (PRD D12): chibi, contorno oscuro de un pixel, 2 o 3 tonos planos por color (referencia R2). Cuando exista, se escala por múltiplos enteros (×2, ×3) sin suavizar el pixel.
+- Nooby mide al menos 96, con 16 libres alrededor de su caja. Aparece en el splash y en los estados vacío y error. Nunca encima de información, en tarjetas ni en encabezados.
 
 ## 6. Voz y textos
 
@@ -229,7 +231,7 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Cualqu
 
 ## 9. Decisiones pendientes
 
-- **Archivo original de Nooby** (PRD A11): el docente pidió los PNG al equipo de diseño. Hoy solo existen `arte madre.psd` y el PDF `PRES`, en el OneDrive del cliente. Hasta que lleguen, el brand board muestra un espacio reservado. Cuando se copie `docs/diseno/marca/nooby.png`, aparece solo.
+- **PNG oficiales de Nooby** (PRD A11): el docente los pidió al equipo de diseño. Mientras tanto se usan dos capas exportadas sin cambios de `ARTE MADRE.psd`. Cuando lleguen, se reemplazan los archivos de `docs/diseno/marca/` con los mismos nombres.
 - **Nooby en 8 bit:** se hará con Aseprite a partir del archivo original, respetando su diseño (D12). Faltan definir el tamaño base del sprite (sugerido: 32 × 32 o 48 × 48) y si tiene animación de espera en el splash.
 - **Arte final de la `EscenaPixel`:** hoy es generada (edificios genéricos). Puede reemplazarse por la silueta pixel del Campus Cumbayá si se confirma el lugar (A2).
 - **Qué ve el invitado** (A12): qué pestañas o acciones muestran «Crea tu cuenta…».

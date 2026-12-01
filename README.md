@@ -22,7 +22,7 @@ docs/
     BRIEF.md                   Personalidad, condiciones de uso y qué se toma de cada referencia
     referencias/               3 referencias visuales (ninguna es una app móvil)
     brand-board.html           Sistema de diseño para personas: se abre en el navegador
-    marca/                     Logo e ícono del cliente, sin modificar (Nooby pendiente, ver LEEME.md)
+    marca/                     Logo, ícono y Nooby del cliente, sin modificar (origen de cada archivo en LEEME.md)
     fuentes/                   Jersey 10 y Sora (SIL Open Font License), para que el board se vea sin internet
 ```
 
@@ -42,7 +42,7 @@ docs/
    - macOS: `open docs/diseno/brand-board.html`
    - Linux: `xdg-open docs/diseno/brand-board.html`
 
-No necesita internet ni servidor. Nooby aparece como «pendiente» hasta que el equipo de diseño del cliente entregue los PNG (punto abierto A11 del PRD). Cuando se copie el archivo como `docs/diseno/marca/nooby.png`, el board lo muestra sin más cambios.
+No necesita internet ni servidor. Las imágenes de Nooby son provisionales: son capas exportadas sin cambios de `ARTE MADRE.psd` del cliente, hasta que su equipo de diseño entregue los PNG oficiales (punto abierto A11 del PRD).
 
 ## Uso de IA
 
@@ -53,6 +53,6 @@ Se usó **Claude Code** (Anthropic) como asistente durante todo el avance:
 - **Identidad visual (plan B del taller):** no se usó Stitch. El agente propuso la identidad a partir del BRIEF, de las referencias que eligió el equipo y del brandboard del cliente «Señal Neón».
 - Generar el brand board y DESIGN.md.
 - Calcular el contraste WCAG de cada combinación de colores y verificar que los tokens coinciden entre el brand board y DESIGN.md.
-- Extraer el logo y el ícono del brandboard del cliente sin modificarlos.
+- Extraer sin modificarlos el logo y el ícono del brandboard del cliente, y las dos imágenes de Nooby de las capas de `ARTE MADRE.psd`.
 
 El equipo revisó y aprobó cada documento y cada valor antes de su commit. Las referencias, la dirección pixel/8 bit, el modo invitado y la decisión de no tener modo sin conexión son del equipo.
