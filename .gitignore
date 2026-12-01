@@ -1,0 +1,9 @@
+# Material del curso (instrucciones, rúbrica y ejemplos de referencia): no forma parte del entregable
+docs/rubrica/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
