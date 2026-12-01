@@ -137,5 +137,5 @@ El cliente no dio métricas. Estas son **propuestas del equipo** (supuesto S9) y
 | A8 | La respuesta «No» de P13: ¿significa que los retos no tienen ninguna funcionalidad, solo información? | Cliente | P13 |
 | A9 | ¿Cómo va a medir el cliente que la app funcionó? | Cliente | — |
 | A10 | ¿Cuándo y en qué formato llegan la agenda, los retos, los auspiciantes y los mentores? ¿Los mentores tienen foto? | Organización | P9, P17 |
-| A11 | ¿Cuándo llegan los archivos de Nooby? | Cliente | P1 |
+| A11 | ¿Cuándo llegan los PNG de Nooby? Hoy solo existen `arte madre.psd` (2 imágenes) y el PDF `PRES`; el docente ya los pidió al equipo de diseño | Cliente (equipo de diseño) | P1 |
 | A12 | En modo invitado, ¿qué secciones o acciones quedan solo para cuentas registradas (por ejemplo, perfil y anuncios)? | Equipo y cliente | S1 |
