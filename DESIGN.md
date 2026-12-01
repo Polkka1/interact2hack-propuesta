@@ -1,0 +1,238 @@
+# DESIGN.md · App Interact2Hack · «Señal Pixel»
+
+Sistema de diseño de la app. Léelo antes de crear o modificar cualquier pantalla, componente o tema.
+
+- **Para personas:** el brand board en [`docs/diseno/brand-board.html`](docs/diseno/brand-board.html) muestra este mismo sistema.
+- **De dónde salen las decisiones:** [`docs/diseno/BRIEF.md`](docs/diseno/BRIEF.md) (personalidad y referencias) y el [PRD](docs/prd/interact2hack.md) (las reglas D#, E#, S#).
+- **Fuente de verdad de los valores (desde el Avance 3):** `src/tema/`. Este documento explica las decisiones.
+- **Si algo no está aquí:** no lo inventes. Usa el componente o el token más cercano y anota el hueco en «Decisiones pendientes».
+
+## 1. Principios
+
+1. **Lo de ahora, primero.** La pregunta más frecuente durante el hackatón es «¿qué está pasando y dónde?». La actividad en curso se ve sin desplazarse y es lo único en lima.
+2. **Una sola señal lima.** El lima `acento` significa «ahora» (actividad en curso, pestaña activa, botón presionado). Como máximo hay un elemento lima destacado por pantalla, y nunca es decoración ni fondo grande.
+3. **Pixel con propósito.** El estilo 8 bit vive en títulos, horas, etiquetas, bordes rectos y botones con sombra dura. Todo lo que se lee en frases va en Sora. Si lo pixel le quita legibilidad a algo, gana la legibilidad.
+4. **Legible a las 3 a. m.** Fondo negro, contraste de al menos 4,5:1 en todo texto y nada que dependa solo del color: cada estado lleva un símbolo y una palabra.
+5. **Información al día o ninguna.** Sin conexión, la app no muestra datos guardados: muestra «Estás sin conexión» con «Reintentar» (PRD S8). Nooby acompaña los estados vacíos, pero nunca tapa información.
+
+## 2. Tokens
+
+Se exportarán desde `src/tema/index.ts` como `colores`, `espacio`, `radio`, `grosor`, `sombra`, `texto` y `toque`. Ningún archivo fuera de `src/tema/` escribe un color hexadecimal ni un tamaño suelto. Los nombres y valores coinciden con las variables CSS del brand board.
+
+### 2.1 Colores
+
+Solo modo oscuro. Los de marca (`fondo`, `primario`, `profundo`, `acento`, `sobrePrimario`) vienen del brandboard del cliente «Señal Neón»; el resto los agrega el equipo.
+
+| Token | Valor | Uso | Contraste |
+| --- | --- | --- | --- |
+| `colores.fondo` | `#050307` | Fondo de toda pantalla | `texto` 20,5:1 |
+| `colores.superficie` | `#140D20` | Tarjetas, campos, barra de navegación | `texto` 19,0:1 |
+| `colores.superficieAlta` | `#21173A` | Presionado (secundario), seleccionado, deshabilitado | `texto` 16,8:1 |
+| `colores.borde` | `#2E2540` | Borde de tarjetas y separadores (decorativo) | — |
+| `colores.bordeControl` | `#7E758F` | Borde de campos y controles | 4,4:1 sobre `superficie` (mín. 3:1) |
+| `colores.texto` | `#FFFFFF` | Texto principal | 19,0:1 sobre `superficie` |
+| `colores.textoSuave` | `#A9A3B5` | Texto secundario, lugar, ayudas, pestaña inactiva | 7,8:1 sobre `superficie` |
+| `colores.primario` | `#A46CFB` | Morado de «INTERACT»: acción principal, enlaces, categoría, día seleccionado | 5,5:1 como texto sobre `superficie` |
+| `colores.sobrePrimario` | `#0B0612` | Texto sobre `primario` | 5,8:1 |
+| `colores.profundo` | `#5B2BB5` | Sombra dura de botones, caja de Nooby, avatar | `texto` encima 8,5:1 |
+| `colores.acento` | `#5CF000` | Lima del «2»: solo «ahora» | 12,6:1 como texto sobre `superficie` |
+| `colores.sobreAcento` | `#0B0612` | Texto sobre `acento` | 13,3:1 |
+| `colores.exito` / `colores.exitoFondo` | `#7CF29A` / `#0E2A18` | Confirmaciones | 11,0:1 |
+| `colores.error` / `colores.errorFondo` | `#FF7A7A` / `#2E0F16` | Errores de campo y de carga | 7,0:1 (7,5:1 sobre `superficie`) |
+| `colores.aviso` / `colores.avisoFondo` | `#FFC145` / `#2B1F05` | Sin conexión | 10,0:1 |
+
+Combinaciones verificadas dentro de los estados: `textoSuave` y `primario` sobre `errorFondo` (7,2 y 5,1:1) y sobre `avisoFondo` (6,6 y 4,7:1).
+
+Reglas de color:
+
+- El lima es escaso: un solo elemento destacado en `acento` por pantalla. Nunca fondo de pantalla o de sección.
+- No uses `profundo` como color de texto sobre `fondo` (2,4:1): solo es fondo o sombra.
+- Éxito, error y aviso son **semánticos**: solo para estados, siempre con símbolo (✓, ✕, !) y texto.
+- No hay degradados en la interfaz. La única excepción es la `EscenaPixel` del splash.
+- No hay botón «presionado» en morado oscuro: el primario presionado pasa a `acento` con `sobreAcento`.
+
+### 2.2 Espacio
+
+Escala de 4: `espacio.xs` 4 · `espacio.s` 8 · `espacio.m` 12 · `espacio.l` 16 · `espacio.xl` 24 · `espacio.xxl` 32.
+
+- Margen lateral de pantalla: `l` (16). Relleno de tarjeta: `l` (16), o `m` (12) en tarjetas compactas.
+- Separación entre tarjetas de una lista: `m` (12). Entre secciones: `xl` (24).
+
+### 2.3 Radio, grosor y sombra
+
+- `radio.ninguno` 0: **todo es rectangular** (botones, campos, tarjetas, etiquetas, avatar). Es el pixel y la regla de la marca.
+- `grosor.borde` 2: borde de tarjetas, campos, botones y etiquetas.
+- `grosor.marca` 4: la barra lima sobre la pestaña activa. El borde izquierdo de un anuncio nuevo mide 6.
+- `sombra.dura`: desplazada `{ x: 4, y: 4 }`, sin desenfoque, color `profundo`. Solo para el `Boton` primario y la `CajaNooby` (que la usa en `primario`), y en `acento` para la `TarjetaActividad` en curso. En React Native se dibuja como una vista desplazada detrás, no con `shadow*` ni `elevation`.
+
+### 2.4 Texto
+
+Dos familias, las dos con licencia SIL OFL (archivos en `docs/diseno/fuentes/`; en la app se cargan con `expo-font`):
+
+- **Jersey 10** (`fuentes.pixel`): pixel condensada, un solo grosor (400). Solo para títulos, horas, números, etiquetas, botones y pestañas. **Nunca menos de 16** y nunca en párrafos. Se eligió en lugar de Pixelify Sans porque distingue C/O, 2/Z y S/5.
+- **Sora** (`fuentes.texto`): la fuente de texto de la marca. Para cuerpo, títulos de tarjeta, campos y mensajes.
+
+| Token | Familia | Tamaño / interlineado | Peso | Uso |
+| --- | --- | --- | --- | --- |
+| `texto.display` | Jersey 10 | 44 / 44 | 400, MAYÚS | Título grande del splash o del registro |
+| `texto.titulo` | Jersey 10 | 32 / 32 | 400, MAYÚS | Título de pantalla, uno por pantalla |
+| `texto.hora` | Jersey 10 | 26 / 28 | 400, cifras tabulares | Hora de inicio de una actividad; número de reto (44) |
+| `texto.subtitulo` | Sora | 17 / 22 | 600 | Título de tarjeta |
+| `texto.cuerpo` | Sora | 16 / 24 | 400 | Texto general y campos |
+| `texto.nota` | Sora | 14 / 20 | 400 | Lugar, descripción corta, ayuda de campo |
+| `texto.etiqueta` | Jersey 10 | 16 / 16 | 400, MAYÚS, espaciado 0,1 em | Etiquetas, botones (20), pestañas, día |
+
+- Horas en formato de 24 horas (`09:00`). Días abreviados en mayúsculas (`VIE 19`).
+- Sora respeta el tamaño de texto del sistema. Jersey 10 puede crecer como máximo 1,3× (`maxFontSizeMultiplier={1.3}`).
+- Nunca negrita sintética en Jersey 10 (`fontWeight` siempre `'400'`).
+
+### 2.5 Toque
+
+`toque.minimo` 44: alto y ancho mínimos de todo lo tocable (pestañas, filas, puntos del mapa). Botones y campos miden 48 de alto.
+
+## 3. Componentes
+
+Todos vivirán en `src/components/`, con props en español y estilos que usan solo tokens. No se usan librerías de UI. Los íconos son pixel (ver `IconoPixel`).
+
+### `Boton`
+- Props: `texto`, `alPresionar`, `variante` (`'primario' | 'secundario' | 'texto'`), `deshabilitado?`, `cargando?`.
+- Primario: fondo `primario`, texto `sobrePrimario`, borde 2 `sobrePrimario` y `sombra.dura`. **Presionado:** se desplaza 4, 4, pierde la sombra y pasa a `acento` con `sobreAcento`, como un botón de juego.
+- Secundario: borde 2 `primario`, texto `primario`, sin relleno; presionado: fondo `superficieAlta`.
+- Texto: solo texto `primario` subrayado (2 de grosor). Para acciones menores («Continuar como invitado», «Entrar» en el encabezado).
+- Deshabilitado: fondo `superficieAlta`, texto `textoSuave`, sin sombra.
+- Texto en `texto.etiqueta` a 20, mayúsculas. Alto 48. `accessibilityRole="button"` y `accessibilityState={{ disabled, busy: cargando }}`.
+
+### `CampoTexto`
+- Props: `etiqueta`, `valor`, `alCambiar`, `tipo` (`'texto' | 'correo' | 'telefono' | 'contrasena'`), `error?`, `ayuda?`.
+- Etiqueta arriba en Sora 14/600. Campo de 48 de alto, fondo `superficie`, borde 2 `bordeControl`. Con foco: borde `primario` y `sombra.dura`.
+- Con error: borde `error` y mensaje debajo en `error` que empieza con «✕». `accessibilityLabel` = etiqueta; el error se anuncia como `accessibilityHint`.
+
+### `EncabezadoPantalla`
+- Props: `titulo`, `alVolver?`.
+- Título en `texto.titulo`. A la derecha, el `Avatar` (iniciales) que abre el Perfil. En modo invitado se reemplaza por un `Boton` texto «Entrar» (PRD S1).
+
+### `BarraNavegacion`
+- Cinco pestañas: Agenda, Retos, Mapa, Aliados, Avisos (sección Anuncios). El Perfil se abre desde el encabezado.
+- Cada pestaña: `IconoPixel` de 20 y etiqueta `texto.etiqueta`, al menos 60 de alto. Activa: texto e ícono `acento` y una barra lima de 4 arriba. Inactiva: `textoSuave`.
+- `accessibilityRole="tab"` y `accessibilityState={{ selected }}`.
+
+### `SelectorDia`
+- Props: `dias` (`['VIE 19', 'SÁB 20', 'DOM 21']`), `seleccionado`, `alCambiar`.
+- Tres botones iguales de 44 de alto, borde 2 `borde`. Seleccionado: fondo `primario`, texto `sobrePrimario`.
+
+### `TarjetaActividad`
+- Props: `horaInicio`, `horaFin`, `titulo`, `lugar`, `estado` (`'pasada' | 'ahora' | 'proxima'`), `alVerEnMapa`.
+- Hora de inicio en `texto.hora` a la izquierda (64 de ancho), con la hora de fin debajo. Título en `texto.subtitulo` y el lugar como enlace `primario` con ícono de mapa: «Teatro · ver en el mapa» (PRD E2).
+- `ahora`: borde y `sombra.dura` en `acento`, hora en `acento` y la `Etiqueta` «● AHORA» (PRD E1). `pasada`: todo en `textoSuave` y «✓ Terminó».
+- Lectura accesible: «10:00 a 13:00, Mentorías por reto, en curso, Salas por reto».
+
+### `TarjetaReto`
+- Props: `numero`, `titulo`, `categoria`, `descripcion`, `alPresionar`.
+- Número en Jersey 10 de 44 en `primario` (columna de 48), `Etiqueta` de categoría, título y descripción corta.
+- **Solo informa** (PRD D7): no tiene botones de inscripción ni de entrega. Al tocarla se abre el detalle del reto.
+
+### `TarjetaAnuncio`
+- Props: `titulo`, `mensaje`, `hora`, `leido`.
+- No leído: borde izquierdo de 6 en `primario` y la `Etiqueta` «● NUEVO». Leído: borde normal y el texto «Leído».
+- Son avisos de la organización, nunca publicidad (PRD D10, S2).
+
+### `TarjetaAliado`
+- Props: `tipo` (`'auspiciante' | 'mentor'`), `nombre`, `detalle`, `logo?` o `iniciales?`, `alPresionar`.
+- Auspiciante: el logo sobre una placa blanca de 88 × 56 (los logos de las empresas suelen ser oscuros) y «Ver página». Mentor: `Avatar` de 56 con iniciales (o foto, pendiente A10) y la especialidad.
+- Abre la página del auspiciante o el perfil del mentor (PRD D8). Sin beneficios ni cupones (D9).
+
+### `Etiqueta`
+- Props: `texto`, `variante` (`'neutra' | 'categoria' | 'ahora' | 'nuevo'`).
+- `texto.etiqueta`, borde 2, sin radio. `ahora`: fondo `acento`, texto `sobreAcento`. `categoria`: borde y texto `primario`. `nuevo`: borde y texto `acento`.
+
+### `PuntoMapa`
+- Props: `numero`, `nombre`, `seleccionado`.
+- Cuadro de 28 con número en Jersey 10, fondo `primario`, texto `sobrePrimario` y sombra dura de 2. Seleccionado (al llegar desde la agenda): fondo `acento`. Zona tocable de 44.
+
+### `Avatar`
+- Props: `iniciales`, `foto?`, `tamano` (44 o 56).
+- Cuadrado `profundo` con borde 2 `primario` e iniciales en Jersey 10. Con foto (PRD D5), la foto ocupa el cuadrado.
+
+### `CajaNooby`
+- Props: `tamano` (`'splash' | 'estado'`: 168 o 96).
+- Cuadro `profundo`, borde 2 `sobrePrimario` y sombra dura `primario`; dentro, Nooby en 8 bit escalado por múltiplos enteros. Ver §5.
+
+### `EscenaPixel`
+- Paisaje pixel nocturno en 3 capas (cielo con estrellas, edificios lejanos y cercanos con ventanas `primario` y alguna `acento`). Las capas se desplazan a distinta velocidad (paralaje) en un bucle horizontal.
+- Solo en el splash y en el encabezado del registro. Con «reducir movimiento» activado (`AccessibilityInfo.isReduceMotionEnabled`), queda quieta.
+
+### `EstadoPantalla`
+- Props: `tipo` (`'cargando' | 'vacio' | 'error' | 'sinConexion'`), `titulo`, `mensaje`, `alReintentar?`.
+- `cargando`: cinco bloques que se llenan en orden y «CARGANDO…»; `accessibilityRole="progressbar"`.
+- `vacio`: `CajaNooby` de 96, título y mensaje.
+- `error`: fondo `errorFondo`, borde `error`, título «✕ …», mensaje y `Boton` secundario «Reintentar».
+- `sinConexion`: fondo `avisoFondo`, borde `aviso`, ícono sin señal, «! ESTÁS SIN CONEXIÓN», mensaje y «Reintentar». Reemplaza **todo** el contenido de la sección (PRD S8). `accessibilityRole="alert"`.
+
+### `IconoPixel`
+- Props: `nombre` (`'agenda' | 'retos' | 'mapa' | 'aliados' | 'anuncios' | 'sinred'`), `tamano` (20 o 24).
+- Cada ícono es una cuadrícula de 12 × 12 (en el brand board se definen como texto con `#`) dibujada con rectángulos, sin antialias, color heredado del texto.
+
+## 4. Pantallas
+
+| Sección | Componentes |
+| --- | --- |
+| Splash con Nooby | Logo del cliente arriba, `CajaNooby` (168), bloques de `EstadoPantalla` cargando y `EscenaPixel` abajo, todo sobre `fondo`. Sin otro texto |
+| Registro e inicio de sesión | Logo · `EscenaPixel` corta · pestañas «Entrar / Crear cuenta» · `CampoTexto` (nombre, apellido, correo, celular, contraseña; PRD D2) · `Boton` primario «Crear cuenta» o «Entrar» · `Boton` texto «Continuar como invitado» (S1) |
+| Agenda | `EncabezadoPantalla` · `SelectorDia` · lista de `TarjetaActividad` ordenada por hora, con la actividad en curso visible sin desplazarse (E1) · `BarraNavegacion` |
+| Retos | `EncabezadoPantalla` · texto de apoyo · lista de `TarjetaReto` · detalle del reto con categoría y descripción completa (D6, D7) · `BarraNavegacion` |
+| Mapa | `EncabezadoPantalla` · plano 2D del lugar con `PuntoMapa` · leyenda numerada debajo; si viene de la agenda, el punto llega seleccionado (E2, E3) · `BarraNavegacion` |
+| Auspiciantes y mentores (Aliados) | `EncabezadoPantalla` · sección Auspiciantes y sección Mentores con `TarjetaAliado` · página del auspiciante y perfil del mentor (D8, D9) · `BarraNavegacion` |
+| Anuncios (Avisos) | `EncabezadoPantalla` · lista de `TarjetaAnuncio`, el más reciente primero · vacío con `EstadoPantalla` (S2) · `BarraNavegacion` |
+| Perfil | `EncabezadoPantalla` con volver · `Avatar` de 96 con foto · nombre y correo (D5) · `Boton` secundario «Cambiar foto» · `Boton` texto «Cerrar sesión». Solo la propia persona (D4) |
+
+En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Cualquier sección sin internet se reemplaza por `EstadoPantalla` `sinConexion`.
+
+## 5. Logo y Nooby
+
+- Se usan los archivos de [`docs/diseno/marca/`](docs/diseno/marca/LEEME.md) **sin modificar**: no se recolorean, deforman, rotan ni redibujan, y no se les aplican filtros (tampoco efectos pixel al logo).
+- **Logo:** solo sobre `fondo`, `superficie` o `profundo`, nunca sobre fondos claros (desaparece «HACK»). Mide al menos 96 de ancho, con un margen libre igual a la altura del «2». El ícono de la app es el monograma «I2H» del cliente (`icono-i2h.png`).
+- **Nooby:** siempre dentro de su `CajaNooby`. El cliente permite reinterpretarlo en 8 bit si se mantiene su diseño (PRD D12): chibi, contorno oscuro de un pixel, 2 o 3 tonos planos por color (referencia R2). Se escala por múltiplos enteros (×2, ×3) con `resizeMode` que no suavice el pixel.
+- Nooby mide al menos 96, con 16 libres alrededor de su caja. Aparece en el splash y en los estados vacío, error y sin conexión. Nunca encima de información, en tarjetas ni en encabezados.
+
+## 6. Voz y textos
+
+- Tuteo, frases cortas, verbo primero: «Revisa otro día arriba».
+- Un error dice qué pasó y qué hacer: «✕ El celular debe tener 10 dígitos. Revísalo y vuelve a intentar».
+- Los vacíos acompañan: «Todavía no hay avisos. Nooby te cuenta cuando haya novedades».
+- Sin conexión: «! Estás sin conexión. Conéctate para ver la información al día».
+- Modo invitado: «Crea tu cuenta para ver tu perfil. Es gratis y toma un minuto».
+- Botones con la acción exacta: «Entrar», «Crear cuenta», «Ver en el mapa», «Reintentar». Nunca «Aceptar», «OK» ni «Enviar».
+- El guiño de juego está en lo visual y en palabras como «Continuar», nunca en chistes que retrasen la información.
+
+## 7. Accesibilidad
+
+- Contraste mínimo de 4,5:1 para texto y 3:1 para bordes de controles. La tabla de §2.1 ya lo cumple. Si agregas una combinación nueva, mídela.
+- Todo lo tocable mide al menos 44 × 44 (`toque.minimo`) y tiene `accessibilityRole` y una etiqueta que se entiende sin ver la pantalla.
+- Los estados se comunican con texto y símbolo, no solo con color: «● AHORA», «✓ Terminó», «✕ …», «! Estás sin conexión», «● NUEVO».
+- Sora respeta el tamaño de texto del sistema. Jersey 10 crece como máximo 1,3×.
+- La animación de la `EscenaPixel` y de la carga se detiene con «reducir movimiento».
+
+## 8. Sí y no
+
+| Sí | No |
+| --- | --- |
+| Lima solo para lo que pasa ahora, y uno por pantalla | Lima como fondo de sección o en varios elementos a la vez |
+| «● AHORA» con texto en la actividad en curso | Una actividad resaltada solo con color |
+| Jersey 10 en títulos, horas y etiquetas desde 16 | Jersey 10 en párrafos o por debajo de 16 |
+| Esquinas rectas y bordes de 2 | Esquinas redondeadas o bordes finos de 1 |
+| Sombra dura desplazada 4, 4 en el botón primario | Sombras difusas, `elevation` o degradados en tarjetas |
+| Nooby dentro de su caja, en el splash y en los vacíos | Nooby decorando tarjetas o encabezados |
+| El logo del cliente tal cual, sobre fondo oscuro | El logo pixelizado, recoloreado o sobre fondo claro |
+| «Estás sin conexión» + «Reintentar» al perder internet | Mostrar la agenda guardada sin avisar |
+| Reutilizar `Boton`, tarjetas y `EstadoPantalla` | Un `Pressable` con estilos nuevos en cada pantalla |
+| Avisos de la organización en Anuncios | Publicidad, banners o videos (PRD D10) |
+
+## 9. Decisiones pendientes
+
+- **Archivo original de Nooby** (PRD A11): el docente pidió los PNG al equipo de diseño. Hoy solo existen `arte madre.psd` y el PDF `PRES`, en el OneDrive del cliente. Hasta que lleguen, el brand board muestra un espacio reservado. Cuando se copie `docs/diseno/marca/nooby.png`, aparece solo.
+- **Nooby en 8 bit:** se hará con Aseprite a partir del archivo original, respetando su diseño (D12). Faltan definir el tamaño base del sprite (sugerido: 32 × 32 o 48 × 48) y si tiene animación de espera en el splash.
+- **Arte final de la `EscenaPixel`:** hoy es generada (edificios genéricos). Puede reemplazarse por la silueta pixel del Campus Cumbayá si se confirma el lugar (A2).
+- **Qué ve el invitado** (A12): qué pestañas o acciones muestran «Crea tu cuenta…».
+- **Fotos de mentores** (A10): el `Avatar` admite foto o iniciales.
+- **Plano del mapa** (A6): quién lo entrega y en qué formato. El estilo del plano (pixel o vectorial) depende de eso.
+- **Wifi del campus** (A3): si se incluye en la app, falta definir el componente.
