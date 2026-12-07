@@ -1,0 +1,10 @@
+{
+  "_nota": "DATOS DE PRUEBA (PRD S15): cinco retos ilustrativos (S10) hasta que el cliente entregue los reales (A10).",
+  "retos": [
+    { "id": "reto-01", "numero": 1, "nombre": "Reto del presentador", "categoria": "Fintech", "descripcion": "Pagos y servicios financieros. Diseña una solución que haga más simple y seguro mover dinero para quienes hoy no usan la banca digital." },
+    { "id": "reto-02", "numero": 2, "nombre": "Datos e IA aplicada", "categoria": "IA", "descripcion": "Convierte datos públicos en decisiones para una empresa real. Se valora que el modelo explique sus resultados." },
+    { "id": "reto-03", "numero": 3, "nombre": "Apps con impacto", "categoria": "Apps", "descripcion": "Una app que resuelva un problema real de tu comunidad, probada con al menos una persona que lo vive." },
+    { "id": "reto-04", "numero": 4, "nombre": "Marketing digital", "categoria": "Marketing", "descripcion": "Campañas medibles para una marca. Propón la idea, el canal y cómo sabrías si funcionó." },
+    { "id": "reto-05", "numero": 5, "nombre": "Ciudad sostenible", "categoria": "Impacto", "descripcion": "Una idea para reducir residuos o mejorar la movilidad en Quito, con datos que muestren el problema." }
+  ]
+}

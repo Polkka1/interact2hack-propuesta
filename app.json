@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Interact2Hack",
+    "slug": "interact2hack",
+    "version": "0.3.0",
+    "orientation": "portrait",
+    "icon": "./assets/marca/icono-i2h.png",
+    "scheme": "interact2hack",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#050307",
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#050307",
+        "foregroundImage": "./assets/marca/icono-i2h.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#050307",
+          "image": "./assets/marca/icono-i2h.png",
+          "imageWidth": 96
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

@@ -1,0 +1,52 @@
+// Espacio, radio, grosor, sombra y toque de DESIGN.md §2.2, §2.3 y §2.5.
+export const espacio = {
+  xs: 4,
+  s: 8,
+  m: 12,
+  l: 16,
+  xl: 24,
+  xxl: 32,
+} as const;
+
+/** Todo es rectangular: es el pixel y la regla de la marca. */
+export const radio = {
+  ninguno: 0,
+} as const;
+
+export const grosor = {
+  borde: 2,
+  /** Barra lima sobre la pestaña activa. */
+  marca: 4,
+  /** Borde izquierdo de un anuncio nuevo. */
+  anuncioNuevo: 6,
+} as const;
+
+/** Sombra dura sin desenfoque: se dibuja como una vista desplazada detrás, nunca con shadow* ni elevation. */
+export const sombra = {
+  dura: { x: 4, y: 4 },
+  puntoMapa: { x: 2, y: 2 },
+} as const;
+
+export const toque = {
+  /** Alto y ancho mínimos de todo lo tocable. */
+  minimo: 44,
+  /** Alto de botones y campos. */
+  control: 48,
+  /** Alto mínimo de la barra de navegación. */
+  barra: 60,
+} as const;
+
+/** Medidas fijas de componentes que DESIGN.md §2.6 y §3 nombran. */
+export const medidas = {
+  cajaNooby: { splash: 168, estado: 96 },
+  /** Nooby ocupa el 84 % de su caja. */
+  noobyEnCaja: 0.84,
+  avatar: { encabezado: 44, aliado: 56, perfil: 96 },
+  inicialesAvatar: { 44: 20, 56: 24, 96: 40 },
+  logo: { minimo: 96, splash: 200, acceso: 160 },
+  icono: { chico: 20, grande: 24 },
+  columnaHora: 64,
+  columnaNumero: 48,
+  bloqueCarga: 12,
+  escena: { splash: 168, acceso: 96 },
+} as const;

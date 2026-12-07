@@ -1,0 +1,16 @@
+{
+  "_nota": "DATOS DE PRUEBA (PRD S15): horarios y lugares ilustrativos hasta que el cliente entregue la agenda (D13, A10). DOM 21 queda sin actividades a propósito, para mostrar el estado vacío.",
+  "actividades": [
+    { "id": "vie-01", "titulo": "Check-in y entrega de credenciales", "lugar": "Hall principal", "inicio": "2027-02-19T15:00:00-05:00", "fin": "2027-02-19T16:30:00-05:00", "descripcion": "Trae tu cédula. Recibes la credencial y el kit del evento." },
+    { "id": "vie-02", "titulo": "Apertura y presentación de retos", "lugar": "Teatro", "inicio": "2027-02-19T16:30:00-05:00", "fin": "2027-02-19T18:00:00-05:00", "descripcion": "Bienvenida de la organización y presentación de los cinco retos." },
+    { "id": "vie-03", "titulo": "Formación de equipos", "lugar": "Salas por reto", "inicio": "2027-02-19T18:00:00-05:00", "fin": "2027-02-19T19:30:00-05:00", "descripcion": "Cada reto tiene su sala. Si no tienes equipo, aquí lo encuentras." },
+    { "id": "vie-04", "titulo": "Cena", "lugar": "Hall principal", "inicio": "2027-02-19T19:30:00-05:00", "fin": "2027-02-19T20:30:00-05:00", "descripcion": "Cena para participantes, mentores y staff." },
+    { "id": "vie-05", "titulo": "Inicio del hackatón", "lugar": "Salas por reto", "inicio": "2027-02-19T20:30:00-05:00", "fin": "2027-02-19T23:59:00-05:00", "descripcion": "Empiezan las 32 horas de trabajo. Las salas quedan abiertas toda la noche." },
+    { "id": "sab-01", "titulo": "Desayuno", "lugar": "Hall principal", "inicio": "2027-02-20T08:00:00-05:00", "fin": "2027-02-20T09:30:00-05:00", "descripcion": "Desayuno para todos los equipos." },
+    { "id": "sab-02", "titulo": "Mentorías por reto", "lugar": "Salas por reto", "inicio": "2027-02-20T10:00:00-05:00", "fin": "2027-02-20T13:00:00-05:00", "descripcion": "Los mentores pasan por las mesas de cada reto. Ten lista una pregunta concreta." },
+    { "id": "sab-03", "titulo": "Almuerzo", "lugar": "Hall principal", "inicio": "2027-02-20T13:00:00-05:00", "fin": "2027-02-20T14:00:00-05:00", "descripcion": "Almuerzo por turnos de reto." },
+    { "id": "sab-04", "titulo": "Master talk", "lugar": "Teatro", "inicio": "2027-02-20T15:00:00-05:00", "fin": "2027-02-20T16:00:00-05:00", "descripcion": "Charla de un invitado de la industria." },
+    { "id": "sab-05", "titulo": "Revisión de avance", "lugar": "Salas por reto", "inicio": "2027-02-20T18:00:00-05:00", "fin": "2027-02-20T19:00:00-05:00", "descripcion": "Cada equipo muestra su avance a un mentor en cinco minutos." },
+    { "id": "sab-06", "titulo": "Noche de código", "lugar": "Hall principal", "inicio": "2027-02-20T22:00:00-05:00", "fin": "2027-02-20T23:00:00-05:00", "descripcion": "Snacks y música para seguir trabajando." }
+  ]
+}

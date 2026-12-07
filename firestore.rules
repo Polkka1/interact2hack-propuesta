@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// Reglas de Firestore de la app Interact2Hack. Se pegan en la consola de Firebase (Firestore > Reglas).
+// D3: solo el admin global cambia el contenido. D4: nadie ve los datos de otra persona, salvo el admin.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function haySesion() {
+      // Incluye la sesión anónima del modo invitado (S1).
+      return request.auth != null;
+    }
+
+    function esAdmin() {
+      // La cuenta admin global se marca creando admins/{uid} desde la consola, nunca desde la app.
+      return haySesion() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Contenido del evento: lo lee cualquier sesión y lo escribe solo el admin global.
+    match /actividades/{id} {
+      allow read: if haySesion();
+      allow write: if esAdmin();
+    }
+
+    match /retos/{id} {
+      allow read: if haySesion();
+      allow write: if esAdmin();
+    }
+
+    // Datos de cada persona (D2): solo su dueño y el admin global.
+    match /usuarios/{uid} {
+      allow read: if haySesion() && (request.auth.uid == uid || esAdmin());
+      allow create, update: if haySesion() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nombre', 'apellido', 'correo', 'celular', 'creado']);
+      allow delete: if esAdmin();
+    }
+
+    // Marca de la cuenta admin: nadie la lee ni la escribe desde la app.
+    match /admins/{uid} {
+      allow read, write: if false;
+    }
+  }
+}
