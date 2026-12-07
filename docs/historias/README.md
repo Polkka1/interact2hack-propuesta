@@ -13,7 +13,7 @@ Salen del nivel 1 del MVP ([PRD §6](../prd/interact2hack.md#6-alcance-del-mvp))
 | | H1.3 Entrar y cerrar sesión | 1 | D2 (P7) | ★ | [H1.3](../specs/H1.3-entrar-y-salir.md) | Hecha |
 | | H1.4 Continuar como invitado | 2 | S1 | ★ | [H1.4](../specs/H1.4-invitado.md) | Hecha |
 | [E2 Navegación](E2-navegacion.md) | H2.1 Moverme entre las secciones | 1 | PRD §4, S11 | ★ | [H2.1](../specs/H2.1-navegacion.md) | Hecha |
-| [E3 Agenda](E3-agenda.md) | H3.1 Ver qué pasa ahora y qué sigue | 1 | D13, E1 | ★ | [H3.1](../specs/H3.1-agenda.md) | Pendiente |
+| [E3 Agenda](E3-agenda.md) | H3.1 Ver qué pasa ahora y qué sigue | 1 | D13, E1 | ★ | [H3.1](../specs/H3.1-agenda.md) | Hecha |
 | | H3.2 Ver el lugar de una actividad en el mapa | 2 | E2 | — | — | Pendiente (falta el plano, A6) |
 | [E4 Retos](E4-retos.md) | H4.1 Ver la lista de retos | 1 | D6, S5 | ★ | [H4.1](../specs/H4.1-lista-retos.md) | Pendiente |
 | | H4.2 Ver el detalle de un reto | 1 | D7 | ★ | [H4.2](../specs/H4.2-detalle-reto.md) | Pendiente |
