@@ -4,7 +4,7 @@ Sistema de diseño de la app. Léelo antes de crear o modificar cualquier pantal
 
 - **Para personas:** el brand board en [`docs/diseno/brand-board.html`](docs/diseno/brand-board.html) muestra este mismo sistema.
 - **De dónde salen las decisiones:** [`docs/diseno/BRIEF.md`](docs/diseno/BRIEF.md) (personalidad y referencias) y el [PRD](docs/prd/interact2hack.md) (las reglas D#, E#, S#).
-- **Fuente de verdad de los valores (desde el Avance 3):** `src/tema/`. Este documento explica las decisiones.
+- **Fuente de verdad de los valores:** `src/tema/`. Este documento explica las decisiones; si cambias un valor, cámbialo en los tres lugares (aquí, en `src/tema/` y en el brand board). `npm run revisar` compara este documento con `src/tema/`.
 - **Si algo no está aquí:** no lo inventes. Usa el componente o el token más cercano y anota el hueco en «Decisiones pendientes».
 
 ## 1. Principios
@@ -17,7 +17,7 @@ Sistema de diseño de la app. Léelo antes de crear o modificar cualquier pantal
 
 ## 2. Tokens
 
-Se exportarán desde `src/tema/index.ts` como `colores`, `espacio`, `radio`, `grosor`, `sombra`, `texto` y `toque`. Ningún archivo fuera de `src/tema/` escribe un color hexadecimal ni un tamaño suelto. Los nombres y valores coinciden con las variables CSS del brand board.
+Se exportan desde `src/tema/index.ts` como `colores`, `espacio`, `radio`, `grosor`, `sombra`, `texto`, `fuentes`, `toque`, `medidas` y `voz` (los textos de la §6). Ningún archivo fuera de `src/tema/` escribe un color hexadecimal ni un tamaño suelto. Los nombres y valores coinciden con las variables CSS del brand board.
 
 ### 2.1 Colores
 
@@ -41,6 +41,7 @@ Solo modo oscuro. Los de marca (`fondo`, `primario`, `profundo`, `acento`, `sobr
 | `colores.error` / `colores.errorFondo` | `#FF7A7A` / `#2E0F16` | Errores de campo y de carga | 7,0:1 (7,5:1 sobre `superficie`) |
 | `colores.aviso` / `colores.avisoFondo` | `#FFC145` / `#2B1F05` | Sin conexión | 10,0:1 |
 | `colores.cajaNooby` | `#E4D6FF` | Solo el fondo de la `CajaNooby`: Nooby es morado y sobre los morados del sistema se pierde | Sin texto encima |
+| `colores.escenaLejos` / `colores.escenaMedia` | `#1A1029` / `#2A1847` | Solo los edificios lejanos y medios de la `EscenaPixel` (los cercanos usan `sobrePrimario`) | Sin texto encima |
 
 Combinaciones verificadas dentro de los estados: `textoSuave` y `primario` sobre `errorFondo` (7,2 y 5,1:1) y sobre `avisoFondo` (6,6 y 4,7:1).
 
@@ -68,7 +69,7 @@ Escala de 4: `espacio.xs` 4 · `espacio.s` 8 · `espacio.m` 12 · `espacio.l` 16
 
 ### 2.4 Texto
 
-Dos familias, las dos con licencia SIL OFL (archivos en `docs/diseno/fuentes/`; en la app se cargan con `expo-font`):
+Dos familias, las dos con licencia SIL OFL (archivos en `docs/diseno/fuentes/`; en la app se cargan con `expo-font`). Sora se carga en sus cortes estáticos 400 y 600 de Google Fonts (`@expo-google-fonts/sora`) porque React Native no usa el eje de peso de un archivo variable:
 
 - **Jersey 10** (`fuentes.pixel`): pixel condensada, un solo grosor (400). Solo para títulos, horas, números, etiquetas, botones y pestañas. **Nunca menos de 16** y nunca en párrafos. Se eligió en lugar de Pixelify Sans porque distingue C/O, 2/Z y S/5.
 - **Sora** (`fuentes.texto`): la fuente de texto de la marca. Para cuerpo, títulos de tarjeta, campos y mensajes.
@@ -91,9 +92,13 @@ Dos familias, las dos con licencia SIL OFL (archivos en `docs/diseno/fuentes/`; 
 
 `toque.minimo` 44: alto y ancho mínimos de todo lo tocable (pestañas, filas, puntos del mapa). Botones y campos miden 48 de alto.
 
+### 2.6 Medidas de componentes
+
+`medidas` reúne los tamaños fijos que nombran los componentes de la §3, para que ninguna pantalla los escriba a mano: `cajaNooby` 168 (splash) y 96 (estados), Nooby al 84 % de su caja, `avatar` 44, 56 y 96 (iniciales a 20, 24 y 40), `logo` 96 mínimo, 200 en el splash y 160 en el acceso, `icono` 20 y 24, `columnaHora` 64, `columnaNumero` 48, `bloqueCarga` 12 y `escena` 168 (splash) y 96 (acceso). Se exporta junto con los demás tokens.
+
 ## 3. Componentes
 
-Todos vivirán en `src/components/`, con props en español y estilos que usan solo tokens. No se usan librerías de UI. Los íconos son pixel (ver `IconoPixel`).
+Todos viven en `src/componentes/`, con props en español y estilos que usan solo tokens. No se usan librerías de UI. Los íconos son pixel (ver `IconoPixel`).
 
 ### `Boton`
 - Props: `texto`, `alPresionar`, `variante` (`'primario' | 'secundario' | 'texto'`), `deshabilitado?`, `cargando?`.
@@ -107,13 +112,20 @@ Todos vivirán en `src/components/`, con props en español y estilos que usan so
 - Props: `etiqueta`, `valor`, `alCambiar`, `tipo` (`'texto' | 'correo' | 'telefono' | 'contrasena'`), `error?`, `ayuda?`.
 - Etiqueta arriba en Sora 14/600. Campo de 48 de alto, fondo `superficie`, borde 2 `bordeControl`. Con foco: borde `primario` y `sombra.dura`.
 - Con error: borde `error` y mensaje debajo en `error` que empieza con «✕». `accessibilityLabel` = etiqueta; el error se anuncia como `accessibilityHint`.
+- Validaciones del registro (PRD D2, S12 a S14), con el mensaje que se muestra:
+  - Nombre o apellido vacío: «✕ Escribe tu nombre.» / «✕ Escribe tu apellido.»
+  - Correo sin formato válido: «✕ Revisa el correo: falta algo como nombre@correo.com.»
+  - Celular que no tiene 10 dígitos o no empieza con 09: «✕ El celular debe tener 10 dígitos y empezar con 09. Revísalo y vuelve a intentar.»
+  - Contraseña de menos de 8 caracteres: «✕ La contraseña necesita al menos 8 caracteres.»
+  - Correo ya registrado: «✕ Ese correo ya tiene una cuenta. Inicia sesión.»
+  - Correo o contraseña incorrectos al entrar: «✕ El correo o la contraseña no coinciden. Revísalos y vuelve a intentar.»
 
 ### `EncabezadoPantalla`
 - Props: `titulo`, `alVolver?`.
 - Título en `texto.titulo`. A la derecha, el `Avatar` (iniciales) que abre el Perfil. En modo invitado se reemplaza por un `Boton` texto «Entrar» (PRD S1).
 
 ### `BarraNavegacion`
-- Cinco pestañas: Agenda, Retos, Mapa, Aliados, Avisos (sección Anuncios). El Perfil se abre desde el encabezado.
+- Cinco pestañas: Agenda, Retos, Mapa, Aliados (sección Auspiciantes y mentores) y Avisos (sección Anuncios); los nombres cortos son el supuesto S11 del PRD. El Perfil se abre desde el avatar del encabezado. Con splash y registro, son las 8 secciones del PRD §4.
 - Cada pestaña: `IconoPixel` de 20 y etiqueta `texto.etiqueta`, al menos 60 de alto. Activa: texto e ícono `acento` y una barra lima de 4 arriba. Inactiva: `textoSuave`.
 - `accessibilityRole="tab"` y `accessibilityState={{ selected }}`.
 
@@ -128,8 +140,8 @@ Todos vivirán en `src/components/`, con props en español y estilos que usan so
 - Lectura accesible: «10:00 a 13:00, Mentorías por reto, en curso, Salas por reto».
 
 ### `TarjetaReto`
-- Props: `numero`, `titulo`, `categoria`, `descripcion`, `alPresionar`.
-- Número en Jersey 10 de 44 en `primario` (columna de 48), `Etiqueta` de categoría, título y descripción corta.
+- Props: `numero`, `nombre`, `categoria`, `descripcion`, `alPresionar`.
+- Número en Jersey 10 de 44 en `primario` (columna de 48), `Etiqueta` de categoría, nombre y descripción corta (PRD S5).
 - **Solo informa** (PRD D7): no tiene botones de inscripción ni de entrega. Al tocarla se abre el detalle del reto.
 
 ### `TarjetaAnuncio`
@@ -151,7 +163,7 @@ Todos vivirán en `src/components/`, con props en español y estilos que usan so
 - Cuadro de 28 con número en Jersey 10, fondo `primario`, texto `sobrePrimario` y sombra dura de 2. Seleccionado (al llegar desde la agenda): fondo `acento`. Zona tocable de 44.
 
 ### `Avatar`
-- Props: `iniciales`, `foto?`, `tamano` (44 o 56).
+- Props: `iniciales`, `foto?`, `tamano` (44 en el encabezado, 56 en `TarjetaAliado`, 96 en el Perfil).
 - Cuadrado `profundo` con borde 2 `primario` e iniciales en Jersey 10. Con foto (PRD D5), la foto ocupa el cuadrado.
 
 ### `CajaNooby`
@@ -175,18 +187,22 @@ Todos vivirán en `src/components/`, con props en español y estilos que usan so
 
 ## 4. Pantallas
 
-| Sección | Componentes |
-| --- | --- |
-| Splash con Nooby | Logo del cliente arriba, `CajaNooby` (168), bloques de `EstadoPantalla` cargando y `EscenaPixel` abajo, todo sobre `fondo`. Sin otro texto |
-| Registro e inicio de sesión | Logo · `EscenaPixel` corta · pestañas «Entrar / Crear cuenta» · `CampoTexto` (nombre, apellido, correo, celular, contraseña; PRD D2) · `Boton` primario «Crear cuenta» o «Entrar» · `Boton` texto «Continuar como invitado» (S1) |
-| Agenda | `EncabezadoPantalla` · `SelectorDia` · lista de `TarjetaActividad` ordenada por hora, con la actividad en curso visible sin desplazarse (E1) · `BarraNavegacion` |
-| Retos | `EncabezadoPantalla` · texto de apoyo · lista de `TarjetaReto` · detalle del reto con categoría y descripción completa (D6, D7) · `BarraNavegacion` |
-| Mapa | `EncabezadoPantalla` · plano 2D del lugar con `PuntoMapa` · leyenda numerada debajo; si viene de la agenda, el punto llega seleccionado (E2, E3) · `BarraNavegacion` |
-| Auspiciantes y mentores (Aliados) | `EncabezadoPantalla` · sección Auspiciantes y sección Mentores con `TarjetaAliado` · página del auspiciante y perfil del mentor (D8, D9) · `BarraNavegacion` |
-| Anuncios (Avisos) | `EncabezadoPantalla` · lista de `TarjetaAnuncio`, el más reciente primero · vacío con `EstadoPantalla` (S2) · `BarraNavegacion` |
-| Perfil | `EncabezadoPantalla` con volver · `Avatar` de 96 con foto · nombre y correo (D5) · `Boton` secundario «Cambiar foto» · `Boton` texto «Cerrar sesión». Solo la propia persona (D4) |
+Las mismas 8 secciones del PRD §4, con los mismos campos. La columna «Nivel» es la del PRD §6.
+
+| Sección | Dónde está | Nivel | Componentes |
+| --- | --- | --- | --- |
+| Splash con Nooby | Al abrir la app | 1 | Logo del cliente arriba, `CajaNooby` (168), bloques de `EstadoPantalla` cargando y `EscenaPixel` abajo, todo sobre `fondo`. Sin otro texto |
+| Registro e inicio de sesión | Después del splash sin sesión; «Entrar» del encabezado en modo invitado | 1 (invitado: 2) | Logo · `EscenaPixel` corta · pestañas «Entrar / Crear cuenta» · Crear cuenta: `CampoTexto` nombre, apellido, correo, celular y contraseña (PRD D2) · Entrar: `CampoTexto` correo y contraseña · `Boton` primario «Crear cuenta» o «Entrar» · `Boton` texto «Continuar como invitado» (S1) |
+| Agenda | Pestaña «Agenda» | 1 | `EncabezadoPantalla` · `SelectorDia` · lista de `TarjetaActividad` (hora de inicio y fin, título, lugar) ordenada por hora, con la actividad en curso visible sin desplazarse (E1) · `BarraNavegacion`. Al tocar la tarjeta se ve la descripción |
+| Retos | Pestaña «Retos» | 1 | `EncabezadoPantalla` · texto de apoyo · lista de `TarjetaReto` (número, nombre, categoría, descripción corta) · detalle del reto con categoría y descripción completa, sin acciones (D6, D7) · `BarraNavegacion` |
+| Auspiciantes y mentores | Pestaña «Aliados» | 1 | `EncabezadoPantalla` · sección Auspiciantes y sección Mentores con `TarjetaAliado` · página del auspiciante y perfil del mentor (D8, D9) · `BarraNavegacion` |
+| Perfil | Avatar del encabezado | 1 (foto: 2) | `EncabezadoPantalla` con volver · `Avatar` de 96 (iniciales; con foto cuando exista) · nombre y correo (D5) · `Boton` secundario «Cambiar foto» (nivel 2) · `Boton` texto «Cerrar sesión». Solo la propia persona (D4). En modo invitado: `EstadoPantalla` vacío con «Crea tu cuenta para ver tu perfil…» y `Boton` primario «Crear cuenta» |
+| Mapa | Pestaña «Mapa» | 2 | `EncabezadoPantalla` · plano 2D del lugar con `PuntoMapa` · leyenda numerada debajo; si viene de la agenda, el punto llega seleccionado (E2, E3) · `BarraNavegacion` |
+| Anuncios | Pestaña «Avisos» | 2 | `EncabezadoPantalla` · lista de `TarjetaAnuncio` (título, texto, hora), el más reciente primero · vacío con `EstadoPantalla` (S2) · `BarraNavegacion` |
 
 En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Cualquier sección sin internet se reemplaza por `EstadoPantalla` `sinConexion`.
+
+**Secciones en espera.** Una sección que todavía no tiene contenido o no se construyó (en el prototipo: Mapa, Aliados y Avisos) muestra `EncabezadoPantalla`, `EstadoPantalla` `vacio` con Nooby y su texto de la §6, y la `BarraNavegacion`. Nunca una pantalla en blanco.
 
 ## 5. Logo y Nooby
 
@@ -199,9 +215,18 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Cualqu
 ## 6. Voz y textos
 
 - Tuteo, frases cortas, verbo primero: «Revisa otro día arriba».
-- Un error dice qué pasó y qué hacer: «✕ El celular debe tener 10 dígitos. Revísalo y vuelve a intentar».
+- Un error dice qué pasó y qué hacer: «✕ El celular debe tener 10 dígitos y empezar con 09. Revísalo y vuelve a intentar». Los mensajes de cada campo están en `CampoTexto`.
 - Los vacíos acompañan: «Todavía no hay avisos. Nooby te cuenta cuando haya novedades».
 - Sin conexión: «! Estás sin conexión. Conéctate para ver la información al día».
+- Cargando: «CARGANDO…».
+- Error de carga: título «✕ No cargó la agenda» (o «los retos»), mensaje «Algo falló de nuestro lado. Toca reintentar en un momento.» y «Reintentar».
+- Vacíos de cada sección:
+  - Agenda del día: «Este día todavía no tiene actividades. Revisa otro día arriba».
+  - Retos: «Todavía no hay retos publicados. Nooby te avisa aquí cuando estén listos».
+  - Mapa en espera: «El mapa del evento está en camino. Mientras tanto, cada actividad de la agenda dice su lugar».
+  - Aliados en espera: «Pronto vas a conocer a los auspiciantes y a los mentores del evento».
+  - Avisos: «Todavía no hay avisos. Nooby te cuenta cuando haya novedades».
+- Datos de prueba: una `Etiqueta` neutra «DATOS DE PRUEBA» bajo el título de Agenda y Retos mientras el cliente no entregue el contenido (PRD S15).
 - Modo invitado: «Crea tu cuenta para ver tu perfil. Es gratis y toma un minuto».
 - Botones con la acción exacta: «Entrar», «Crear cuenta», «Ver en el mapa», «Reintentar». Nunca «Aceptar», «OK» ni «Enviar».
 - El guiño de juego está en lo visual y en palabras como «Continuar», nunca en chistes que retrasen la información.
@@ -231,10 +256,14 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Cualqu
 
 ## 9. Decisiones pendientes
 
-- **PNG oficiales de Nooby** (PRD A11): el docente los pidió al equipo de diseño. Mientras tanto se usan dos capas exportadas sin cambios de `ARTE MADRE.psd`. Cuando lleguen, se reemplazan los archivos de `docs/diseno/marca/` con los mismos nombres.
-- **Nooby en 8 bit:** se hará con Aseprite a partir del archivo original, respetando su diseño (D12). Faltan definir el tamaño base del sprite (sugerido: 32 × 32 o 48 × 48) y si tiene animación de espera en el splash.
-- **Arte final de la `EscenaPixel`:** hoy es generada (edificios genéricos). Puede reemplazarse por la silueta pixel del Campus Cumbayá si se confirma el lugar (A2).
-- **Qué ve el invitado** (A12): qué pestañas o acciones muestran «Crea tu cuenta…».
-- **Fotos de mentores** (A10): el `Avatar` admite foto o iniciales.
-- **Plano del mapa** (A6): quién lo entrega y en qué formato. El estilo del plano (pixel o vectorial) depende de eso.
-- **Wifi del campus** (A3): si se incluye en la app, falta definir el componente.
+Cada una con a quién preguntarle (el punto abierto del PRD) y lo que se hace mientras tanto.
+
+| Pendiente | A quién | Mientras tanto |
+| --- | --- | --- |
+| PNG oficiales de Nooby (PRD A11) | Cliente (equipo de diseño); el docente ya los pidió | Se usan dos capas exportadas sin cambios de `ARTE MADRE.psd`. Cuando lleguen, se reemplazan los archivos de `docs/diseno/marca/` y `assets/marca/` con los mismos nombres |
+| Nooby en 8 bit (PRD D12, nivel 2) | Equipo, con visto bueno del cliente | Se usa el Nooby del cliente. Propuesta: sprite de 48 × 48 hecho en Aseprite desde el original, sin animación en el splash |
+| Arte final de la `EscenaPixel` | Organización (lugar, A2) | Edificios genéricos generados. Si se confirma el Campus Cumbayá, se dibuja su silueta |
+| Qué ve el invitado (PRD A12) | Equipo y cliente | Todo el contenido; el Perfil muestra «Crea tu cuenta…» (PRD S1) |
+| Fotos de mentores (PRD A10) | Organización | `Avatar` con iniciales; admite foto cuando llegue |
+| Plano del mapa (PRD A6) | Organización | Pantalla en espera. Propuesta de estilo: plano vectorial plano con `PuntoMapa` encima, porque un plano real no se puede pixelar sin perder detalle |
+| Wifi del campus (PRD A3) | Organización | No aparece en la app. Si se incluye, va como tarjeta en Avisos |
