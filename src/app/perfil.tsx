@@ -1,0 +1,76 @@
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { View } from 'react-native';
+
+import { Avatar } from '@/componentes/Avatar';
+import { Boton } from '@/componentes/Boton';
+import { EncabezadoPantalla } from '@/componentes/EncabezadoPantalla';
+import { EstadoPantalla } from '@/componentes/EstadoPantalla';
+import { Pantalla } from '@/componentes/Pantalla';
+import { Texto } from '@/componentes/Texto';
+import { usePerfilPropio } from '@/hooks/usePerfilPropio';
+import { useSesion } from '@/hooks/useSesion';
+import { salir } from '@/servicios/sesion';
+import { espacio, medidas, voz } from '@/tema';
+
+/**
+ * Perfil propio (H6.1, PRD D5 y D4): avatar con iniciales, nombre y correo de la propia cuenta, y cerrar
+ * sesión. La foto («Cambiar foto») llega con H6.2. No existe forma de ver el perfil de otra persona.
+ */
+export default function Perfil() {
+  const { esInvitado } = useSesion();
+  const { estado, perfil, iniciales, reintentar } = usePerfilPropio();
+  const [saliendo, setSaliendo] = useState(false);
+  const volver = () => (router.canGoBack() ? router.back() : router.replace('/agenda'));
+
+  const cerrarSesion = async () => {
+    setSaliendo(true);
+    try {
+      await salir();
+      router.dismissAll();
+      router.replace('/acceso');
+    } finally {
+      setSaliendo(false);
+    }
+  };
+
+  let contenido;
+  if (esInvitado) {
+    contenido = (
+      <EstadoPantalla
+        tipo="vacio"
+        titulo={voz.perfil.invitadoTitulo}
+        mensaje={voz.perfil.invitadoMensaje}
+        accion={<Boton texto={voz.botones.crearCuenta} alPresionar={() => router.replace('/acceso')} />}
+      />
+    );
+  } else if (estado === 'sinConexion') {
+    contenido = <EstadoPantalla tipo="sinConexion" alReintentar={reintentar} />;
+  } else if (estado === 'cargando') {
+    contenido = <EstadoPantalla tipo="cargando" />;
+  } else if (!perfil) {
+    contenido = <EstadoPantalla tipo="error" titulo={voz.perfil.errorTitulo} mensaje={voz.estados.errorMensaje} alReintentar={reintentar} />;
+  } else {
+    contenido = (
+      <View style={{ alignItems: 'center', gap: espacio.m, paddingTop: espacio.xl }}>
+        <Avatar iniciales={iniciales} tamano={medidas.avatar.perfil} />
+        <Texto estilo="subtitulo" style={{ textAlign: 'center' }}>
+          {`${perfil.nombre} ${perfil.apellido}`}
+        </Texto>
+        <Texto estilo="nota" color="textoSuave">
+          {perfil.correo}
+        </Texto>
+        <View style={{ marginTop: espacio.xl }}>
+          <Boton texto={voz.botones.cerrarSesion} variante="texto" alPresionar={cerrarSesion} cargando={saliendo} />
+        </View>
+      </View>
+    );
+  }
+
+  return (
+    <Pantalla>
+      <EncabezadoPantalla titulo={voz.secciones.perfil} alVolver={volver} conPerfil={false} />
+      {contenido}
+    </Pantalla>
+  );
+}
