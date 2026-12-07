@@ -7,3 +7,25 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Configuración local: nunca al repositorio (solo .env.example)
+.env
+.env.*
+!.env.example
+
+# Expo y Node
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+npm-debug.*
+.metro-health-check*
+
+# Claude Code: la configuración local de cada persona
+.claude/settings.local.json
+
+# Carpetas nativas generadas (Continuous Native Generation)
+/ios
+/android
