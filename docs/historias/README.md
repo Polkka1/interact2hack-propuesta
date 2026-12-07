@@ -8,7 +8,7 @@ Salen del nivel 1 del MVP ([PRD §6](../prd/interact2hack.md#6-alcance-del-mvp))
 
 | Épica | Historia | Nivel MVP | Decisión | Prototipo | Spec | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| [E1 Entrada a la app](E1-entrada.md) | H1.1 Ver el splash con Nooby | 1 | D11 | ★ | [H1.1](../specs/H1.1-splash.md) | Pendiente |
+| [E1 Entrada a la app](E1-entrada.md) | H1.1 Ver el splash con Nooby | 1 | D11 | ★ | [H1.1](../specs/H1.1-splash.md) | Hecha |
 | | H1.2 Crear mi cuenta | 1 | D1, D2 | ★ | [H1.2](../specs/H1.2-crear-cuenta.md) | Pendiente |
 | | H1.3 Entrar y cerrar sesión | 1 | D2 (P7) | ★ | [H1.3](../specs/H1.3-entrar-y-salir.md) | Pendiente |
 | | H1.4 Continuar como invitado | 2 | S1 | ★ | [H1.4](../specs/H1.4-invitado.md) | Pendiente |
