@@ -1,0 +1,39 @@
+import {
+  createUserWithEmailAndPassword,
+  signInAnonymously,
+  signInWithEmailAndPassword,
+  signOut,
+} from 'firebase/auth';
+import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
+
+import { normalizarCelular, type DatosRegistro } from '@/logica/validar';
+import { obtenerAuth, obtenerDb } from './firebase';
+
+/**
+ * Crea la cuenta (D1) y guarda solo los datos de D2 en usuarios/{uid}. La contraseña la maneja Firebase
+ * Authentication y no se guarda en Firestore.
+ */
+export async function crearCuenta(datos: DatosRegistro) {
+  const correo = datos.correo.trim();
+  const credencial = await createUserWithEmailAndPassword(obtenerAuth(), correo, datos.contrasena);
+  await setDoc(doc(obtenerDb(), 'usuarios', credencial.user.uid), {
+    nombre: datos.nombre.trim(),
+    apellido: datos.apellido.trim(),
+    correo,
+    celular: normalizarCelular(datos.celular),
+    creado: serverTimestamp(),
+  });
+}
+
+export async function entrar(correo: string, contrasena: string) {
+  await signInWithEmailAndPassword(obtenerAuth(), correo.trim(), contrasena);
+}
+
+/** Modo invitado (S1): sesión anónima, sin datos personales. */
+export async function entrarComoInvitado() {
+  await signInAnonymously(obtenerAuth());
+}
+
+export async function salir() {
+  await signOut(obtenerAuth());
+}

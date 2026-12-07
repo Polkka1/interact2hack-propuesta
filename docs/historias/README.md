@@ -9,9 +9,9 @@ Salen del nivel 1 del MVP ([PRD §6](../prd/interact2hack.md#6-alcance-del-mvp))
 | Épica | Historia | Nivel MVP | Decisión | Prototipo | Spec | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
 | [E1 Entrada a la app](E1-entrada.md) | H1.1 Ver el splash con Nooby | 1 | D11 | ★ | [H1.1](../specs/H1.1-splash.md) | Hecha |
-| | H1.2 Crear mi cuenta | 1 | D1, D2 | ★ | [H1.2](../specs/H1.2-crear-cuenta.md) | Pendiente |
-| | H1.3 Entrar y cerrar sesión | 1 | D2 (P7) | ★ | [H1.3](../specs/H1.3-entrar-y-salir.md) | Pendiente |
-| | H1.4 Continuar como invitado | 2 | S1 | ★ | [H1.4](../specs/H1.4-invitado.md) | Pendiente |
+| | H1.2 Crear mi cuenta | 1 | D1, D2 | ★ | [H1.2](../specs/H1.2-crear-cuenta.md) | Hecha |
+| | H1.3 Entrar y cerrar sesión | 1 | D2 (P7) | ★ | [H1.3](../specs/H1.3-entrar-y-salir.md) | Hecha |
+| | H1.4 Continuar como invitado | 2 | S1 | ★ | [H1.4](../specs/H1.4-invitado.md) | Hecha |
 | [E2 Navegación](E2-navegacion.md) | H2.1 Moverme entre las secciones | 1 | PRD §4, S11 | ★ | [H2.1](../specs/H2.1-navegacion.md) | Pendiente |
 | [E3 Agenda](E3-agenda.md) | H3.1 Ver qué pasa ahora y qué sigue | 1 | D13, E1 | ★ | [H3.1](../specs/H3.1-agenda.md) | Pendiente |
 | | H3.2 Ver el lugar de una actividad en el mapa | 2 | E2 | — | — | Pendiente (falta el plano, A6) |
