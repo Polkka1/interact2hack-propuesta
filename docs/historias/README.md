@@ -16,7 +16,7 @@ Salen del nivel 1 del MVP ([PRD §6](../prd/interact2hack.md#6-alcance-del-mvp))
 | [E3 Agenda](E3-agenda.md) | H3.1 Ver qué pasa ahora y qué sigue | 1 | D13, E1 | ★ | [H3.1](../specs/H3.1-agenda.md) | Hecha |
 | | H3.2 Ver el lugar de una actividad en el mapa | 2 | E2 | — | — | Pendiente (falta el plano, A6) |
 | [E4 Retos](E4-retos.md) | H4.1 Ver la lista de retos | 1 | D6, S5 | ★ | [H4.1](../specs/H4.1-lista-retos.md) | Hecha |
-| | H4.2 Ver el detalle de un reto | 1 | D7 | ★ | [H4.2](../specs/H4.2-detalle-reto.md) | Pendiente |
+| | H4.2 Ver el detalle de un reto | 1 | D7 | ★ | [H4.2](../specs/H4.2-detalle-reto.md) | Hecha |
 | [E5 Auspiciantes y mentores](E5-aliados.md) | H5.1 Ver la página de un auspiciante | 1 | D8, D9 | — | — | Pendiente (sin contenido, A10) |
 | | H5.2 Ver el perfil de un mentor | 1 | D8, D9 | — | — | Pendiente (sin contenido, A10) |
 | [E6 Perfil](E6-perfil.md) | H6.1 Ver mi perfil | 1 | D4, D5 | ★ | [H6.1](../specs/H6.1-perfil.md) | Pendiente |
