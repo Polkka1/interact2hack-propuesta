@@ -36,7 +36,7 @@ export default function Splash() {
     >
       <View style={{ flex: 1, alignItems: 'center', gap: espacio.xxl }}>
         <Logo ancho={medidas.logo.splash} />
-        <CajaNooby tamano="splash" variante="cuerpo" />
+        <CajaNooby tamano="splash" variante="respira" />
         <BloquesCarga />
       </View>
       <EscenaPixel alto={medidas.escena.splash + margenes.bottom} />

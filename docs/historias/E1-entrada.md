@@ -7,11 +7,11 @@ Abrir la app, reconocer el evento y entrar con una cuenta propia o como invitado
 
 **Como** asistente que abre la app, **quiero** ver el logo del evento y a Nooby al arrancar **para** reconocer que es la app oficial de Interact2Hack.
 
-- **Decisión:** D11 (P1, P4).
-- **CA1.** Al abrir la app se ve el logo de Interact2Hack, a Nooby dentro de su caja lavanda y la escena pixel, sobre fondo negro, sin otro texto.
-- **CA2.** El logo y Nooby son los archivos del cliente sin modificar (`assets/marca/` es una copia exacta de `docs/diseno/marca/`).
+- **Decisión:** D11, D12 (P1, P2, P4).
+- **CA1.** Al abrir la app se ve el logo de Interact2Hack, a Nooby pixel respirando dentro de su caja lavanda y la escena pixel, sobre fondo negro, sin otro texto.
+- **CA2.** El logo es el archivo del cliente sin modificar (`assets/marca/` es una copia exacta de `docs/diseno/marca/`) y Nooby es la versión pixel del equipo (D12), escalada sin suavizar el pixel.
 - **CA3.** El splash dura entre 1,5 y 3 segundos y luego lleva a la agenda si hay sesión (registrada o invitada) o a la pantalla de acceso si no la hay.
-- **CA4.** Con «reducir movimiento» activado en el teléfono, la escena y los bloques de carga no se animan.
+- **CA4.** Con «reducir movimiento» activado en el teléfono, la escena, los bloques de carga y Nooby no se animan.
 
 ## ★ H1.2 · Crear mi cuenta
 

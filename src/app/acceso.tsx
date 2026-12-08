@@ -4,6 +4,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Boton } from '@/componentes/Boton';
+import { CajaNooby } from '@/componentes/CajaNooby';
 import { CampoTexto } from '@/componentes/CampoTexto';
 import { EscenaPixel } from '@/componentes/EscenaPixel';
 import { Logo } from '@/componentes/Logo';
@@ -68,8 +69,19 @@ export default function Acceso() {
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colores.fondo }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: margenes.bottom + espacio.xl }}>
-        <View style={{ paddingTop: margenes.top + espacio.xl, alignItems: 'center' }}>
+        <View
+          style={{
+            paddingTop: margenes.top + espacio.xl,
+            paddingHorizontal: espacio.l,
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: espacio.xl,
+          }}
+        >
           <Logo ancho={medidas.logo.acceso} />
+          {/* Nooby saluda y se prende en llamas si falla la entrada; el mensaje de error dice qué pasó. */}
+          <CajaNooby tamano="estado" variante={errorGeneral ? 'fuego' : 'saluda'} />
         </View>
         <EscenaPixel alto={medidas.escena.acceso} />
 

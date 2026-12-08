@@ -42,6 +42,7 @@ export default function Perfil() {
     contenido = (
       <EstadoPantalla
         tipo="vacio"
+        nooby="saluda"
         titulo={voz.perfil.invitadoTitulo}
         mensaje={voz.perfil.invitadoMensaje}
         accion={<Boton texto={voz.botones.crearCuenta} alPresionar={() => router.replace('/acceso')} />}

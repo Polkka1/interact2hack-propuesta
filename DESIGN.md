@@ -167,8 +167,9 @@ Todos viven en `src/componentes/`, con props en español y estilos que usan solo
 - Cuadrado `profundo` con borde 2 `primario` e iniciales en Jersey 10. Con foto (PRD D5), la foto ocupa el cuadrado.
 
 ### `CajaNooby`
-- Props: `tamano` (`'splash' | 'estado'`: 168 o 96), `variante` (`'cuerpo' | 'fuego'`).
-- Cuadro `cajaNooby` (lavanda), borde 2 `sobrePrimario` y `sombra.dura` en `profundo`. Dentro, Nooby ocupa el 84 % con `resizeMode="contain"`. Es el único fondo claro de la app. Ver §5.
+- Props: `tamano` (`'splash' | 'estado'`: 168 o 96), `variante` (`'saluda' | 'pose' | 'fuego' | 'respira'`).
+- Cuadro `cajaNooby` (lavanda), borde 2 `sobrePrimario` y `sombra.dura` en `profundo`. Dentro, el sprite de Nooby pixel a `noobyPixel` (80 en los estados, 160 en el splash). Es el único fondo claro de la app. Ver §5.
+- `respira` alterna los 8 cuadros cada 100 ms, apilados para que no parpadee; con «reducir movimiento» se queda en el primero.
 
 ### `EscenaPixel`
 - Paisaje pixel nocturno en 3 capas (cielo con estrellas, edificios lejanos y cercanos con ventanas `primario` y alguna `acento`). Las capas se desplazan a distinta velocidad (paralaje) en un bucle horizontal.
@@ -176,8 +177,8 @@ Todos viven en `src/componentes/`, con props en español y estilos que usan solo
 
 ### `EstadoPantalla`
 - Props: `tipo` (`'cargando' | 'vacio' | 'error' | 'sinConexion'`), `titulo`, `mensaje`, `alReintentar?`.
-- `cargando`: cinco bloques que se llenan en orden y «CARGANDO…»; `accessibilityRole="progressbar"`.
-- `vacio`: `CajaNooby` de 96, título y mensaje.
+- `cargando`: `CajaNooby` de 96 en variante `respira`, cinco bloques que se llenan en orden y «CARGANDO…»; `accessibilityRole="progressbar"`.
+- `vacio`: `CajaNooby` de 96 en variante `pose` (o `saluda` con la prop `nooby`, cuando el vacío invita a hacer algo), título y mensaje.
 - `error`: fondo `errorFondo`, borde `error`, `CajaNooby` de 96 en variante `fuego`, título «✕ …», mensaje y `Boton` secundario «Reintentar».
 - `sinConexion`: fondo `avisoFondo`, borde `aviso`, ícono sin señal, «! ESTÁS SIN CONEXIÓN», mensaje y «Reintentar» (y `accion` debajo, si la hay). Solo cuando la sección no tiene datos guardados: entonces reemplaza **todo** su contenido (PRD S8). Si hay datos guardados, se usa `AvisoConexion`. `accessibilityRole="alert"`.
 
@@ -196,8 +197,8 @@ Las mismas 8 secciones del PRD §4, con los mismos campos. La columna «Nivel» 
 
 | Sección | Dónde está | Nivel | Componentes |
 | --- | --- | --- | --- |
-| Splash con Nooby | Al abrir la app | 1 | Logo del cliente arriba, `CajaNooby` (168), bloques de `EstadoPantalla` cargando y `EscenaPixel` abajo, todo sobre `fondo`. Sin otro texto |
-| Registro e inicio de sesión | Después del splash sin sesión; «Entrar» del encabezado en modo invitado | 1 (invitado: 2) | Logo · `EscenaPixel` corta · pestañas «Entrar / Crear cuenta» · Crear cuenta: `CampoTexto` nombre, apellido, correo, celular y contraseña (PRD D2) · Entrar: `CampoTexto` correo y contraseña · `Boton` primario «Crear cuenta» o «Entrar» · `Boton` texto «Continuar como invitado» (S1) |
+| Splash con Nooby | Al abrir la app | 1 | Logo del cliente arriba, `CajaNooby` (168, `respira`), bloques de `EstadoPantalla` cargando y `EscenaPixel` abajo, todo sobre `fondo`. Sin otro texto |
+| Registro e inicio de sesión | Después del splash sin sesión; «Entrar» del encabezado en modo invitado | 1 (invitado: 2) | Logo y a su derecha `CajaNooby` (96, `saluda`; `fuego` mientras se ve un error de entrada) · `EscenaPixel` corta · pestañas «Entrar / Crear cuenta» · Crear cuenta: `CampoTexto` nombre, apellido, correo, celular y contraseña (PRD D2) · Entrar: `CampoTexto` correo y contraseña · `Boton` primario «Crear cuenta» o «Entrar» · `Boton` texto «Continuar como invitado» (S1) |
 | Agenda | Pestaña «Agenda» | 1 | `EncabezadoPantalla` · `SelectorDia` · lista de `TarjetaActividad` (hora de inicio y fin, título, lugar) ordenada por hora, con la actividad en curso visible sin desplazarse (E1) · `BarraNavegacion`. Al tocar la tarjeta se ve la descripción |
 | Retos | Pestaña «Retos» | 1 | `EncabezadoPantalla` · texto de apoyo · lista de `TarjetaReto` (número, nombre, categoría, descripción corta) · detalle del reto con categoría y descripción completa, sin acciones (D6, D7) · `BarraNavegacion` |
 | Auspiciantes y mentores | Pestaña «Aliados» | 1 | `EncabezadoPantalla` · sección Auspiciantes y sección Mentores con `TarjetaAliado` · página del auspiciante y perfil del mentor (D8, D9) · `BarraNavegacion` |
@@ -213,9 +214,18 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Sin in
 
 - Se usan los archivos de [`docs/diseno/marca/`](docs/diseno/marca/LEEME.md) **sin modificar**: no se recolorean, deforman, rotan ni redibujan, y no se les aplican filtros (tampoco efectos pixel al logo).
 - **Logo:** solo sobre `fondo`, `superficie` o `profundo`, nunca sobre fondos claros (desaparece «HACK»). Mide al menos 96 de ancho, con un margen libre igual a la altura del «2». El ícono de la app es el monograma «I2H» del cliente (`icono-i2h.png`).
-- **Nooby** es un gato morado con dos antenas verdes. Hay dos versiones del cliente: `nooby.png` (cuerpo entero, para el splash y los vacíos) y `nooby-fuego.png` (cabeza en llamas, para el error). Siempre va dentro de su `CajaNooby`.
-- **Versión 8 bit (pendiente):** el cliente permite reinterpretarlo en 8 bit si se mantiene su diseño (PRD D12): chibi, contorno oscuro de un pixel, 2 o 3 tonos planos por color (referencia R2). Cuando exista, se escala por múltiplos enteros (×2, ×3) sin suavizar el pixel.
-- Nooby mide al menos 96, con 16 libres alrededor de su caja. Aparece en el splash y en los estados vacío y error. Nunca encima de información, en tarjetas ni en encabezados.
+- **Nooby** es un gato morado con dos antenas verdes. La app usa su **versión pixel** (PRD D12), hecha por el equipo a partir del Nooby del cliente: sprites de 80 × 80 en `assets/nooby-pixel/`. Siempre va dentro de su `CajaNooby`. Cada pose tiene un uso:
+
+  | Variante | Archivo | Dónde |
+  | --- | --- | --- |
+  | `respira` | `nooby-respira/cuadro-0…7.png` (8 cuadros, 100 ms) | Splash y `EstadoPantalla` cargando |
+  | `saluda` | `nooby-cuerpo.png` | Acceso y vacíos que invitan a hacer algo (perfil del invitado) |
+  | `pose` | `nooby-pose-cintura.png` | Vacíos y secciones en espera |
+  | `fuego` | `nooby-error.png` | `EstadoPantalla` error y acceso mientras se ve un error |
+
+- El pixel nunca se suaviza: `scripts/escalar-nooby.ps1` escala cada sprite a ×6 con vecino más cercano (`assets/nooby-pixel/x6/`, los cuadros de `respira` recortados a 80 × 80) y la app lo muestra a múltiplos enteros del sprite (80 o 160). No se recolorea ni se redibuja.
+- Los PNG del cliente (`nooby.png`, `nooby-fuego.png`) siguen en `docs/diseno/marca/` como referencia de su diseño.
+- Nooby mide al menos 96 con su caja, con 16 libres alrededor. Aparece en el splash, el acceso y los estados cargando, vacío y error. Nunca encima de información, en tarjetas ni en encabezados.
 
 ## 6. Voz y textos
 
@@ -254,7 +264,7 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Sin in
 | Jersey 10 en títulos, horas y etiquetas desde 16 | Jersey 10 en párrafos o por debajo de 16 |
 | Esquinas rectas y bordes de 2 | Esquinas redondeadas o bordes finos de 1 |
 | Sombra dura desplazada 4, 4 en el botón primario | Sombras difusas, `elevation` o degradados en tarjetas |
-| Nooby dentro de su caja, en el splash y en los vacíos | Nooby decorando tarjetas o encabezados |
+| Nooby pixel dentro de su caja, en el splash, el acceso y los estados | Nooby decorando tarjetas o encabezados, o escalado con suavizado |
 | El logo del cliente tal cual, sobre fondo oscuro | El logo pixelizado, recoloreado o sobre fondo claro |
 | Lo último que cargó, con «! Sin conexión · datos de las 14:05» y «Reintentar» | Mostrar la agenda guardada sin avisar, o dejar la sección sin uso por perder internet |
 | Reutilizar `Boton`, tarjetas y `EstadoPantalla` | Un `Pressable` con estilos nuevos en cada pantalla |
@@ -267,7 +277,7 @@ Cada una con a quién preguntarle (el punto abierto del PRD) y lo que se hace mi
 | Pendiente | A quién | Mientras tanto |
 | --- | --- | --- |
 | PNG oficiales de Nooby (PRD A11) | Cliente (equipo de diseño); el docente ya los pidió | Se usan dos capas exportadas sin cambios de `ARTE MADRE.psd`. Cuando lleguen, se reemplazan los archivos de `docs/diseno/marca/` y `assets/marca/` con los mismos nombres |
-| Nooby en 8 bit (PRD D12, nivel 2) | Equipo, con visto bueno del cliente | Se usa el Nooby del cliente. Propuesta: sprite de 48 × 48 hecho en Aseprite desde el original, sin animación en el splash |
+| Nooby en 8 bit (PRD D12, nivel 2) | Equipo, con visto bueno del cliente | En uso: sprites pixel de 80 × 80 del equipo (§5), con Nooby respirando en el splash. Falta confirmar el visto bueno del cliente |
 | Arte final de la `EscenaPixel` | Organización (lugar, A2) | Edificios genéricos generados. Si se confirma el Campus Cumbayá, se dibuja su silueta |
 | Qué ve el invitado (PRD A12) | Equipo y cliente | Todo el contenido; el Perfil muestra «Crea tu cuenta…» (PRD S1) |
 | Fotos de mentores (PRD A10) | Organización | `Avatar` con iniciales; admite foto cuando llegue |

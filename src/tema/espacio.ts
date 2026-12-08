@@ -39,8 +39,8 @@ export const toque = {
 /** Medidas fijas de componentes que DESIGN.md §2.6 y §3 nombran. */
 export const medidas = {
   cajaNooby: { splash: 168, estado: 96 },
-  /** Nooby ocupa el 84 % de su caja. */
-  noobyEnCaja: 0.84,
+  /** Lado de Nooby pixel (sprite de 80 × 80) en su caja: ×1 en los estados, ×2 en el splash. */
+  noobyPixel: { splash: 160, estado: 80 },
   avatar: { encabezado: 44, aliado: 56, perfil: 96 },
   inicialesAvatar: { 44: 20, 56: 24, 96: 40 },
   logo: { minimo: 96, splash: 200, acceso: 160 },
