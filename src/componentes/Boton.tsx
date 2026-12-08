@@ -65,6 +65,9 @@ export function Boton({ texto, alPresionar, variante = 'primario', deshabilitado
               : 'transparent';
         const colorTexto = inactivo ? 'textoSuave' : primario ? (pressed ? 'sobreAcento' : 'sobrePrimario') : 'primario';
         const borde = inactivo ? colores.borde : primario ? colores.sobrePrimario : colores.primario;
+        // Siempre un arreglo: pasar de [..] a undefined hace que Fabric mande null y processTransform falle.
+        const hundido = primario && pressed && !inactivo;
+        const desplazamiento = [{ translateX: hundido ? sombra.dura.x : 0 }, { translateY: hundido ? sombra.dura.y : 0 }];
         return (
           <ConSombra activa={primario && !inactivo && !pressed}>
             <View
@@ -76,7 +79,7 @@ export function Boton({ texto, alPresionar, variante = 'primario', deshabilitado
                 backgroundColor: fondo,
                 borderWidth: grosor.borde,
                 borderColor: borde,
-                transform: primario && pressed && !inactivo ? [{ translateX: sombra.dura.x }, { translateY: sombra.dura.y }] : undefined,
+                transform: desplazamiento,
               }}
             >
               <Texto estilo="etiqueta" tamano={tamanos.boton} color={colorTexto}>
