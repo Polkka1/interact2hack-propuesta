@@ -35,6 +35,8 @@ export default function Perfil() {
     }
   };
 
+  const botonSalir = <Boton texto={voz.botones.cerrarSesion} variante="texto" alPresionar={cerrarSesion} cargando={saliendo} />;
+
   let contenido;
   if (esInvitado) {
     contenido = (
@@ -46,11 +48,15 @@ export default function Perfil() {
       />
     );
   } else if (estado === 'sinConexion') {
-    contenido = <EstadoPantalla tipo="sinConexion" alReintentar={reintentar} />;
+    // Cerrar sesión funciona sin internet: nadie queda atrapado si el perfil nunca cargó.
+    contenido = <EstadoPantalla tipo="sinConexion" alReintentar={reintentar} accion={botonSalir} />;
   } else if (estado === 'cargando') {
     contenido = <EstadoPantalla tipo="cargando" />;
   } else if (!perfil) {
-    contenido = <EstadoPantalla tipo="error" titulo={voz.perfil.errorTitulo} mensaje={voz.estados.errorMensaje} alReintentar={reintentar} />;
+    // Si el perfil no carga (por ejemplo, la cuenta no tiene usuarios/{uid}), la persona igual puede salir.
+    contenido = (
+      <EstadoPantalla tipo="error" titulo={voz.perfil.errorTitulo} mensaje={voz.estados.errorMensaje} alReintentar={reintentar} accion={botonSalir} />
+    );
   } else {
     contenido = (
       <View style={{ alignItems: 'center', gap: espacio.m, paddingTop: espacio.xl }}>
@@ -61,9 +67,7 @@ export default function Perfil() {
         <Texto estilo="nota" color="textoSuave">
           {perfil.correo}
         </Texto>
-        <View style={{ marginTop: espacio.xl }}>
-          <Boton texto={voz.botones.cerrarSesion} variante="texto" alPresionar={cerrarSesion} cargando={saliendo} />
-        </View>
+        <View style={{ marginTop: espacio.xl }}>{botonSalir}</View>
       </View>
     );
   }

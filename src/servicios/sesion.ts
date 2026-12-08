@@ -1,5 +1,6 @@
 import {
   createUserWithEmailAndPassword,
+  deleteUser,
   signInAnonymously,
   signInWithEmailAndPassword,
   signOut,
@@ -17,13 +18,19 @@ import { borrarGuardadosDeSesion } from './guardado';
 export async function crearCuenta(datos: DatosRegistro) {
   const correo = datos.correo.trim();
   const credencial = await createUserWithEmailAndPassword(obtenerAuth(), correo, datos.contrasena);
-  await setDoc(doc(obtenerDb(), 'usuarios', credencial.user.uid), {
-    nombre: datos.nombre.trim(),
-    apellido: datos.apellido.trim(),
-    correo,
-    celular: normalizarCelular(datos.celular),
-    creado: serverTimestamp(),
-  });
+  try {
+    await setDoc(doc(obtenerDb(), 'usuarios', credencial.user.uid), {
+      nombre: datos.nombre.trim(),
+      apellido: datos.apellido.trim(),
+      correo,
+      celular: normalizarCelular(datos.celular),
+      creado: serverTimestamp(),
+    });
+  } catch (error) {
+    // Sin usuarios/{uid} la cuenta queda sin perfil: se borra para que la persona pueda crearla otra vez.
+    await deleteUser(credencial.user).catch(() => signOut(obtenerAuth()));
+    throw error;
+  }
 }
 
 export async function entrar(correo: string, contrasena: string) {

@@ -179,7 +179,7 @@ Todos viven en `src/componentes/`, con props en español y estilos que usan solo
 - `cargando`: cinco bloques que se llenan en orden y «CARGANDO…»; `accessibilityRole="progressbar"`.
 - `vacio`: `CajaNooby` de 96, título y mensaje.
 - `error`: fondo `errorFondo`, borde `error`, `CajaNooby` de 96 en variante `fuego`, título «✕ …», mensaje y `Boton` secundario «Reintentar».
-- `sinConexion`: fondo `avisoFondo`, borde `aviso`, ícono sin señal, «! ESTÁS SIN CONEXIÓN», mensaje y «Reintentar». Solo cuando la sección no tiene datos guardados: entonces reemplaza **todo** su contenido (PRD S8). Si hay datos guardados, se usa `AvisoConexion`. `accessibilityRole="alert"`.
+- `sinConexion`: fondo `avisoFondo`, borde `aviso`, ícono sin señal, «! ESTÁS SIN CONEXIÓN», mensaje y «Reintentar» (y `accion` debajo, si la hay). Solo cuando la sección no tiene datos guardados: entonces reemplaza **todo** su contenido (PRD S8). Si hay datos guardados, se usa `AvisoConexion`. `accessibilityRole="alert"`.
 
 ### `AvisoConexion`
 - Props: `guardado` (fecha de los datos que se muestran; el título dice «datos de las 14:05», o «datos del 19/02, 14:05» si son de otro día, en hora de Ecuador), `alReintentar`.
@@ -201,7 +201,7 @@ Las mismas 8 secciones del PRD §4, con los mismos campos. La columna «Nivel» 
 | Agenda | Pestaña «Agenda» | 1 | `EncabezadoPantalla` · `SelectorDia` · lista de `TarjetaActividad` (hora de inicio y fin, título, lugar) ordenada por hora, con la actividad en curso visible sin desplazarse (E1) · `BarraNavegacion`. Al tocar la tarjeta se ve la descripción |
 | Retos | Pestaña «Retos» | 1 | `EncabezadoPantalla` · texto de apoyo · lista de `TarjetaReto` (número, nombre, categoría, descripción corta) · detalle del reto con categoría y descripción completa, sin acciones (D6, D7) · `BarraNavegacion` |
 | Auspiciantes y mentores | Pestaña «Aliados» | 1 | `EncabezadoPantalla` · sección Auspiciantes y sección Mentores con `TarjetaAliado` · página del auspiciante y perfil del mentor (D8, D9) · `BarraNavegacion` |
-| Perfil | Avatar del encabezado | 1 (foto: 2) | `EncabezadoPantalla` con volver · `Avatar` de 96 (iniciales; con foto cuando exista) · nombre y correo (D5) · `Boton` secundario «Cambiar foto» (nivel 2) · `Boton` texto «Cerrar sesión». Solo la propia persona (D4). En modo invitado: `EstadoPantalla` vacío con «Crea tu cuenta para ver tu perfil…» y `Boton` primario «Crear cuenta» |
+| Perfil | Avatar del encabezado | 1 (foto: 2) | `EncabezadoPantalla` con volver · `Avatar` de 96 (iniciales; con foto cuando exista) · nombre y correo (D5) · `Boton` secundario «Cambiar foto» (nivel 2) · `Boton` texto «Cerrar sesión», que también aparece en el error de carga del perfil y sin conexión (si el perfil nunca cargó), para que nadie quede atrapado en su sesión. Solo la propia persona (D4). En modo invitado: `EstadoPantalla` vacío con Nooby `saluda`, «Crea tu cuenta para ver tu perfil…» y `Boton` primario «Crear cuenta» |
 | Mapa | Pestaña «Mapa» | 2 | `EncabezadoPantalla` · plano 2D del lugar con `PuntoMapa` · leyenda numerada debajo; si viene de la agenda, el punto llega seleccionado (E2, E3) · `BarraNavegacion` |
 | Anuncios | Pestaña «Avisos» | 2 | `EncabezadoPantalla` · lista de `TarjetaAnuncio` (título, texto, hora), el más reciente primero · vacío con `EstadoPantalla` (S2) · `BarraNavegacion` |
 

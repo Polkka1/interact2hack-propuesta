@@ -63,6 +63,7 @@ export function useDocumento<T>(coleccion: string, id: string | undefined) {
           return;
         }
         if (!resultado.exists()) {
+          if (__DEV__) console.warn(`[useDocumento] ${coleccion}/${id} no existe en Firestore`);
           setDato(null);
           setGuardado(null);
           setEstado('noExiste');
@@ -76,6 +77,7 @@ export function useDocumento<T>(coleccion: string, id: string | undefined) {
       })
       .catch((error) => {
         if (!vigente) return;
+        if (__DEV__) console.warn(`[useDocumento] ${coleccion}/${id}: ${(error as { code?: string })?.code ?? error}`);
         const siguiente = estadoPorError(error);
         if (siguiente === 'sinConexion') void usarGuardado();
         else setEstado(siguiente);

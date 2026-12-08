@@ -62,9 +62,10 @@ export function EstadoPantalla({ tipo, titulo, mensaje, alReintentar, accion }: 
             {mensaje ?? voz.estados.sinConexionMensaje}
           </Texto>
         </View>
-        {alReintentar ? (
-          <View style={{ marginTop: espacio.l, alignItems: 'flex-start' }}>
-            <Boton texto={voz.botones.reintentar} variante="secundario" alPresionar={alReintentar} />
+        {alReintentar || accion ? (
+          <View style={{ marginTop: espacio.l, alignItems: 'flex-start', gap: espacio.m }}>
+            {alReintentar ? <Boton texto={voz.botones.reintentar} variante="secundario" alPresionar={alReintentar} /> : null}
+            {accion ? <View style={{ alignSelf: 'flex-start' }}>{accion}</View> : null}
           </View>
         ) : null}
       </View>
