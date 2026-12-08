@@ -100,7 +100,7 @@ src/
   servicios/ hooks/      Firebase, sesión, conexión y lectura de datos
 assets/                  Logo, Nooby y la fuente Jersey 10 (copias sin modificar de docs/diseno/)
 datos-prueba/            Agenda y retos de ejemplo
-scripts/                 revisar-tokens.mjs (hook) y cargar-datos-prueba.mjs
+scripts/                 revisar-tokens.mjs (npm run revisar y hook design-guard) y cargar-datos-prueba.mjs
 firestore.rules          Reglas de seguridad de Firestore
 docs/
   cliente/respuestas.md  Preguntas del Avance 1 con las respuestas del cliente

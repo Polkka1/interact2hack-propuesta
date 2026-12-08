@@ -42,7 +42,7 @@ src/
   hooks/                  useSesion, useColeccion, useConexion
 assets/                   Fuentes y archivos de marca (copias sin modificar de docs/diseno/)
 datos-prueba/             JSON de ejemplo para Firestore, todos con esPrueba: true
-scripts/                  revisar-tokens.mjs (lo usa el hook) y cargar-datos-prueba.mjs
+scripts/                  revisar-tokens.mjs (npm run revisar; el hook design-guard usa sus reglas) y cargar-datos-prueba.mjs
 firestore.rules           Reglas de seguridad de Firestore
 ```
 
@@ -50,7 +50,7 @@ Importa con el alias `@/` (apunta a `src/`): `import { colores } from '@/tema'`.
 
 ## Reglas de código
 
-1. **Los tokens mandan.** Importa de `src/tema` (`colores`, `espacio`, `radio`, `grosor`, `sombra`, `texto`, `fuentes`, `toque`, `voz`). Fuera de `src/tema/` no escribas colores (`#…`, `rgb(`), familias de fuente ni textos de la voz sueltos. Los hooks de `.claude/` lo revisan después de cada edición.
+1. **Los tokens mandan.** Importa de `src/tema` (`colores`, `espacio`, `radio`, `grosor`, `sombra`, `texto`, `fuentes`, `toque`, `voz`). Fuera de `src/tema/` no escribas colores (`#…`, `rgb(`), familias de fuente ni textos de la voz sueltos. El hook `.claude/hooks/design-guard.mjs` lo revisa después de cada edición.
 2. **Nombres en español**, igual que DESIGN.md: componentes (`Boton`, `TarjetaReto`), props (`alPresionar`, `variante`), archivos y funciones.
 3. **Reutiliza** `Boton`, `CampoTexto`, las tarjetas y `EstadoPantalla`. Nada de un `Pressable` con estilos nuevos en cada pantalla.
 4. Todo es **rectangular** (`radio.ninguno`), bordes de 2, sombra dura dibujada con una vista desplazada (no `shadow*` ni `elevation`). Lima (`acento`) solo para «ahora», uno por pantalla.

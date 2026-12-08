@@ -23,7 +23,7 @@ Sigue estos pasos en orden. No te saltes ninguno.
 ## 3. Implementa
 
 - Valores solo desde `src/tema` (`colores`, `espacio`, `radio`, `grosor`, `sombra`, `texto`, `fuentes`, `toque`, `voz`). Si falta un token o un texto, agrégalo en `src/tema/` y en DESIGN.md en el mismo cambio.
-- Si el hook de `.claude/settings.json` te devuelve un error de «valores de marca fuera de src/tema/», corrige el archivo; no lo desactives.
+- Si el hook design-guard (`.claude/hooks/design-guard.mjs`) te devuelve un error de «valores de marca fuera de src/tema/», corrige el archivo; no lo desactives.
 - Lógica pura (validaciones, cálculos de agenda) en `src/logica/` con su archivo `.test.ts`.
 - Cada pantalla que lee datos usa `EstadoPantalla` para cargando, vacío, error y sin conexión.
 
