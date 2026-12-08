@@ -1,6 +1,6 @@
 # PRD · App Interact2Hack
 
-- **Versión:** 1.1 · 7 de diciembre de 2026 (los cambios frente a la 1.0 están en la [§10](#10-tabla-de-cambios))
+- **Versión:** 1.2 · 7 de diciembre de 2026 (los cambios frente a la 1.0 están en la [§10](#10-tabla-de-cambios))
 - **Equipo:** Nikolai Enríquez
 - **Fuente:** [respuestas del cliente](../cliente/respuestas.md). Cada decisión cita la pregunta de la que sale (P1, P2…).
 - **Otras fuentes:**
@@ -25,7 +25,7 @@ El cliente no respondió preguntas sobre el evento en sí. Los datos de esta tab
 | Lugar | Campus Cumbayá, Universidad San Francisco de Quito | BB | Supuesto S10: los lugares de la agenda usan nombres genéricos («Teatro», «Salas por reto») | A2 · Organización |
 | Asistentes | Sin dato para 2027. Como referencia: 247 participantes, 55 equipos y 53 mentores en 2026 | RI | Se diseña para unas 250 personas usando la app al mismo tiempo | A3 · Organización |
 | Retos | 5 retos | BB | Supuesto S10: los datos de prueba tienen 5 retos | A10 · Organización |
-| Conectividad | Sin información | — | Se asume conexión intermitente: sin internet, la app muestra «Estás sin conexión» (S8) | A3 · Organización |
+| Conectividad | Sin información | — | Se asume un wifi débil: sin internet, la app sigue mostrando lo último que cargó, con un aviso que dice de qué hora son esos datos (S8) | A3 · Organización |
 
 ## 3. Usuarios y roles
 
@@ -99,7 +99,7 @@ Tres niveles. El primero es lo que el cliente pidió de forma explícita en la s
 - **Plataformas:** teléfonos Android e iOS (supuesto S6).
 - **Idioma:** español (supuesto S7).
 - **Accesibilidad:** texto con contraste mínimo de 4,5:1, controles de al menos 44 de alto, y estados comunicados con texto, no solo con color.
-- **Sin conexión:** la app no tiene modo sin conexión. Si no hay internet, cualquier sección muestra la pantalla «Estás sin conexión» con un botón para reintentar, en lugar de información que podría estar desactualizada (un aviso o un cambio de agenda que no llegó). Decisión del equipo, S8.
+- **Sin conexión:** el wifi del campus puede ser débil (A3), así que la app no se queda sin uso cuando se cae internet. Cada sección guarda lo último que cargó: la agenda y los retos quedan en el teléfono aunque se cierre la app; el perfil, solo mientras la app sigue abierta. Sin internet, la sección muestra esos datos con un aviso arriba, «! Sin conexión · datos de las 14:05», y un botón para reintentar, para que nadie confunda información vieja con información al día (un aviso o un cambio de agenda que no llegó). Solo si la sección nunca cargó en ese teléfono, muestra la pantalla «Estás sin conexión». Al volver la conexión, se actualiza sola. Decisión del equipo, S8.
 - **Privacidad:** solo se guardan los datos de D2 más la foto de perfil (D5). La contraseña no se guarda junto a los demás datos. Nadie, salvo el admin global, ve los datos de otra persona (D4). Qué pasa con los datos después del evento es un punto abierto (A7).
 - **Restricción técnica del curso:** la app se construye con React Native, Expo y Firebase.
 
@@ -126,7 +126,7 @@ El cliente no dio métricas. Estas son **propuestas del equipo** (supuesto S9) y
 | S5 | Cada reto muestra número, nombre, categoría y descripción | A10 |
 | S6 | La app funciona en Android y en iOS | A9 |
 | S7 | La app está solo en español | A9 |
-| S8 | Decisión del equipo: sin modo sin conexión. Sin internet, la app muestra «Estás sin conexión» y no muestra datos guardados, para que nadie actúe con información vieja | A3 |
+| S8 | Decisión del equipo: sin internet, cada sección muestra lo último que cargó con un aviso que dice de qué hora son esos datos. La pantalla «Estás sin conexión» queda solo para una sección que nunca cargó. Así la app sirve con un wifi débil y nadie confunde datos viejos con datos al día | A3 |
 | S9 | Las métricas de la sección 8 | A9 |
 | S10 | Los datos del evento que vienen del brandboard (fechas, 32 horas, Campus Cumbayá, 5 retos) son los de 2027 | A1, A2, A10 |
 | S11 | En la barra de navegación, «Auspiciantes y mentores» se llama «Aliados» y «Anuncios» se llama «Avisos», para que el nombre quepa en una pestaña del teléfono | A4 |
@@ -141,7 +141,7 @@ El cliente no dio métricas. Estas son **propuestas del equipo** (supuesto S9) y
 | --- | --- | --- | --- | --- |
 | A1 | ¿Las fechas son el 19, 20 y 21 de febrero de 2027 y el hackatón dura 32 horas? | Organización | Se usan esas fechas y esa duración (S10) | BB |
 | A2 | ¿El evento es en el Campus Cumbayá de la USFQ? ¿En qué edificios o espacios? | Organización | Lugares genéricos en los datos de prueba; se reemplazan con los nombres reales | BB |
-| A3 | ¿Cuántos asistentes se esperan? ¿Hay wifi para asistentes y qué tan confiable es? Si existe, ¿se incluyen en la app la red y la forma de conectarse? | Organización | Se diseña para unas 250 personas y conexión intermitente (S8). El wifi no aparece en la app | RI |
+| A3 | ¿Cuántos asistentes se esperan? ¿Hay wifi para asistentes y qué tan confiable es en las salas del evento con todos conectados? ¿Hay zonas sin señal de datos móviles? Si existe, ¿se incluyen en la app la red y la forma de conectarse? | Organización | Se diseña para unas 250 personas y un wifi débil: sin internet, la app muestra lo último que cargó, con aviso (S8). El wifi no aparece en la app. **Prioridad:** se pregunta antes de la presentación final del 15 de diciembre | RI |
 | A4 | ¿Qué es exactamente la sección Anuncios: avisos de la organización, novedades de la agenda u otra cosa? | Cliente | Avisos de la organización (S2); en el prototipo, pantalla de espera con Nooby | P19–P21 |
 | A5 | ¿Se puede iniciar sesión con una cuenta de Google además de correo y contraseña? | Cliente | Solo correo y contraseña (D2), con las reglas S13 y S14 | P7 |
 | A6 | ¿Quién entrega el plano del lugar y cuáles son los puntos que deben aparecer en el mapa? | Organización | El mapa queda en nivel 2 con pantalla de espera. Cuando llegue el plano: 2D con puntos numerados (E3) | P15 |
@@ -164,3 +164,5 @@ El cliente no dio métricas. Estas son **propuestas del equipo** (supuesto S9) y
 | 1.1 | §3 y A12: el invitado ve todo el contenido y el perfil le pide crear cuenta | A12 decía «por definir» sin propuesta |
 | 1.1 | §4: columna «Dónde está en la app» y número del reto en Retos | El prototipo debe mostrar las 8 secciones en la navegación; PRD y DESIGN.md deben decir lo mismo |
 | 1.1 | §7: la contraseña no se guarda con los demás datos | Aclara la regla de privacidad para el registro |
+| 1.2 | §2, §7, S8 y A3: sin internet, la app muestra lo último que cargó con el aviso «! Sin conexión · datos de las 14:05» y «Reintentar». La pantalla «Estás sin conexión» queda solo para una sección que nunca cargó | Feedback del Avance 2: si el wifi del campus es débil, reemplazar todo por «Estás sin conexión» deja la app sin uso |
+| 1.2 | A3: pregunta más precisa (confiabilidad en las salas con todos conectados, zonas sin datos móviles) y prioridad antes del 15 de diciembre | Feedback del Avance 2: confirmar A3 con la organización |

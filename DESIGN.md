@@ -13,7 +13,7 @@ Sistema de diseño de la app. Léelo antes de crear o modificar cualquier pantal
 2. **Una sola señal lima.** El lima `acento` significa «ahora» (actividad en curso, pestaña activa, botón presionado). Como máximo hay un elemento lima destacado por pantalla, y nunca es decoración ni fondo grande.
 3. **Pixel con propósito.** El estilo 8 bit vive en títulos, horas, etiquetas, bordes rectos y botones con sombra dura. Todo lo que se lee en frases va en Sora. Si lo pixel le quita legibilidad a algo, gana la legibilidad.
 4. **Legible a las 3 a. m.** Fondo negro, contraste de al menos 4,5:1 en todo texto y nada que dependa solo del color: cada estado lleva un símbolo y una palabra.
-5. **Información al día o ninguna.** Sin conexión, la app no muestra datos guardados: muestra «Estás sin conexión» con «Reintentar» (PRD S8). Nooby acompaña los estados vacíos, pero nunca tapa información.
+5. **Información con su hora.** Sin conexión, la app sigue mostrando lo último que cargó y avisa de qué hora son esos datos con `AvisoConexion`. Si la sección nunca cargó, muestra «Estás sin conexión» con «Reintentar» (PRD S8). Nunca muestra datos guardados sin avisar. Nooby acompaña los estados vacíos, pero nunca tapa información.
 
 ## 2. Tokens
 
@@ -179,7 +179,12 @@ Todos viven en `src/componentes/`, con props en español y estilos que usan solo
 - `cargando`: cinco bloques que se llenan en orden y «CARGANDO…»; `accessibilityRole="progressbar"`.
 - `vacio`: `CajaNooby` de 96, título y mensaje.
 - `error`: fondo `errorFondo`, borde `error`, `CajaNooby` de 96 en variante `fuego`, título «✕ …», mensaje y `Boton` secundario «Reintentar».
-- `sinConexion`: fondo `avisoFondo`, borde `aviso`, ícono sin señal, «! ESTÁS SIN CONEXIÓN», mensaje y «Reintentar». Reemplaza **todo** el contenido de la sección (PRD S8). `accessibilityRole="alert"`.
+- `sinConexion`: fondo `avisoFondo`, borde `aviso`, ícono sin señal, «! ESTÁS SIN CONEXIÓN», mensaje y «Reintentar». Solo cuando la sección no tiene datos guardados: entonces reemplaza **todo** su contenido (PRD S8). Si hay datos guardados, se usa `AvisoConexion`. `accessibilityRole="alert"`.
+
+### `AvisoConexion`
+- Props: `guardado` (fecha de los datos que se muestran; el título dice «datos de las 14:05», o «datos del 19/02, 14:05» si son de otro día, en hora de Ecuador), `alReintentar`.
+- Franja debajo del encabezado y encima del contenido, que sigue visible y se puede usar. Fondo `avisoFondo`, borde 2 `aviso`, `IconoPixel` «sinred» de 20 en `aviso`, «! SIN CONEXIÓN · DATOS DE LAS 14:05» en `texto.etiqueta` color `aviso`, «Puede haber cambios que todavía no ves.» en `texto.nota` `textoSuave` y `Boton` secundario «Reintentar».
+- `accessibilityRole="alert"`: el lector de pantalla la anuncia al aparecer. Desaparece sola cuando vuelve la conexión y los datos se actualizan.
 
 ### `IconoPixel`
 - Props: `nombre` (`'agenda' | 'retos' | 'mapa' | 'aliados' | 'anuncios' | 'sinred'`), `tamano` (20 o 24).
@@ -200,7 +205,7 @@ Las mismas 8 secciones del PRD §4, con los mismos campos. La columna «Nivel» 
 | Mapa | Pestaña «Mapa» | 2 | `EncabezadoPantalla` · plano 2D del lugar con `PuntoMapa` · leyenda numerada debajo; si viene de la agenda, el punto llega seleccionado (E2, E3) · `BarraNavegacion` |
 | Anuncios | Pestaña «Avisos» | 2 | `EncabezadoPantalla` · lista de `TarjetaAnuncio` (título, texto, hora), el más reciente primero · vacío con `EstadoPantalla` (S2) · `BarraNavegacion` |
 
-En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Cualquier sección sin internet se reemplaza por `EstadoPantalla` `sinConexion`.
+En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Sin internet, cada sección muestra lo último que cargó con `AvisoConexion` arriba; si nunca cargó, se reemplaza por `EstadoPantalla` `sinConexion` (PRD S8).
 
 **Secciones en espera.** Una sección que todavía no tiene contenido o no se construyó (en el prototipo: Mapa, Aliados y Avisos) muestra `EncabezadoPantalla`, `EstadoPantalla` `vacio` con Nooby y su texto de la §6, y la `BarraNavegacion`. Nunca una pantalla en blanco.
 
@@ -217,7 +222,8 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Cualqu
 - Tuteo, frases cortas, verbo primero: «Revisa otro día arriba».
 - Un error dice qué pasó y qué hacer: «✕ El celular debe tener 10 dígitos y empezar con 09. Revísalo y vuelve a intentar». Los mensajes de cada campo están en `CampoTexto`.
 - Los vacíos acompañan: «Todavía no hay avisos. Nooby te cuenta cuando haya novedades».
-- Sin conexión: «! Estás sin conexión. Conéctate para ver la información al día».
+- Sin conexión, con datos guardados: «! Sin conexión · datos de las 14:05» y «Puede haber cambios que todavía no ves». Si los datos son de otro día: «! Sin conexión · datos del 19/02, 14:05».
+- Sin conexión, sin datos guardados: «! Estás sin conexión. Conéctate para ver la información al día».
 - Cargando: «CARGANDO…».
 - Error de carga: título «✕ No cargó la agenda» (o «los retos»), mensaje «Algo falló de nuestro lado. Toca reintentar en un momento.» y «Reintentar».
 - Vacíos de cada sección:
@@ -235,7 +241,7 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Cualqu
 
 - Contraste mínimo de 4,5:1 para texto y 3:1 para bordes de controles. La tabla de §2.1 ya lo cumple. Si agregas una combinación nueva, mídela.
 - Todo lo tocable mide al menos 44 × 44 (`toque.minimo`) y tiene `accessibilityRole` y una etiqueta que se entiende sin ver la pantalla.
-- Los estados se comunican con texto y símbolo, no solo con color: «● AHORA», «✓ Terminó», «✕ …», «! Estás sin conexión», «● NUEVO».
+- Los estados se comunican con texto y símbolo, no solo con color: «● AHORA», «✓ Terminó», «✕ …», «! Sin conexión», «! Estás sin conexión», «● NUEVO».
 - Sora respeta el tamaño de texto del sistema. Jersey 10 crece como máximo 1,3×.
 - La animación de la `EscenaPixel` y de la carga se detiene con «reducir movimiento».
 
@@ -250,7 +256,7 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Cualqu
 | Sombra dura desplazada 4, 4 en el botón primario | Sombras difusas, `elevation` o degradados en tarjetas |
 | Nooby dentro de su caja, en el splash y en los vacíos | Nooby decorando tarjetas o encabezados |
 | El logo del cliente tal cual, sobre fondo oscuro | El logo pixelizado, recoloreado o sobre fondo claro |
-| «Estás sin conexión» + «Reintentar» al perder internet | Mostrar la agenda guardada sin avisar |
+| Lo último que cargó, con «! Sin conexión · datos de las 14:05» y «Reintentar» | Mostrar la agenda guardada sin avisar, o dejar la sección sin uso por perder internet |
 | Reutilizar `Boton`, tarjetas y `EstadoPantalla` | Un `Pressable` con estilos nuevos en cada pantalla |
 | Avisos de la organización en Anuncios | Publicidad, banners o videos (PRD D10) |
 

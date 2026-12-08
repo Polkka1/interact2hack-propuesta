@@ -56,7 +56,7 @@ Importa con el alias `@/` (apunta a `src/`): `import { colores } from '@/tema'`.
 4. Todo es **rectangular** (`radio.ninguno`), bordes de 2, sombra dura dibujada con una vista desplazada (no `shadow*` ni `elevation`). Lima (`acento`) solo para «ahora», uno por pantalla.
 5. Jersey 10 nunca por debajo de 16 ni en párrafos, `fontWeight: '400'`, `maxFontSizeMultiplier={1.3}`. Sora respeta el tamaño del sistema.
 6. **Accesibilidad:** lo tocable mide al menos `toque.minimo` (44), tiene `accessibilityRole` y una etiqueta. Los estados llevan símbolo y texto («● AHORA», «✕ …»).
-7. Cada sección que lee datos muestra los cuatro estados de `EstadoPantalla`: cargando, vacío, error y sin conexión (sin conexión reemplaza todo el contenido, PRD S8).
+7. Cada sección que lee datos muestra los cuatro estados de `EstadoPantalla`: cargando, vacío, error y sin conexión. Sin conexión, si hay datos guardados se muestran con `AvisoConexion` arriba; `EstadoPantalla` `sinConexion` solo cuando no hay nada guardado (PRD S8).
 8. **Logo y Nooby** se usan sin modificar desde `assets/marca/`, Nooby siempre dentro de `CajaNooby`.
 9. **Datos de prueba** marcados con `esPrueba: true` y la etiqueta «DATOS DE PRUEBA» en pantalla.
 10. **Privacidad (PRD D2, D4):** el documento `usuarios/{uid}` guarda solo nombre, apellido, correo y celular. La contraseña la maneja Firebase Authentication y nunca se guarda en Firestore.

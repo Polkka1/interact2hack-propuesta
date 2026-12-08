@@ -21,7 +21,7 @@ Salen del nivel 1 del MVP ([PRD §6](../prd/interact2hack.md#6-alcance-del-mvp))
 | | H5.2 Ver el perfil de un mentor | 1 | D8, D9 | — | — | Pendiente (sin contenido, A10) |
 | [E6 Perfil](E6-perfil.md) | H6.1 Ver mi perfil | 1 | D4, D5 | ★ | [H6.1](../specs/H6.1-perfil.md) | Hecha |
 | | H6.2 Subir mi foto de perfil | 2 | D5, S3 | — | — | Pendiente |
-| [ET Transversal](ET-transversal.md) | HT.1 Saber que estoy sin conexión | 1 | S8 | ★ | [HT.1](../specs/HT.1-sin-conexion.md) | Hecha |
+| [ET Transversal](ET-transversal.md) | HT.1 Seguir usando la app sin conexión | 1 | S8 | ★ | [HT.1](../specs/HT.1-sin-conexion.md) | Pendiente |
 | | HT.2 Ver los avisos de la organización | 2 | S2 | — | — | Pendiente (A4) |
 | | HT.3 Ubicar los lugares en el mapa | 2 | E3 | — | — | Pendiente (A6) |
 
