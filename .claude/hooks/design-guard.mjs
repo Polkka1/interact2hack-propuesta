@@ -10,9 +10,11 @@ import { join, relative, extname } from "node:path";
 
 // ---- Configuración (ajústala a tu repo) ---------------------------------
 const UI_EXTENSIONS = [".tsx", ".ts", ".jsx", ".js"];
-// Carpetas donde SÍ se permiten valores de color (donde viven los tokens)
-// En este repo los tokens viven en src/tema (AGENTS.md).
-const ALLOWED_PATHS = ["src/tema", "src/theme", "theme", "constants", "node_modules", "__tests__"];
+// Carpetas donde SÍ se permiten valores de color. En esta app los tokens viven
+// solo en src/tema (AGENTS.md, regla 1); igual que scripts/revisar-tokens.mjs.
+const ALLOWED_PATHS = ["src/tema", "node_modules", "__tests__"];
+// Archivos de test: pueden comparar contra valores literales.
+const ALLOWED_FILES = /\.test\.[jt]sx?$/;
 const DESIGN_FILE = "DESIGN.md";
 // --------------------------------------------------------------------------
 
@@ -23,6 +25,13 @@ function readStdin() {
   try { return JSON.parse(readFileSync(0, "utf8")); } catch { return null; }
 }
 
+// #fff → #FFFFFF y #fff8 → #FFFFFF88, para comparar con la paleta de DESIGN.md.
+function normalize(hex) {
+  let h = hex.replace("#", "").toUpperCase();
+  if (h.length === 3 || h.length === 4) h = h.split("").map((c) => c + c).join("");
+  return "#" + h;
+}
+
 function toRgb(hex) {
   let h = hex.replace("#", "");
   if (h.length === 3 || h.length === 4) h = h.slice(0, 3).split("").map((c) => c + c).join("");
@@ -30,15 +39,23 @@ function toRgb(hex) {
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
 }
 
-// Lee la paleta de DESIGN.md: cada hex con la línea donde aparece (su token)
+// Lee la paleta de DESIGN.md: cada hex con su token.
+// Entiende filas como: | `colores.primario` | `#A46CFB` | ... |
+// y también: | `colores.exito` / `colores.exitoFondo` | `#7CF29A` / `#0E2A18` |
 function loadPalette(root) {
   const path = join(root, DESIGN_FILE);
   if (!existsSync(path)) return [];
   const palette = [];
   for (const line of readFileSync(path, "utf8").split("\n")) {
-    for (const m of line.matchAll(/#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)) {
-      palette.push({ hex: m[0].toUpperCase(), line: line.replace(/[|*`]/g, " ").replace(/\s+/g, " ").trim().slice(0, 70) });
-    }
+    const hexes = [...line.matchAll(/#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)].map((m) => normalize(m[0]));
+    if (hexes.length === 0) continue;
+    const firstCell = line.split("|").map((c) => c.trim()).filter(Boolean)[0] || "";
+    const tokens = [...firstCell.matchAll(/`([^`#]+)`/g)].map((m) => m[1].trim());
+    const fallback = line.replace(/[|*`]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+    hexes.forEach((hex, i) => {
+      const token = tokens.length === hexes.length ? tokens[i] : tokens[0] || fallback;
+      palette.push({ hex, line: token });
+    });
   }
   return palette;
 }
@@ -61,7 +78,9 @@ function main() {
 
   const root = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
   const rel = relative(root, filePath).replaceAll("\\", "/");
+  if (rel.startsWith("../") || /^[a-zA-Z]:/.test(rel)) return 0; // fuera del proyecto
   if (ALLOWED_PATHS.some((p) => rel.startsWith(p + "/") || rel.includes("/" + p + "/"))) return 0;
+  if (ALLOWED_FILES.test(rel)) return 0;
   if (!existsSync(filePath)) return 0;
 
   const palette = loadPalette(root);
@@ -70,12 +89,12 @@ function main() {
   readFileSync(filePath, "utf8").split("\n").forEach((text, i) => {
     if (text.trim().startsWith("//")) return;
     for (const m of text.matchAll(HEX)) {
-      const color = m[1].toUpperCase();
+      const color = normalize(m[1]);
       const exact = palette.find((p) => p.hex === color);
       const near = exact ? null : nearest(color, palette);
       let hint = "";
-      if (exact) hint = `está en DESIGN.md (${exact.line}); usa ese token, no el valor`;
-      else if (near) hint = `NO está en la paleta; el más cercano es ${near.hex} (${near.line})`;
+      if (exact) hint = `es ${exact.line} en DESIGN.md; usa el token, no el valor`;
+      else if (near) hint = `NO está en la paleta; el más cercano es ${near.line} (${near.hex})`;
       problems.push(`  línea ${i + 1}: ${color} → ${hint || "usa un token del tema"}`);
     }
     for (const m of text.matchAll(RGB)) {
