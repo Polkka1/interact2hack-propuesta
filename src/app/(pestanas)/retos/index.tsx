@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { FlatList, View } from 'react-native';
 
+import { AvisoConexion } from '@/componentes/AvisoConexion';
 import { EncabezadoPantalla } from '@/componentes/EncabezadoPantalla';
 import { EstadoPantalla } from '@/componentes/EstadoPantalla';
 import { Etiqueta } from '@/componentes/Etiqueta';
@@ -14,7 +15,7 @@ import { espacio, voz } from '@/tema';
 
 /** Lista de retos (H4.1, PRD D6 y S5). Solo informa (D7). */
 export default function Retos() {
-  const { estado, datos, reintentar } = useColeccion<Reto>('retos');
+  const { estado, datos, reintentar, guardado } = useColeccion<Reto>('retos');
   const retos = useMemo(() => ordenarRetos(datos), [datos]);
   const sonDePrueba = datos.some((r) => r.esPrueba);
 
@@ -57,6 +58,7 @@ export default function Retos() {
   return (
     <Pantalla areaInferior={false}>
       <EncabezadoPantalla titulo={voz.secciones.retos} />
+      {guardado ? <AvisoConexion guardado={guardado} alReintentar={reintentar} /> : null}
       {contenido}
     </Pantalla>
   );

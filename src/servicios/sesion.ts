@@ -8,6 +8,7 @@ import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 
 import { normalizarCelular, type DatosRegistro } from '@/logica/validar';
 import { obtenerAuth, obtenerDb } from './firebase';
+import { borrarGuardadosDeSesion } from './guardado';
 
 /**
  * Crea la cuenta (D1) y guarda solo los datos de D2 en usuarios/{uid}. La contraseña la maneja Firebase
@@ -34,6 +35,8 @@ export async function entrarComoInvitado() {
   await signInAnonymously(obtenerAuth());
 }
 
+/** Cierra la sesión y borra lo guardado en memoria, incluido el perfil (HT.1 CA7). */
 export async function salir() {
   await signOut(obtenerAuth());
+  borrarGuardadosDeSesion();
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
+import { AvisoConexion } from '@/componentes/AvisoConexion';
 import { EncabezadoPantalla } from '@/componentes/EncabezadoPantalla';
 import { EstadoPantalla } from '@/componentes/EstadoPantalla';
 import { Etiqueta } from '@/componentes/Etiqueta';
@@ -25,7 +26,7 @@ function useAhora() {
 
 /** Agenda (H3.1, PRD D13 y E1): actividades del día ordenadas por hora, con la de ahora marcada. */
 export default function Agenda() {
-  const { estado, datos, reintentar } = useColeccion<Omit<Actividad, 'id'>>('actividades');
+  const { estado, datos, reintentar, guardado } = useColeccion<Omit<Actividad, 'id'>>('actividades');
   const ahora = useAhora();
   const [dia, setDia] = useState(() => diaInicial(ahora));
   const [abierta, setAbierta] = useState<string | null>(null);
@@ -83,6 +84,7 @@ export default function Agenda() {
   return (
     <Pantalla areaInferior={false}>
       <EncabezadoPantalla titulo={voz.secciones.agenda} />
+      {guardado ? <AvisoConexion guardado={guardado} alReintentar={reintentar} /> : null}
       {sonDePrueba && estado === 'listo' ? (
         <View style={{ marginBottom: espacio.m }}>
           <Etiqueta texto={voz.estados.datosPrueba} />

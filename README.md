@@ -34,7 +34,7 @@ App móvil informativa del hackatón Interact2Hack, construida con la cadena spe
 | H4.1 Lista de retos | Hecha |
 | H4.2 Detalle de un reto | Hecha |
 | H6.1 Ver mi perfil | Hecha |
-| HT.1 Saber que estoy sin conexión | Hecha |
+| HT.1 Seguir usando la app sin conexión | Hecha |
 | H3.2 Ver el lugar en el mapa · HT.3 Mapa | Faltan: esperan el plano (A6) |
 | H5.1 Auspiciantes · H5.2 Mentores | Faltan: esperan el contenido (A10) |
 | H6.2 Foto de perfil | Falta (nivel 2) |
@@ -69,7 +69,7 @@ La configuración va en `.env`, que está en `.gitignore`. El repositorio solo t
 - `EXPO_PUBLIC_HORA_DEMO=2027-02-20T11:00:00-05:00` en `.env` hace que la agenda abra en «SÁB 20» con «Mentorías por reto» como actividad **AHORA**. Reinicia `npx expo start` después de cambiar `.env`.
 - «DOM 21» no tiene actividades: muestra el estado vacío.
 - `npm run datos -- --vaciar retos` deja Retos vacío; `npm run datos` lo vuelve a llenar.
-- Con el modo avión, cualquier sección muestra «! Estás sin conexión».
+- Con el modo avión, la agenda y los retos que ya cargaron siguen visibles con la franja «! Sin conexión · datos de las …». Si una sección nunca cargó en ese teléfono, muestra «! Estás sin conexión».
 
 ## Comandos
 
@@ -118,7 +118,7 @@ docs/
 
 - Auspiciantes y mentores (H5.1, H5.2) en cuanto llegue el contenido, y la foto de perfil (H6.2).
 - Mapa y enlace desde la agenda (HT.3, H3.2) cuando exista el plano.
-- Preguntas para el cliente y la organización: los puntos abiertos A1 a A12 del PRD, en especial fechas y lugar (A1, A2), qué es Anuncios (A4), el plano (A6), los datos personales después del evento (A7) y el formato del contenido (A10).
+- Preguntas para el cliente y la organización: los puntos abiertos A1 a A12 del PRD, en especial qué tan confiable es el wifi en las salas del evento (A3, prioridad), fechas y lugar (A1, A2), qué es Anuncios (A4), el plano (A6), los datos personales después del evento (A7) y el formato del contenido (A10).
 
 ## Uso de IA
 

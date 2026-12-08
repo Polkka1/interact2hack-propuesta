@@ -46,6 +46,10 @@ export const voz = {
     cargando: 'Cargando…',
     sinConexionTitulo: '! Estás sin conexión',
     sinConexionMensaje: 'Conéctate para ver la información al día.',
+    /** AvisoConexion (HT.1): datos guardados que se muestran sin internet. */
+    sinConexionHoy: '! Sin conexión · datos de las {hora}',
+    sinConexionOtroDia: '! Sin conexión · datos del {fecha}, {hora}',
+    sinConexionCambios: 'Puede haber cambios que todavía no ves.',
     errorMensaje: 'Algo falló de nuestro lado. Toca reintentar en un momento.',
     datosPrueba: 'Datos de prueba',
   },

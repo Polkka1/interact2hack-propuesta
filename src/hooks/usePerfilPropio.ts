@@ -10,10 +10,10 @@ export type Perfil = { nombre: string; apellido: string; correo: string; celular
 export function usePerfilPropio() {
   const { usuario, esInvitado } = useSesion();
   const uid = usuario && !esInvitado ? usuario.uid : undefined;
-  const { estado, dato, reintentar } = useDocumento<Perfil>('usuarios', uid);
+  const { estado, dato, reintentar, guardado } = useDocumento<Perfil>('usuarios', uid);
   const letras = useMemo(
     () => (dato ? iniciales(dato.nombre, dato.apellido) : iniciales(usuario?.email ?? '', '')),
     [dato, usuario],
   );
-  return { estado, perfil: dato, iniciales: letras, reintentar };
+  return { estado, perfil: dato, iniciales: letras, reintentar, guardado };
 }

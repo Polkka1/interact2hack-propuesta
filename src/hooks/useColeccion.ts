@@ -2,6 +2,7 @@ import { collection, getDocs } from 'firebase/firestore';
 import { useCallback, useEffect, useState } from 'react';
 
 import { obtenerDb } from '@/servicios/firebase';
+import { claveColeccion, guardar, leerGuardado } from '@/servicios/guardado';
 import { useConexion } from './useConexion';
 
 export type EstadoDatos = 'cargando' | 'listo' | 'error' | 'sinConexion' | 'noExiste';
@@ -13,35 +14,69 @@ export function estadoPorError(error: unknown): EstadoDatos {
 }
 
 /**
- * Lee una colección completa con sus estados (cargando, listo, error, sin conexión). Sin conexión no devuelve
- * datos guardados (PRD S8) y vuelve a cargar sola cuando regresa la conexión.
+ * Lee una colección completa con sus estados (cargando, listo, error, sin conexión) y guarda cada carga en el
+ * teléfono (HT.1, PRD S8). Sin conexión devuelve lo último guardado con `guardado` = la fecha de esos datos;
+ * si no hay nada guardado, el estado es `sinConexion`. Vuelve a cargar sola cuando regresa la conexión.
  */
 export function useColeccion<T>(nombre: string) {
   const { conectado } = useConexion();
   const [estado, setEstado] = useState<EstadoDatos>('cargando');
   const [datos, setDatos] = useState<ConId<T>[]>([]);
+  const [guardado, setGuardado] = useState<string | null>(null);
   const [intento, setIntento] = useState(0);
 
   useEffect(() => {
-    if (!conectado) {
-      setEstado('sinConexion');
-      setDatos([]);
-      return;
-    }
+    const clave = claveColeccion(nombre);
     let vigente = true;
-    setEstado('cargando');
+
+    const usarGuardado = async () => {
+      const previo = await leerGuardado<ConId<T>[]>(clave);
+      if (!vigente) return;
+      if (previo) {
+        setDatos(previo.datos);
+        setGuardado(previo.guardado);
+        setEstado('listo');
+      } else {
+        setDatos([]);
+        setGuardado(null);
+        setEstado('sinConexion');
+      }
+    };
+
+    if (!conectado) {
+      void usarGuardado();
+      return () => {
+        vigente = false;
+      };
+    }
+
+    // Si ya hay datos en pantalla, se quedan mientras se actualizan.
+    setEstado((actual) => (actual === 'listo' ? actual : 'cargando'));
     getDocs(collection(obtenerDb(), nombre))
       .then((resultado) => {
         if (!vigente) return;
-        setDatos(resultado.docs.map((d) => ({ ...(d.data() as T), id: d.id })));
+        // Firestore responde desde su caché cuando no llega al servidor: eso no son datos al día.
+        if (resultado.metadata.fromCache) {
+          void usarGuardado();
+          return;
+        }
+        const nuevos = resultado.docs.map((d) => ({ ...(d.data() as T), id: d.id }));
+        guardar(clave, nuevos, { persistir: true });
+        setDatos(nuevos);
+        setGuardado(null);
         setEstado('listo');
       })
-      .catch((error) => vigente && setEstado(estadoPorError(error)));
+      .catch((error) => {
+        if (!vigente) return;
+        const siguiente = estadoPorError(error);
+        if (siguiente === 'sinConexion') void usarGuardado();
+        else setEstado(siguiente);
+      });
     return () => {
       vigente = false;
     };
   }, [nombre, conectado, intento]);
 
   const reintentar = useCallback(() => setIntento((n) => n + 1), []);
-  return { estado, datos, reintentar };
+  return { estado, datos, reintentar, guardado };
 }

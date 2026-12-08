@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
+import { AvisoConexion } from '@/componentes/AvisoConexion';
 import { Avatar } from '@/componentes/Avatar';
 import { Boton } from '@/componentes/Boton';
 import { EncabezadoPantalla } from '@/componentes/EncabezadoPantalla';
@@ -19,7 +20,7 @@ import { espacio, medidas, voz } from '@/tema';
  */
 export default function Perfil() {
   const { esInvitado } = useSesion();
-  const { estado, perfil, iniciales, reintentar } = usePerfilPropio();
+  const { estado, perfil, iniciales, reintentar, guardado } = usePerfilPropio();
   const [saliendo, setSaliendo] = useState(false);
   const volver = () => (router.canGoBack() ? router.back() : router.replace('/agenda'));
 
@@ -70,6 +71,7 @@ export default function Perfil() {
   return (
     <Pantalla>
       <EncabezadoPantalla titulo={voz.secciones.perfil} alVolver={volver} conPerfil={false} />
+      {guardado && !esInvitado ? <AvisoConexion guardado={guardado} alReintentar={reintentar} /> : null}
       {contenido}
     </Pantalla>
   );

@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { ScrollView, View } from 'react-native';
 
+import { AvisoConexion } from '@/componentes/AvisoConexion';
 import { EncabezadoPantalla } from '@/componentes/EncabezadoPantalla';
 import { EstadoPantalla } from '@/componentes/EstadoPantalla';
 import { Etiqueta } from '@/componentes/Etiqueta';
@@ -13,7 +14,7 @@ import { espacio, tamanos, voz } from '@/tema';
 /** Detalle de un reto (H4.2). Solo informa: sin inscripción, entrega ni otra acción (PRD D7). */
 export default function DetalleReto() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { estado, dato: reto, reintentar } = useDocumento<Reto>('retos', id);
+  const { estado, dato: reto, reintentar, guardado } = useDocumento<Reto>('retos', id);
   const volver = () => (router.canGoBack() ? router.back() : router.replace('/retos'));
   const titulo = reto ? `${voz.retos.tituloDetalle} ${numeroReto(reto.numero)}` : voz.secciones.retos;
 
@@ -45,6 +46,7 @@ export default function DetalleReto() {
   return (
     <Pantalla areaInferior={false}>
       <EncabezadoPantalla titulo={titulo} alVolver={volver} />
+      {guardado ? <AvisoConexion guardado={guardado} alReintentar={reintentar} /> : null}
       {contenido}
     </Pantalla>
   );
