@@ -59,6 +59,8 @@ const CAPAS: { capa: Capa; edificio: NombreColor; ventana: NombreColor; proporci
   { capa: generarCapa(37, 12, 34, true, 0.08), edificio: 'sobrePrimario', ventana: 'acento', proporcion: 0.52, duracionMs: 35000 },
 ];
 const ESTRELLAS = generarEstrellas();
+/** De fondo, las estrellas blancas se atenúan más para que `textoSuave` encima siga sobre 4,5:1. */
+const OPACIDAD_ESTRELLAS = { normal: 0.8, fondo: 0.5 };
 
 function CapaAnimada({ capa, edificio, ventana, alto, ancho, duracionMs, quieta }: {
   capa: Capa; edificio: NombreColor; ventana: NombreColor; alto: number; ancho: number; duracionMs: number; quieta: boolean;
@@ -90,9 +92,16 @@ function CapaAnimada({ capa, edificio, ventana, alto, ancho, duracionMs, quieta 
   );
 }
 
-type Props = { alto?: number };
+type Props = {
+  alto?: number;
+  /**
+   * Escena de fondo de las pantallas internas (`Pantalla`): sin ventanas lima, porque el lima es solo para
+   * «ahora», y con las estrellas más tenues. La atenuación la pone `Pantalla`.
+   */
+  fondo?: boolean;
+};
 
-export function EscenaPixel({ alto = medidas.escena.splash }: Props) {
+export function EscenaPixel({ alto = medidas.escena.splash, fondo = false }: Props) {
   const quieta = useReducirMovimiento();
   const [ancho, setAncho] = useState(0);
   // Cada tile mide el doble del ancho visible, para que la repetición no se note.
@@ -108,7 +117,7 @@ export function EscenaPixel({ alto = medidas.escena.splash }: Props) {
       {ancho > 0 ? (
         <>
           <Svg width={ancho} height={alto * 0.6} viewBox="0 0 120 60" preserveAspectRatio="none" style={{ position: 'absolute', top: 0 }}>
-            <Path d={ESTRELLAS.blancas} fill={colores.texto} opacity={0.8} />
+            <Path d={ESTRELLAS.blancas} fill={colores.texto} opacity={fondo ? OPACIDAD_ESTRELLAS.fondo : OPACIDAD_ESTRELLAS.normal} />
             <Path d={ESTRELLAS.moradas} fill={colores.primario} />
           </Svg>
           {CAPAS.map(({ capa, edificio, ventana, proporcion, duracionMs }, i) => (
@@ -116,7 +125,7 @@ export function EscenaPixel({ alto = medidas.escena.splash }: Props) {
               key={i}
               capa={capa}
               edificio={edificio}
-              ventana={ventana}
+              ventana={fondo && ventana === 'acento' ? 'primario' : ventana}
               alto={Math.round(alto * proporcion)}
               ancho={anchoTile}
               duracionMs={duracionMs}

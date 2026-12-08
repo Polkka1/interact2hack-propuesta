@@ -48,5 +48,10 @@ export const medidas = {
   columnaHora: 64,
   columnaNumero: 48,
   bloqueCarga: 12,
-  escena: { splash: 168, acceso: 96 },
+  escena: { splash: 168, acceso: 96, fondo: 168 },
+  /**
+   * La escena de fondo de las pantallas internas se atenúa: a 0,4 hasta `textoSuave` sobre una ventana `primario`
+   * queda por encima de 4,5:1, así que el texto se lee aunque pase por encima.
+   */
+  opacidadEscenaFondo: 0.4,
 } as const;

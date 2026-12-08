@@ -50,7 +50,7 @@ Reglas de color:
 - El lima es escaso: un solo elemento destacado en `acento` por pantalla. Nunca fondo de pantalla o de sección.
 - No uses `profundo` como color de texto sobre `fondo` (2,4:1): solo es fondo o sombra.
 - Éxito, error y aviso son **semánticos**: solo para estados, siempre con símbolo (✓, ✕, !) y texto.
-- No hay degradados en la interfaz. La única excepción es la `EscenaPixel` del splash.
+- No hay degradados en la interfaz. La única excepción es la `EscenaPixel` (splash, acceso y fondo de las pantallas internas).
 - No hay botón «presionado» en morado oscuro: el primario presionado pasa a `acento` con `sobreAcento`.
 
 ### 2.2 Espacio
@@ -94,7 +94,7 @@ Dos familias, las dos con licencia SIL OFL (archivos en `docs/diseno/fuentes/`; 
 
 ### 2.6 Medidas de componentes
 
-`medidas` reúne los tamaños fijos que nombran los componentes de la §3, para que ninguna pantalla los escriba a mano: `cajaNooby` 168 (splash) y 96 (estados), Nooby al 84 % de su caja, `avatar` 44, 56 y 96 (iniciales a 20, 24 y 40), `logo` 96 mínimo, 200 en el splash y 160 en el acceso, `icono` 20 y 24, `columnaHora` 64, `columnaNumero` 48, `bloqueCarga` 12 y `escena` 168 (splash) y 96 (acceso). Se exporta junto con los demás tokens.
+`medidas` reúne los tamaños fijos que nombran los componentes de la §3, para que ninguna pantalla los escriba a mano: `cajaNooby` 168 (splash) y 96 (estados), `noobyPixel` 160 (splash, ×2) y 80 (estados, ×1), `avatar` 44, 56 y 96 (iniciales a 20, 24 y 40), `logo` 96 mínimo, 200 en el splash y 160 en el acceso, `icono` 20 y 24, `columnaHora` 64, `columnaNumero` 48, `bloqueCarga` 12, `escena` 168 (splash), 96 (acceso) y 168 (fondo), y `opacidadEscenaFondo` 0,4. Se exporta junto con los demás tokens.
 
 ## 3. Componentes
 
@@ -173,7 +173,8 @@ Todos viven en `src/componentes/`, con props en español y estilos que usan solo
 
 ### `EscenaPixel`
 - Paisaje pixel nocturno en 3 capas (cielo con estrellas, edificios lejanos y cercanos con ventanas `primario` y alguna `acento`). Las capas se desplazan a distinta velocidad (paralaje) en un bucle horizontal.
-- Solo en el splash y en el encabezado del registro. Con «reducir movimiento» activado (`AccessibilityInfo.isReduceMotionEnabled`), queda quieta.
+- Animada en el splash y en el encabezado del registro. Con «reducir movimiento» activado (`AccessibilityInfo.isReduceMotionEnabled`), queda quieta.
+- **De fondo** (prop `fondo`): `Pantalla` la pone abajo, detrás del contenido de todas las pantallas internas, con `escena.fondo` (168) de alto. Ahí se mueve igual que en el splash (quieta con «reducir movimiento»), sin ventanas `acento` (el lima es solo para «ahora») y atenuada a `opacidadEscenaFondo` (0,4), con las estrellas a 0,5. Así `textoSuave` sobre cualquier punto de la escena queda por encima de 4,5:1. Las tarjetas son opacas y la tapan; no recibe toques.
 
 ### `EstadoPantalla`
 - Props: `tipo` (`'cargando' | 'vacio' | 'error' | 'sinConexion'`), `titulo`, `mensaje`, `alReintentar?`.
@@ -206,7 +207,7 @@ Las mismas 8 secciones del PRD §4, con los mismos campos. La columna «Nivel» 
 | Mapa | Pestaña «Mapa» | 2 | `EncabezadoPantalla` · plano 2D del lugar con `PuntoMapa` · leyenda numerada debajo; si viene de la agenda, el punto llega seleccionado (E2, E3) · `BarraNavegacion` |
 | Anuncios | Pestaña «Avisos» | 2 | `EncabezadoPantalla` · lista de `TarjetaAnuncio` (título, texto, hora), el más reciente primero · vacío con `EstadoPantalla` (S2) · `BarraNavegacion` |
 
-En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Sin internet, cada sección muestra lo último que cargó con `AvisoConexion` arriba; si nunca cargó, se reemplaza por `EstadoPantalla` `sinConexion` (PRD S8).
+En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Las pantallas internas (las que usan `Pantalla`: pestañas, detalle de reto y Perfil) llevan abajo la `EscenaPixel` de fondo, animada y atenuada (§3). Sin internet, cada sección muestra lo último que cargó con `AvisoConexion` arriba; si nunca cargó, se reemplaza por `EstadoPantalla` `sinConexion` (PRD S8).
 
 **Secciones en espera.** Una sección que todavía no tiene contenido o no se construyó (en el prototipo: Mapa, Aliados y Avisos) muestra `EncabezadoPantalla`, `EstadoPantalla` `vacio` con Nooby y su texto de la §6, y la `BarraNavegacion`. Nunca una pantalla en blanco.
 
@@ -253,7 +254,8 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Sin in
 - Todo lo tocable mide al menos 44 × 44 (`toque.minimo`) y tiene `accessibilityRole` y una etiqueta que se entiende sin ver la pantalla.
 - Los estados se comunican con texto y símbolo, no solo con color: «● AHORA», «✓ Terminó», «✕ …», «! Sin conexión», «! Estás sin conexión», «● NUEVO».
 - Sora respeta el tamaño de texto del sistema. Jersey 10 crece como máximo 1,3×.
-- La animación de la `EscenaPixel` y de la carga se detiene con «reducir movimiento».
+- La animación de la `EscenaPixel`, de la carga y de Nooby `respira` se detiene con «reducir movimiento», también la escena de fondo de las pantallas internas.
+- Nada decorativo baja el contraste del texto: la escena de fondo está atenuada para que `textoSuave` sobre ella siga por encima de 4,5:1.
 
 ## 8. Sí y no
 
