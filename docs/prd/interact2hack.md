@@ -1,6 +1,6 @@
 # PRD · App Interact2Hack
 
-- **Versión:** 1.2 · 7 de diciembre de 2026 (los cambios frente a la 1.0 están en la [§10](#10-tabla-de-cambios))
+- **Versión:** 1.3 · 11 de diciembre de 2026 (los cambios frente a la 1.0 están en la [§10](#10-tabla-de-cambios))
 - **Equipo:** Nikolai Enríquez
 - **Fuente:** [respuestas del cliente](../cliente/respuestas.md). Cada decisión cita la pregunta de la que sale (P1, P2…).
 - **Otras fuentes:**
@@ -48,7 +48,7 @@ Las 8 secciones se pueden alcanzar desde la app: dos son la entrada y seis está
 | Registro e inicio de sesión | Después del splash si no hay sesión; desde «Entrar» en el encabezado si se usa como invitado | Crea una cuenta, entra a una existente o continúa como invitado (S1) | Registro: nombre, apellido, correo, celular y contraseña (D2), con las reglas S12 a S14. Inicio de sesión: correo y contraseña | La propia persona (P6, P7) |
 | Agenda | Pestaña «Agenda», la primera que se ve al entrar | Dice qué actividad hay ahora y cuáles siguen | Actividades de cada día con hora de inicio y fin, título, lugar y descripción | Admin global, con la agenda que entrega el cliente (P8, P9) |
 | Retos | Pestaña «Retos» | Presenta los retos del evento | Para cada reto: número, nombre, categoría y descripción (S5). Al tocarlo, su detalle | Admin global, antes del evento (P8, P12) |
-| Mapa | Pestaña «Mapa» | Ayuda a ubicar los lugares del evento | Plano 2D del lugar con puntos numerados y una leyenda | Admin global (P8); el plano lo provee la organización (A6) |
+| Mapa | Pestaña «Mapa» | Ayuda a ubicar los lugares del evento | Plano 2D del lugar con puntos numerados y una leyenda | Fijo en la app mientras la organización no entregue el plano (S16, A6) |
 | Auspiciantes y mentores | Pestaña «Aliados» (S11) | Muestra quién apoya el evento y quién mentorea | Lista de auspiciantes con página propia (logo, descripción e información) y lista de mentores con perfil propio | Admin global (P8, P17) |
 | Anuncios | Pestaña «Avisos» (S11) | Comunica avisos durante el evento | Lista de avisos con título, texto y hora de publicación, el más reciente primero (S2) | Admin global (P8) |
 | Perfil | Avatar con las iniciales, a la derecha del encabezado | Muestra los datos de la propia cuenta y permite cerrar sesión | Nombre, correo y foto de perfil (sin foto se ven las iniciales) | La propia persona: nombre y correo al registrarse, la foto después (P22, S3) |
@@ -89,10 +89,10 @@ Tres niveles. El primero es lo que el cliente pidió de forma explícita en la s
 | Nivel | Qué incluye | Fuente |
 | --- | --- | --- |
 | **1. Lo que pidió el cliente** | Splash con Nooby y el logo (D11) · Registro e inicio de sesión con los datos de D2 (D1, D2) · Agenda con el contenido que entrega el cliente, en la forma de E1 (D13) · Retos solo informativos (D6, D7) · Auspiciantes con página propia y mentores con perfil propio (D8, D9) · Perfil propio con nombre y correo, visible solo para su dueño (D4, D5) | P1, P4, P6, P7, P9, P12–P14, P17, P22, P23 |
-| **2. Puede esperar** | Mapa 2D enlazado desde la agenda (E2, E3: forma a elección del equipo, falta el plano, A6) · Anuncios como avisos de la organización (S2: falta confirmar qué son, A4) · Subir la foto de perfil (D5, S3: mientras tanto el perfil muestra las iniciales) · Modo invitado (S1) · Nooby en 8 bit (D12) · Datos del wifi del campus (A3) | P2, P3, P11, P15, P16, P22 |
+| **2. Puede esperar** | Mapa 2D enlazado desde la agenda (E2, E3: forma a elección del equipo; plano del equipo mientras llega el de la organización, S16 y A6) · Anuncios como avisos de la organización (S2: falta confirmar qué son, A4) · Subir la foto de perfil (D5, S3: mientras tanto el perfil muestra las iniciales) · Modo invitado (S1) · Nooby en 8 bit (D12) · Datos del wifi del campus (A3) | P2, P3, P11, P15, P16, P22 |
 | **3. Queda fuera** | Publicidad (D10) · Roles de staff (D3) · Inscripción o entrega de retos (D7) · Beneficios para participantes (D9) · Lista pública de participantes (D4) · Mapa 3D y realidad aumentada (E3) · Actividades virtuales (P14) | P8, P13, P14, P18, P19–P21, P23 |
 
-**Prototipo del Avance 3.** De las seis partes del nivel 1, el prototipo construye completas el splash, el registro y el inicio de sesión, la agenda y los retos (con datos de prueba, S15), y el perfil sin foto. Auspiciantes y mentores, mapa y anuncios ya aparecen en la navegación con una pantalla de espera que muestra a Nooby. El modo invitado (nivel 2) entra porque vive en la misma pantalla de acceso y no agrega secciones.
+**Prototipo del Avance 3.** De las seis partes del nivel 1, el prototipo construye completas el splash, el registro y el inicio de sesión, la agenda y los retos (con datos de prueba, S15), y el perfil sin foto. El mapa muestra el plano del Campus Cumbayá con 12 lugares (S16). Auspiciantes y mentores y anuncios ya aparecen en la navegación con una pantalla de espera que muestra a Nooby. El modo invitado (nivel 2) entra porque vive en la misma pantalla de acceso y no agrega secciones.
 
 ## 7. Requisitos no funcionales
 
@@ -134,6 +134,7 @@ El cliente no dio métricas. Estas son **propuestas del equipo** (supuesto S9) y
 | S13 | La contraseña tiene al menos 8 caracteres | A5 |
 | S14 | Un correo solo puede tener una cuenta. Nombre y apellido son obligatorios y el correo debe tener formato válido | A5 |
 | S15 | Mientras el cliente no entregue la agenda y los retos, la app usa datos de ejemplo, marcados como datos de prueba. Para la demostración se puede fijar una hora que simula estar durante el evento, para que se vea la actividad «AHORA» | A10 |
+| S16 | Decisión del equipo: el mapa es un plano pixel del Campus Cumbayá de la USFQ, dibujado a partir de OpenStreetMap (con su crédito en pantalla), con 12 lugares numerados elegidos por el equipo. El plano y los lugares van dentro de la app, no en Firestore, porque las posiciones dependen del dibujo | A2, A6 |
 
 **Puntos abiertos.** Cada uno tiene a quién preguntarle y lo que el equipo hace mientras no hay respuesta.
 
@@ -144,7 +145,7 @@ El cliente no dio métricas. Estas son **propuestas del equipo** (supuesto S9) y
 | A3 | ¿Cuántos asistentes se esperan? ¿Hay wifi para asistentes y qué tan confiable es en las salas del evento con todos conectados? ¿Hay zonas sin señal de datos móviles? Si existe, ¿se incluyen en la app la red y la forma de conectarse? | Organización | Se diseña para unas 250 personas y un wifi débil: sin internet, la app muestra lo último que cargó, con aviso (S8). El wifi no aparece en la app. **Prioridad:** se pregunta antes de la presentación final del 15 de diciembre | RI |
 | A4 | ¿Qué es exactamente la sección Anuncios: avisos de la organización, novedades de la agenda u otra cosa? | Cliente | Avisos de la organización (S2); en el prototipo, pantalla de espera con Nooby | P19–P21 |
 | A5 | ¿Se puede iniciar sesión con una cuenta de Google además de correo y contraseña? | Cliente | Solo correo y contraseña (D2), con las reglas S13 y S14 | P7 |
-| A6 | ¿Quién entrega el plano del lugar y cuáles son los puntos que deben aparecer en el mapa? | Organización | El mapa queda en nivel 2 con pantalla de espera. Cuando llegue el plano: 2D con puntos numerados (E3) | P15 |
+| A6 | ¿Quién entrega el plano del lugar y cuáles son los puntos que deben aparecer en el mapa? | Organización | Plano del equipo con 12 lugares (S16), sin lugares de la agenda enlazados todavía (H3.2). Cuando la organización diga los puntos, se cambia la lista de lugares | P15 |
 | A7 | ¿Qué pasa con los datos personales (incluido el celular) después del evento? | Cliente | Proponer borrar las cuentas y sus datos 30 días después del evento y avisarlo en el registro | P7, P23 |
 | A8 | La respuesta «No» de P13: ¿significa que los retos no tienen ninguna funcionalidad, solo información? | Cliente | Los retos solo informan (D7): sin botones de acción | P13 |
 | A9 | ¿Cómo va a medir el cliente que la app funcionó? ¿Está de acuerdo con el orden del MVP? | Cliente | Las métricas de la sección 8 (S9) y los niveles de la sección 6 (S4) | — |
@@ -166,3 +167,4 @@ El cliente no dio métricas. Estas son **propuestas del equipo** (supuesto S9) y
 | 1.1 | §7: la contraseña no se guarda con los demás datos | Aclara la regla de privacidad para el registro |
 | 1.2 | §2, §7, S8 y A3: sin internet, la app muestra lo último que cargó con el aviso «! Sin conexión · datos de las 14:05» y «Reintentar». La pantalla «Estás sin conexión» queda solo para una sección que nunca cargó | Feedback del Avance 2: si el wifi del campus es débil, reemplazar todo por «Estás sin conexión» deja la app sin uso |
 | 1.2 | A3: pregunta más precisa (confiabilidad en las salas con todos conectados, zonas sin datos móviles) y prioridad antes del 15 de diciembre | Feedback del Avance 2: confirmar A3 con la organización |
+| 1.3 | §4, §6, S16 y A6: el mapa muestra un plano pixel del Campus Cumbayá con 12 lugares elegidos por el equipo, fijos en la app | El prototipo necesita el mapa (HT.3) y la organización todavía no entrega el plano |

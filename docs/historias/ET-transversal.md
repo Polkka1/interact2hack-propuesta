@@ -24,10 +24,14 @@ Comportamientos que valen para todas las secciones y las secciones que pueden es
 - **CA1.** La pestaña Avisos lista título, texto y hora de cada aviso, el más reciente primero; los no leídos llevan «● NUEVO».
 - **CA2.** Ningún aviso es publicidad (D10).
 
-## HT.3 · Ubicar los lugares en el mapa
+## ★ HT.3 · Ubicar los lugares en el mapa
 
 **Como** participante, **quiero** un plano del lugar con puntos numerados **para** encontrar cada sala.
 
-- **Decisión:** E3. Nivel 2, pendiente del plano (A6).
-- **CA1.** La pestaña Mapa muestra el plano 2D con puntos numerados y una leyenda debajo.
-- **CA2.** Cada punto mide al menos 44 para tocarlo.
+- **Decisión:** E3, S16. Nivel 2: el plano es del equipo mientras la organización no entregue el suyo (A6).
+- **CA1.** La pestaña Mapa muestra el plano 2D del campus con 12 puntos numerados y, debajo, la leyenda con el número y el nombre de cada lugar.
+- **CA2.** Cada punto mide al menos 44 para tocarlo y ningún punto tapa a otro.
+- **CA3.** Al tocar un punto o una fila de la leyenda, ese punto se marca en lima y debajo del plano se lee «● 10 · Coliseo Alexandros». Tocarlo otra vez lo desmarca.
+- **CA4.** El plano y la leyenda se ven sin conexión desde la primera vez, sin pantalla de carga.
+- **CA5.** El lector de pantalla anuncia cada punto y cada fila como «Lugar 10, Coliseo Alexandros» y dice si está seleccionado.
+- **CA6.** Debajo de la leyenda se lee el crédito «Plano: © colaboradores de OpenStreetMap».

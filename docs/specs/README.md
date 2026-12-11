@@ -14,6 +14,7 @@ Una spec por historia ★ de [docs/historias/](../historias/README.md), escrita 
 | [H4.2-detalle-reto.md](H4.2-detalle-reto.md) | Ver el detalle de un reto |
 | [H6.1-perfil.md](H6.1-perfil.md) | Ver mi perfil |
 | [HT.1-sin-conexion.md](HT.1-sin-conexion.md) | Seguir usando la app sin conexión |
+| [HT.3-mapa.md](HT.3-mapa.md) | Ubicar los lugares en el mapa |
 
 ## Modelo de datos (común a todas las specs)
 
