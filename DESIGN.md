@@ -94,7 +94,7 @@ Dos familias, las dos con licencia SIL OFL (archivos en `docs/diseno/fuentes/`; 
 
 ### 2.6 Medidas de componentes
 
-`medidas` reúne los tamaños fijos que nombran los componentes de la §3, para que ninguna pantalla los escriba a mano: `cajaNooby` 168 (splash) y 96 (estados), `noobyPixel` 160 (splash, ×2) y 80 (estados, ×1), `avatar` 44, 56 y 96 (iniciales a 20, 24 y 40), `logo` 96 mínimo, 200 en el splash y 160 en el acceso, `icono` 20 y 24, `columnaHora` 64, `columnaNumero` 48, `bloqueCarga` 12, `puntoMapa` 28, `escena` 168 (splash), 96 (acceso) y 168 (fondo), y `opacidadEscenaFondo` 0,4. Se exporta junto con los demás tokens.
+`medidas` reúne los tamaños fijos que nombran los componentes de la §3, para que ninguna pantalla los escriba a mano: `cajaNooby` 168 (splash) y 96 (estados), `noobyPixel` 160 (splash, ×2) y 80 (estados, ×1), `noobyCartel` 48 × 32 (×2, sobre un número) y 24 × 16 (×1, en la pestaña activa) con `solape` 4, `noobyCamina` 32, `avatar` 44, 56 y 96 (iniciales a 20, 24 y 40), `logo` 96 mínimo, 200 en el splash y 160 en el acceso, `icono` 20 y 24, `columnaHora` 64, `columnaNumero` 48, `bloqueCarga` 12, `puntoMapa` 28, `escena` 168 (splash), 96 (acceso) y 168 (fondo), y `opacidadEscenaFondo` 0,4. Se exporta junto con los demás tokens.
 
 ## 3. Componentes
 
@@ -126,7 +126,7 @@ Todos viven en `src/componentes/`, con props en español y estilos que usan solo
 
 ### `BarraNavegacion`
 - Cinco pestañas: Agenda, Retos, Mapa, Aliados (sección Auspiciantes y mentores) y Avisos (sección Anuncios); los nombres cortos son el supuesto S11 del PRD. El Perfil se abre desde el avatar del encabezado. Con splash y registro, son las 8 secciones del PRD §4.
-- Cada pestaña: `IconoPixel` de 20 y etiqueta `texto.etiqueta`, al menos 60 de alto. Activa: texto e ícono `acento` y una barra lima de 4 arriba. Inactiva: `textoSuave`.
+- Cada pestaña: `IconoPixel` de 20 y etiqueta `texto.etiqueta`, al menos 60 de alto. Activa: texto e ícono `acento`, una barra lima de 4 arriba y `NoobyAsoma` sobre ella (§5). Inactiva: `textoSuave`.
 - `accessibilityRole="tab"` y `accessibilityState={{ selected }}`.
 
 ### `SelectorDia`
@@ -136,12 +136,12 @@ Todos viven en `src/componentes/`, con props en español y estilos que usan solo
 ### `TarjetaActividad`
 - Props: `horaInicio`, `horaFin`, `titulo`, `lugar`, `estado` (`'pasada' | 'ahora' | 'proxima'`), `alVerEnMapa`.
 - Hora de inicio en `texto.hora` a la izquierda (64 de ancho), con la hora de fin debajo. Título en `texto.subtitulo` y el lugar como enlace `primario` con ícono de mapa: «Teatro · ver en el mapa» (PRD E2).
-- `ahora`: borde y `sombra.dura` en `acento`, hora en `acento` y la `Etiqueta` «● AHORA» (PRD E1). `pasada`: todo en `textoSuave` y «✓ Terminó».
+- `ahora`: borde y `sombra.dura` en `acento`, hora en `acento` sostenida por `NoobyCartel` (§5) y la `Etiqueta` «● AHORA» (PRD E1). `pasada`: todo en `textoSuave` y «✓ Terminó».
 - Lectura accesible: «10:00 a 13:00, Mentorías por reto, en curso, Salas por reto».
 
 ### `TarjetaReto`
 - Props: `numero`, `nombre`, `categoria`, `descripcion`, `alPresionar`.
-- Número en Jersey 10 de 44 en `primario` (columna de 48), `Etiqueta` de categoría, nombre y descripción corta (PRD S5).
+- Número en Jersey 10 de 44 en `primario` (columna de 48) sostenido por `NoobyCartel` (§5), `Etiqueta` de categoría, nombre y descripción corta (PRD S5).
 - **Solo informa** (PRD D7): no tiene botones de inscripción ni de entrega. Al tocarla se abre el detalle del reto.
 
 ### `TarjetaAnuncio`
@@ -180,7 +180,7 @@ Todos viven en `src/componentes/`, con props en español y estilos que usan solo
 - `respira` alterna los 8 cuadros cada 100 ms, apilados para que no parpadee; con «reducir movimiento» se queda en el primero.
 
 ### `EscenaPixel`
-- Paisaje pixel nocturno en 3 capas (cielo con estrellas, edificios lejanos y cercanos con ventanas `primario` y alguna `acento`). Las capas se desplazan a distinta velocidad (paralaje) en un bucle horizontal.
+- Paisaje pixel nocturno en 3 capas (cielo con estrellas, edificios lejanos y cercanos con ventanas `primario` y alguna `acento`). Las capas se desplazan a distinta velocidad (paralaje) en un bucle horizontal. Delante, `NoobyCamina` camina en su lugar a un quinto del ancho (§5).
 - Animada en el splash y en el encabezado del registro. Con «reducir movimiento» activado (`AccessibilityInfo.isReduceMotionEnabled`), queda quieta.
 - **De fondo** (prop `fondo`): `Pantalla` la pone abajo, detrás del contenido de todas las pantallas internas, con `escena.fondo` (168) de alto. Ahí se mueve igual que en el splash (quieta con «reducir movimiento»), sin ventanas `acento` (el lima es solo para «ahora») y atenuada a `opacidadEscenaFondo` (0,4), con las estrellas a 0,5. Así `textoSuave` sobre cualquier punto de la escena queda por encima de 4,5:1. Las tarjetas son opacas y la tapan; no recibe toques.
 
@@ -223,7 +223,7 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Las pa
 
 - Se usan los archivos de [`docs/diseno/marca/`](docs/diseno/marca/LEEME.md) **sin modificar**: no se recolorean, deforman, rotan ni redibujan, y no se les aplican filtros (tampoco efectos pixel al logo).
 - **Logo:** solo sobre `fondo`, `superficie` o `profundo`, nunca sobre fondos claros (desaparece «HACK»). Mide al menos 96 de ancho, con un margen libre igual a la altura del «2». El ícono de la app es el monograma «I2H» del cliente (`icono-i2h.png`).
-- **Nooby** es un gato morado con dos antenas verdes. La app usa su **versión pixel** (PRD D12), hecha por el equipo a partir del Nooby del cliente: sprites de 80 × 80 en `assets/nooby-pixel/`. Siempre va dentro de su `CajaNooby`. Cada pose tiene un uso:
+- **Nooby** es un gato morado con dos antenas verdes. La app usa su **versión pixel** (PRD D12), hecha por el equipo a partir del Nooby del cliente: sprites de 80 × 80 en `assets/nooby-pixel/`. En el splash, el acceso y los estados va dentro de su `CajaNooby`; fuera de ella también decora la app (ver «Nooby de decoración» abajo). Cada pose tiene un uso:
 
   | Variante | Archivo | Dónde |
   | --- | --- | --- |
@@ -231,10 +231,17 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Las pa
   | `saluda` | `nooby-cuerpo.png` | Acceso y vacíos que invitan a hacer algo (perfil del invitado) |
   | `pose` | `nooby-pose-cintura.png` | Vacíos y secciones en espera |
   | `fuego` | `nooby-error.png` | `EstadoPantalla` error y acceso mientras se ve un error |
+  | cartel | `nooby-cartel.png` (24 × 16: cabeza y patitas) | `NoobyCartel` y `NoobyAsoma` |
+  | camina | `nooby-camina/cuadro-0…7.png` (32 × 32, de perfil, 100 ms) | `NoobyCamina` en la `EscenaPixel` y junto al punto seleccionado del mapa |
 
 - El pixel nunca se suaviza: `scripts/escalar-nooby.ps1` escala cada sprite a ×6 con vecino más cercano (`assets/nooby-pixel/x6/`, los cuadros de `respira` recortados a 80 × 80) y la app lo muestra a múltiplos enteros del sprite (80 o 160). No se recolorea ni se redibuja.
 - Los PNG del cliente (`nooby.png`, `nooby-fuego.png`) siguen en `docs/diseno/marca/` como referencia de su diseño.
-- Nooby mide al menos 96 con su caja, con 16 libres alrededor. Aparece en el splash, el acceso y los estados cargando, vacío y error. Nunca encima de información, en tarjetas ni en encabezados.
+- La `CajaNooby` mide al menos 96, con 16 libres alrededor. Aparece en el splash, el acceso y los estados cargando, vacío y error.
+- **Nooby de decoración** (`src/componentes/NoobyDecoracion.tsx`). Fuera de su caja, Nooby puede adornar cualquier pantalla con tres condiciones: no tapa ningún texto ni número, no recibe toques (`pointerEvents="none"`) y el lector de pantalla no lo anuncia. Lo animado se detiene con «reducir movimiento». Hoy está en estos lugares:
+  - `NoobyCartel`: Nooby asomado detrás de un cartel, con las patitas sobre el borde de arriba, sosteniendo el número de cada `TarjetaReto` y la hora de la `TarjetaActividad` en curso. El cartel es una vista `superficieAlta` con borde 2 `primario` y el número es texto real: las patitas se apoyan en el borde (`medidas.noobyCartel.solape`), no sobre las cifras.
+  - `NoobyAsoma`: la cabeza de Nooby asomada sobre la barra lima de la pestaña activa. Los íconos de las pestañas siguen siendo los del brand board.
+  - `NoobyCamina`: Nooby camina de perfil en la `EscenaPixel` (en su lugar, mientras la ciudad pasa detrás) y se queda parado junto al punto seleccionado del mapa.
+  - `NoobyFinal`: Nooby al final de la agenda del día, de la lista de retos y de la leyenda del mapa.
 
 ## 6. Voz y textos
 
@@ -274,7 +281,7 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Las pa
 | Jersey 10 en títulos, horas y etiquetas desde 16 | Jersey 10 en párrafos o por debajo de 16 |
 | Esquinas rectas y bordes de 2 | Esquinas redondeadas o bordes finos de 1 |
 | Sombra dura desplazada 4, 4 en el botón primario | Sombras difusas, `elevation` o degradados en tarjetas |
-| Nooby pixel dentro de su caja, en el splash, el acceso y los estados | Nooby decorando tarjetas o encabezados, o escalado con suavizado |
+| Nooby en su caja en el splash, el acceso y los estados, y de decoración donde no tape nada | Nooby encima de un texto o de un número, que reciba toques, o escalado con suavizado |
 | El logo del cliente tal cual, sobre fondo oscuro | El logo pixelizado, recoloreado o sobre fondo claro |
 | Lo último que cargó, con «! Sin conexión · datos de las 14:05» y «Reintentar» | Mostrar la agenda guardada sin avisar, o dejar la sección sin uso por perder internet |
 | Reutilizar `Boton`, tarjetas y `EstadoPantalla` | Un `Pressable` con estilos nuevos en cada pantalla |
@@ -287,7 +294,7 @@ Cada una con a quién preguntarle (el punto abierto del PRD) y lo que se hace mi
 | Pendiente | A quién | Mientras tanto |
 | --- | --- | --- |
 | PNG oficiales de Nooby (PRD A11) | Cliente (equipo de diseño); el docente ya los pidió | Se usan dos capas exportadas sin cambios de `ARTE MADRE.psd`. Cuando lleguen, se reemplazan los archivos de `docs/diseno/marca/` y `assets/marca/` con los mismos nombres |
-| Nooby en 8 bit (PRD D12, nivel 2) | Equipo, con visto bueno del cliente | En uso: sprites pixel de 80 × 80 del equipo (§5), con Nooby respirando en el splash. Falta confirmar el visto bueno del cliente |
+| Nooby en 8 bit (PRD D12, nivel 2) | Equipo, con visto bueno del cliente | En uso: sprites pixel de 80 × 80 del equipo (§5), con Nooby respirando en el splash y de decoración (cartel, caminando). Falta confirmar el visto bueno del cliente, también para la decoración |
 | Arte final de la `EscenaPixel` | Organización (lugar, A2) | Edificios genéricos generados. Si se confirma el Campus Cumbayá, se dibuja su silueta |
 | Qué ve el invitado (PRD A12) | Equipo y cliente | Todo el contenido; el Perfil muestra «Crea tu cuenta…» (PRD S1) |
 | Fotos de mentores (PRD A10) | Organización | `Avatar` con iniciales; admite foto cuando llegue |
