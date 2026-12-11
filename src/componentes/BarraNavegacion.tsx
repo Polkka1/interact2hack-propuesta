@@ -3,6 +3,7 @@ import { Pressable, View } from 'react-native';
 
 import { colores, espacio, grosor, medidas, toque } from '@/tema';
 import { IconoPixel, type NombreIcono } from './IconoPixel';
+import { NoobyAsoma } from './NoobyDecoracion';
 import { Texto } from './Texto';
 
 const ICONOS: Record<string, NombreIcono> = {
@@ -58,6 +59,7 @@ export function BarraNavegacion({ state, descriptors, emitter, navigateToTab, in
             {activa ? (
               <View style={{ position: 'absolute', top: 0, left: espacio.s, right: espacio.s, height: grosor.marca, backgroundColor: colores.acento }} />
             ) : null}
+            {activa ? <NoobyAsoma /> : null}
             <IconoPixel nombre={ICONOS[nombreBase] ?? 'agenda'} tamano={medidas.icono.chico} color={color} />
             <Texto estilo="etiqueta" color={color} numberOfLines={1}>
               {titulo}

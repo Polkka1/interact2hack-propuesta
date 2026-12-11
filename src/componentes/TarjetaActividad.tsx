@@ -5,6 +5,7 @@ import { colores, espacio, grosor, medidas, voz } from '@/tema';
 import { ConSombra } from './ConSombra';
 import { Etiqueta } from './Etiqueta';
 import { IconoPixel } from './IconoPixel';
+import { NoobyCartel } from './NoobyDecoracion';
 import { Texto } from './Texto';
 
 type Props = {
@@ -46,9 +47,18 @@ export function TarjetaActividad({ horaInicio, horaFin, titulo, lugar, estado, d
         })}
       >
         <View style={{ width: medidas.columnaHora }}>
-          <Texto estilo="hora" color={ahora ? 'acento' : pasada ? 'textoSuave' : 'texto'}>
-            {horaInicio}
-          </Texto>
+          {ahora ? (
+            // Solo la actividad en curso: Nooby sostiene su hora (DESIGN.md §5).
+            <NoobyCartel>
+              <Texto estilo="hora" color="acento" numberOfLines={1} adjustsFontSizeToFit>
+                {horaInicio}
+              </Texto>
+            </NoobyCartel>
+          ) : (
+            <Texto estilo="hora" color={pasada ? 'textoSuave' : 'texto'}>
+              {horaInicio}
+            </Texto>
+          )}
           <Texto estilo="nota" color="textoSuave">
             {horaFin}
           </Texto>

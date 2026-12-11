@@ -4,6 +4,7 @@ import { FlatList, View } from 'react-native';
 import { AvisoConexion } from '@/componentes/AvisoConexion';
 import { EncabezadoPantalla } from '@/componentes/EncabezadoPantalla';
 import { EstadoPantalla } from '@/componentes/EstadoPantalla';
+import { NoobyFinal } from '@/componentes/NoobyDecoracion';
 import { Etiqueta } from '@/componentes/Etiqueta';
 import { Pantalla } from '@/componentes/Pantalla';
 import { SelectorDia } from '@/componentes/SelectorDia';
@@ -63,6 +64,7 @@ export default function Agenda() {
           style={{ flex: 1, marginTop: espacio.l }}
           contentContainerStyle={{ gap: espacio.m, paddingBottom: espacio.xl, flexGrow: 1 }}
           onScrollToIndexFailed={({ index }) => lista.current?.scrollToOffset({ offset: index * 120, animated: false })}
+          ListFooterComponent={delDia.length > 0 ? <NoobyFinal /> : undefined}
           ListEmptyComponent={<EstadoPantalla tipo="vacio" titulo={voz.agenda.vacioTitulo} mensaje={voz.agenda.vacioMensaje} />}
           renderItem={({ item, index }) => (
             <TarjetaActividad

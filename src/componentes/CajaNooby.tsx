@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
 import { Image, View } from 'react-native';
 
+import { useCuadro } from '@/hooks/useCuadro';
 import { useReducirMovimiento } from '@/hooks/useReducirMovimiento';
 import { colores, grosor, medidas } from '@/tema';
 import { ConSombra } from './ConSombra';
 
 // Nooby pixel del equipo (PRD D12): sprites de 80 × 80 escalados a ×6 sin suavizar por
 // scripts/escalar-nooby.ps1. El teléfono solo los reduce, así el pixel no se emborrona.
-const NOOBY = {
+export const NOOBY = {
   saluda: require('../../assets/nooby-pixel/x6/nooby-cuerpo.png'),
   pose: require('../../assets/nooby-pixel/x6/nooby-pose-cintura.png'),
   fuego: require('../../assets/nooby-pixel/x6/nooby-error.png'),
@@ -24,9 +24,6 @@ const RESPIRA = [
   require('../../assets/nooby-pixel/x6/nooby-respira-7.png'),
 ];
 
-/** Lo mismo que cada cuadro de nooby-respira.gif. */
-const CUADRO_MS = 100;
-
 export type VarianteNooby = 'saluda' | 'pose' | 'fuego' | 'respira';
 
 type Props = {
@@ -37,15 +34,7 @@ type Props = {
 
 /** Los 8 cuadros apilados; solo cambia cuál se ve, para que no parpadee al cargar la imagen siguiente. */
 function NoobyRespira({ lado }: { lado: number }) {
-  const quieto = useReducirMovimiento();
-  const [cuadro, setCuadro] = useState(0);
-
-  useEffect(() => {
-    setCuadro(0);
-    if (quieto) return;
-    const id = setInterval(() => setCuadro((c) => (c + 1) % RESPIRA.length), CUADRO_MS);
-    return () => clearInterval(id);
-  }, [quieto]);
+  const cuadro = useCuadro(RESPIRA.length, useReducirMovimiento());
 
   return (
     <View style={{ width: lado, height: lado }}>

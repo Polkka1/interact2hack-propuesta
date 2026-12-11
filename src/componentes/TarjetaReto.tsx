@@ -3,6 +3,7 @@ import { Pressable, View } from 'react-native';
 import { numeroReto } from '@/logica/retos';
 import { colores, espacio, grosor, medidas, tamanos } from '@/tema';
 import { Etiqueta } from './Etiqueta';
+import { NoobyCartel } from './NoobyDecoracion';
 import { Texto } from './Texto';
 
 type Props = {
@@ -33,11 +34,11 @@ export function TarjetaReto({ numero, nombre, categoria, descripcion, alPresiona
         borderColor: colores.borde,
       })}
     >
-      <View style={{ width: medidas.columnaNumero }}>
-        <Texto estilo="hora" tamano={tamanos.numeroReto} color="primario">
+      <NoobyCartel style={{ width: medidas.columnaNumero, alignSelf: 'flex-start' }}>
+        <Texto estilo="hora" tamano={tamanos.numeroReto} color="primario" numberOfLines={1} adjustsFontSizeToFit>
           {num}
         </Texto>
-      </View>
+      </NoobyCartel>
       <View style={{ flex: 1, gap: espacio.xs }}>
         <Etiqueta texto={categoria} variante="categoria" />
         <Texto estilo="subtitulo">{nombre}</Texto>

@@ -4,6 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 
 import { useReducirMovimiento } from '@/hooks/useReducirMovimiento';
 import { colores, medidas, type NombreColor } from '@/tema';
+import { NoobyCamina } from './NoobyDecoracion';
 
 // Escena pixel nocturna de DESIGN.md §3 (la misma del brand board): tres capas de edificios generadas con una
 // semilla fija, que se desplazan a distinta velocidad. Es la única excepción a «sin degradados».
@@ -59,6 +60,9 @@ const CAPAS: { capa: Capa; edificio: NombreColor; ventana: NombreColor; proporci
   { capa: generarCapa(37, 12, 34, true, 0.08), edificio: 'sobrePrimario', ventana: 'acento', proporcion: 0.52, duracionMs: 35000 },
 ];
 const ESTRELLAS = generarEstrellas();
+/** Nooby camina a un quinto del ancho; el sprite deja 2 pixeles libres bajo los pies. */
+const POSICION_NOOBY = 0.2;
+const PIE_NOOBY = 2;
 /** De fondo, las estrellas blancas se atenúan más para que `textoSuave` encima siga sobre 4,5:1. */
 const OPACIDAD_ESTRELLAS = { normal: 0.8, fondo: 0.5 };
 
@@ -132,6 +136,8 @@ export function EscenaPixel({ alto = medidas.escena.splash, fondo = false }: Pro
               quieta={quieta}
             />
           ))}
+          {/* Nooby camina en su lugar mientras la ciudad pasa detrás: parece que avanza (DESIGN.md §5). */}
+          <NoobyCamina style={{ position: 'absolute', left: Math.round(ancho * POSICION_NOOBY), bottom: -PIE_NOOBY }} />
         </>
       ) : null}
     </View>

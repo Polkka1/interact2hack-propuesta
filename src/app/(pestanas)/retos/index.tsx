@@ -6,6 +6,7 @@ import { AvisoConexion } from '@/componentes/AvisoConexion';
 import { EncabezadoPantalla } from '@/componentes/EncabezadoPantalla';
 import { EstadoPantalla } from '@/componentes/EstadoPantalla';
 import { Etiqueta } from '@/componentes/Etiqueta';
+import { NoobyFinal } from '@/componentes/NoobyDecoracion';
 import { Pantalla } from '@/componentes/Pantalla';
 import { TarjetaReto } from '@/componentes/TarjetaReto';
 import { Texto } from '@/componentes/Texto';
@@ -42,6 +43,7 @@ export default function Retos() {
             </Texto>
           </View>
         }
+        ListFooterComponent={<NoobyFinal variante="pose" />}
         renderItem={({ item }) => (
           <TarjetaReto
             numero={item.numero}

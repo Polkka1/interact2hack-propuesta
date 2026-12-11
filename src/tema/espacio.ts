@@ -41,6 +41,12 @@ export const medidas = {
   cajaNooby: { splash: 168, estado: 96 },
   /** Lado de Nooby pixel (sprite de 80 × 80) en su caja: ×1 en los estados, ×2 en el splash. */
   noobyPixel: { splash: 160, estado: 80 },
+  /**
+   * Nooby de decoración (DESIGN.md §5). El cartel (sprite de 24 × 16) va ×2 sobre un número y ×1 asomado sobre la
+   * pestaña activa; las patitas se montan `solape` sobre el borde de arriba. Nooby camina (32 × 32) va ×1.
+   */
+  noobyCartel: { grande: { ancho: 48, alto: 32 }, chico: { ancho: 24, alto: 16 }, solape: 4 },
+  noobyCamina: 32,
   avatar: { encabezado: 44, aliado: 56, perfil: 96 },
   inicialesAvatar: { 44: 20, 56: 24, 96: 40 },
   logo: { minimo: 96, splash: 200, acceso: 160 },

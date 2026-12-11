@@ -3,6 +3,7 @@ import { ScrollView, View, type ScrollViewInstance } from 'react-native';
 
 import { EncabezadoPantalla } from '@/componentes/EncabezadoPantalla';
 import { LeyendaMapa } from '@/componentes/LeyendaMapa';
+import { NoobyFinal } from '@/componentes/NoobyDecoracion';
 import { Pantalla } from '@/componentes/Pantalla';
 import { PlanoMapa } from '@/componentes/PlanoMapa';
 import { Texto } from '@/componentes/Texto';
@@ -49,6 +50,7 @@ export default function Mapa() {
         <Texto estilo="nota" color="textoSuave">
           {voz.mapa.credito}
         </Texto>
+        <NoobyFinal />
       </ScrollView>
     </Pantalla>
   );
