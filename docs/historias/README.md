@@ -23,7 +23,7 @@ Salen del nivel 1 del MVP ([PRD §6](../prd/interact2hack.md#6-alcance-del-mvp))
 | | H6.2 Subir mi foto de perfil | 2 | D5, S3 | — | — | Pendiente |
 | [ET Transversal](ET-transversal.md) | HT.1 Seguir usando la app sin conexión | 1 | S8 | ★ | [HT.1](../specs/HT.1-sin-conexion.md) | Hecha |
 | | HT.2 Ver los avisos de la organización | 2 | S2 | — | — | Pendiente (A4) |
-| | HT.3 Ubicar los lugares en el mapa | 2 | E3, S16 | ★ | [HT.3](../specs/HT.3-mapa.md) | Pendiente |
+| | HT.3 Ubicar los lugares en el mapa | 2 | E3, S16 | ★ | [HT.3](../specs/HT.3-mapa.md) | Hecha |
 
 **Por qué H1.4 entra al prototipo aunque es nivel 2:** vive en la misma pantalla de acceso que H1.2 y H1.3, no agrega secciones y permite recorrer la app sin crear una cuenta.
 

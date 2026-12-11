@@ -78,11 +78,18 @@ export const voz = {
     noExisteMensaje: 'Puede que el enlace sea viejo. Vuelve a la lista de retos.',
     tituloDetalle: 'Reto',
   },
+  mapa: {
+    plano: 'Plano del Campus Cumbayá de la USFQ',
+    leyenda: 'Lugares',
+    ayuda: 'Toca un punto o un lugar de la lista para ubicarlo.',
+    /** Debajo del plano, con un lugar seleccionado. */
+    seleccion: '● {numero} · {nombre}',
+    /** Etiqueta del lector de pantalla para el punto y la fila de la leyenda. */
+    lugar: 'Lugar {numero}, {nombre}',
+    /** Lo pide la licencia ODbL de OpenStreetMap. */
+    credito: 'Plano: © colaboradores de OpenStreetMap',
+  },
   espera: {
-    mapa: {
-      titulo: 'Mapa en camino',
-      mensaje: 'El mapa del evento está en camino. Mientras tanto, cada actividad de la agenda dice su lugar.',
-    },
     aliados: {
       titulo: 'Muy pronto',
       mensaje: 'Pronto vas a conocer a los auspiciantes y a los mentores del evento.',

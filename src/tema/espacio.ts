@@ -48,6 +48,8 @@ export const medidas = {
   columnaHora: 64,
   columnaNumero: 48,
   bloqueCarga: 12,
+  /** Lado del cuadro de PuntoMapa y del número de la leyenda; con hitSlop de 8 la zona tocable mide 44. */
+  puntoMapa: 28,
   escena: { splash: 168, acceso: 96, fondo: 168 },
   /**
    * La escena de fondo de las pantallas internas se atenúa: a 0,4 hasta `textoSuave` sobre una ventana `primario`

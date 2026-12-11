@@ -94,7 +94,7 @@ Dos familias, las dos con licencia SIL OFL (archivos en `docs/diseno/fuentes/`; 
 
 ### 2.6 Medidas de componentes
 
-`medidas` reúne los tamaños fijos que nombran los componentes de la §3, para que ninguna pantalla los escriba a mano: `cajaNooby` 168 (splash) y 96 (estados), `noobyPixel` 160 (splash, ×2) y 80 (estados, ×1), `avatar` 44, 56 y 96 (iniciales a 20, 24 y 40), `logo` 96 mínimo, 200 en el splash y 160 en el acceso, `icono` 20 y 24, `columnaHora` 64, `columnaNumero` 48, `bloqueCarga` 12, `escena` 168 (splash), 96 (acceso) y 168 (fondo), y `opacidadEscenaFondo` 0,4. Se exporta junto con los demás tokens.
+`medidas` reúne los tamaños fijos que nombran los componentes de la §3, para que ninguna pantalla los escriba a mano: `cajaNooby` 168 (splash) y 96 (estados), `noobyPixel` 160 (splash, ×2) y 80 (estados, ×1), `avatar` 44, 56 y 96 (iniciales a 20, 24 y 40), `logo` 96 mínimo, 200 en el splash y 160 en el acceso, `icono` 20 y 24, `columnaHora` 64, `columnaNumero` 48, `bloqueCarga` 12, `puntoMapa` 28, `escena` 168 (splash), 96 (acceso) y 168 (fondo), y `opacidadEscenaFondo` 0,4. Se exporta junto con los demás tokens.
 
 ## 3. Componentes
 
@@ -159,8 +159,16 @@ Todos viven en `src/componentes/`, con props en español y estilos que usan solo
 - `texto.etiqueta`, borde 2, sin radio. `ahora`: fondo `acento`, texto `sobreAcento`. `categoria`: borde y texto `primario`. `nuevo`: borde y texto `acento`.
 
 ### `PuntoMapa`
-- Props: `numero`, `nombre`, `seleccionado`.
-- Cuadro de 28 con número en Jersey 10, fondo `primario`, texto `sobrePrimario` y sombra dura de 2. Seleccionado (al llegar desde la agenda): fondo `acento`. Zona tocable de 44.
+- Props: `numero`, `nombre`, `seleccionado`, `alPresionar`.
+- Cuadro de 28 (`medidas.puntoMapa`) con número en Jersey 10, fondo `primario`, texto `sobrePrimario`, borde 2 `sobrePrimario` y sombra dura de 2. Seleccionado (al tocarlo o al llegar desde la agenda): fondo `acento` y texto `sobreAcento`. Zona tocable de 44 (`hitSlop` de 8). Se anuncia «Lugar 10, Coliseo Alexandros».
+
+### `PlanoMapa`
+- Props: `seleccionado`, `alPresionar`.
+- El plano pixel del campus (`assets/mapa-usfq-pixel-x4.png`: el plano de 288 × 480 a ×4 sin suavizar) a todo el ancho, con un `PuntoMapa` por lugar encima. El plano no se recolorea: es la única imagen a todo color de la app, igual que la `CajaNooby` es el único fondo claro.
+
+### `LeyendaMapa`
+- Props: `seleccionado`, `alPresionar`.
+- Una fila tocable por lugar, de al menos 44: número en un cuadro `primario` de 28 y nombre en `texto.cuerpo`. Seleccionada: fondo `superficieAlta` y borde 2 `primario`, sin lima (el lima es del punto).
 
 ### `Avatar`
 - Props: `iniciales`, `foto?`, `tamano` (44 en el encabezado, 56 en `TarjetaAliado`, 96 en el Perfil).
@@ -204,12 +212,12 @@ Las mismas 8 secciones del PRD §4, con los mismos campos. La columna «Nivel» 
 | Retos | Pestaña «Retos» | 1 | `EncabezadoPantalla` · texto de apoyo · lista de `TarjetaReto` (número, nombre, categoría, descripción corta) · detalle del reto con categoría y descripción completa, sin acciones (D6, D7) · `BarraNavegacion` |
 | Auspiciantes y mentores | Pestaña «Aliados» | 1 | `EncabezadoPantalla` · sección Auspiciantes y sección Mentores con `TarjetaAliado` · página del auspiciante y perfil del mentor (D8, D9) · `BarraNavegacion` |
 | Perfil | Avatar del encabezado | 1 (foto: 2) | `EncabezadoPantalla` con volver · `Avatar` de 96 (iniciales; con foto cuando exista) · nombre y correo (D5) · `Boton` secundario «Cambiar foto» (nivel 2) · `Boton` texto «Cerrar sesión», que también aparece en el error de carga del perfil y sin conexión (si el perfil nunca cargó), para que nadie quede atrapado en su sesión. Solo la propia persona (D4). En modo invitado: `EstadoPantalla` vacío con Nooby `saluda`, «Crea tu cuenta para ver tu perfil…» y `Boton` primario «Crear cuenta» |
-| Mapa | Pestaña «Mapa» | 2 | `EncabezadoPantalla` · plano 2D del lugar con `PuntoMapa` · leyenda numerada debajo; si viene de la agenda, el punto llega seleccionado (E2, E3) · `BarraNavegacion` |
+| Mapa | Pestaña «Mapa» | 2 | `EncabezadoPantalla` · `PlanoMapa` con 12 `PuntoMapa` (S16) · línea con el lugar seleccionado · `LeyendaMapa` debajo · crédito de OpenStreetMap; si viene de la agenda, el punto llega seleccionado (E2, E3) · `BarraNavegacion`. No lee datos, así que no tiene estados de carga |
 | Anuncios | Pestaña «Avisos» | 2 | `EncabezadoPantalla` · lista de `TarjetaAnuncio` (título, texto, hora), el más reciente primero · vacío con `EstadoPantalla` (S2) · `BarraNavegacion` |
 
 En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Las pantallas internas (las que usan `Pantalla`: pestañas, detalle de reto y Perfil) llevan abajo la `EscenaPixel` de fondo, animada y atenuada (§3). Sin internet, cada sección muestra lo último que cargó con `AvisoConexion` arriba; si nunca cargó, se reemplaza por `EstadoPantalla` `sinConexion` (PRD S8).
 
-**Secciones en espera.** Una sección que todavía no tiene contenido o no se construyó (en el prototipo: Mapa, Aliados y Avisos) muestra `EncabezadoPantalla`, `EstadoPantalla` `vacio` con Nooby y su texto de la §6, y la `BarraNavegacion`. Nunca una pantalla en blanco.
+**Secciones en espera.** Una sección que todavía no tiene contenido o no se construyó (en el prototipo: Aliados y Avisos) muestra `EncabezadoPantalla`, `EstadoPantalla` `vacio` con Nooby y su texto de la §6, y la `BarraNavegacion`. Nunca una pantalla en blanco.
 
 ## 5. Logo y Nooby
 
@@ -240,9 +248,9 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Las pa
 - Vacíos de cada sección:
   - Agenda del día: «Este día todavía no tiene actividades. Revisa otro día arriba».
   - Retos: «Todavía no hay retos publicados. Nooby te avisa aquí cuando estén listos».
-  - Mapa en espera: «El mapa del evento está en camino. Mientras tanto, cada actividad de la agenda dice su lugar».
   - Aliados en espera: «Pronto vas a conocer a los auspiciantes y a los mentores del evento».
   - Avisos: «Todavía no hay avisos. Nooby te cuenta cuando haya novedades».
+- Mapa: «Toca un punto o un lugar de la lista para ubicarlo» y, con un lugar seleccionado, «● 10 · Coliseo Alexandros». Al final, «Plano: © colaboradores de OpenStreetMap».
 - Datos de prueba: una `Etiqueta` neutra «DATOS DE PRUEBA» bajo el título de Agenda y Retos mientras el cliente no entregue el contenido (PRD S15).
 - Modo invitado: «Crea tu cuenta para ver tu perfil. Es gratis y toma un minuto».
 - Botones con la acción exacta: «Entrar», «Crear cuenta», «Ver en el mapa», «Reintentar». Nunca «Aceptar», «OK» ni «Enviar».
@@ -283,5 +291,5 @@ Cada una con a quién preguntarle (el punto abierto del PRD) y lo que se hace mi
 | Arte final de la `EscenaPixel` | Organización (lugar, A2) | Edificios genéricos generados. Si se confirma el Campus Cumbayá, se dibuja su silueta |
 | Qué ve el invitado (PRD A12) | Equipo y cliente | Todo el contenido; el Perfil muestra «Crea tu cuenta…» (PRD S1) |
 | Fotos de mentores (PRD A10) | Organización | `Avatar` con iniciales; admite foto cuando llegue |
-| Plano del mapa (PRD A6) | Organización | Pantalla en espera. Propuesta de estilo: plano vectorial plano con `PuntoMapa` encima, porque un plano real no se puede pixelar sin perder detalle |
+| Plano del mapa (PRD A6) | Organización | Plano pixel del Campus Cumbayá que hizo el equipo desde OpenStreetMap, con 12 lugares (PRD S16). Si la organización entrega su plano o sus puntos, se cambian `assets/mapa-usfq-pixel*.png` y `LUGARES` en `src/logica/mapa.ts` |
 | Wifi del campus (PRD A3) | Organización | No aparece en la app. Si se incluye, va como tarjeta en Avisos |
