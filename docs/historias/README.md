@@ -24,6 +24,7 @@ Salen del nivel 1 del MVP ([PRD §6](../prd/interact2hack.md#6-alcance-del-mvp))
 | [ET Transversal](ET-transversal.md) | HT.1 Seguir usando la app sin conexión | 1 | S8 | ★ | [HT.1](../specs/HT.1-sin-conexion.md) | Hecha |
 | | HT.2 Ver los avisos de la organización | 2 | S2 | — | — | Pendiente (A4) |
 | | HT.3 Ubicar los lugares en el mapa | 2 | E3, S16 | ★ | [HT.3](../specs/HT.3-mapa.md) | Hecha |
+| | HT.4 Probar cómo llega un aviso | 2 | S19 | ★ | [HT.4](../specs/HT.4-aviso-prueba.md) | Código listo (falta la prueba en Expo Go) |
 | [E7 Contenido del admin](E7-admin.md) | H7.1 Editar la agenda | 1 | D3, D13, S17 | ★ | [H7.1](../specs/H7.1-editar-agenda.md) | Código listo (falta la prueba en Expo Go) |
 | | H7.2 Editar los retos y su imagen | 1 (imagen: 2) | D3, D6, S17, S18 | ★ | [H7.2](../specs/H7.2-editar-retos.md) | Código listo (falta la prueba en Expo Go) |
 

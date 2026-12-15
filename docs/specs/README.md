@@ -15,6 +15,7 @@ Una spec por historia ★ de [docs/historias/](../historias/README.md), escrita 
 | [H6.1-perfil.md](H6.1-perfil.md) | Ver mi perfil |
 | [HT.1-sin-conexion.md](HT.1-sin-conexion.md) | Seguir usando la app sin conexión |
 | [HT.3-mapa.md](HT.3-mapa.md) | Ubicar los lugares en el mapa |
+| [HT.4-aviso-prueba.md](HT.4-aviso-prueba.md) | Probar cómo llega un aviso |
 | [H7.1-editar-agenda.md](H7.1-editar-agenda.md) | Editar la agenda (admin) |
 | [H7.2-editar-retos.md](H7.2-editar-retos.md) | Editar los retos y su imagen (admin) |
 

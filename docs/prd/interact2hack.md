@@ -1,6 +1,6 @@
 # PRD · App Interact2Hack
 
-- **Versión:** 1.4 · 15 de diciembre de 2026 (los cambios frente a la 1.0 están en la [§10](#10-tabla-de-cambios))
+- **Versión:** 1.5 · 15 de diciembre de 2026 (los cambios frente a la 1.0 están en la [§10](#10-tabla-de-cambios))
 - **Equipo:** Nikolai Enríquez
 - **Fuente:** [respuestas del cliente](../cliente/respuestas.md). Cada decisión cita la pregunta de la que sale (P1, P2…).
 - **Otras fuentes:**
@@ -89,12 +89,12 @@ Tres niveles. El primero es lo que el cliente pidió de forma explícita en la s
 | Nivel | Qué incluye | Fuente |
 | --- | --- | --- |
 | **1. Lo que pidió el cliente** | Splash con Nooby y el logo (D11) · Registro e inicio de sesión con los datos de D2 (D1, D2) · Agenda con el contenido que entrega el cliente, en la forma de E1 (D13) · Retos solo informativos (D6, D7) · Auspiciantes con página propia y mentores con perfil propio (D8, D9) · Perfil propio con nombre y correo, visible solo para su dueño (D4, D5) · El admin global actualiza la agenda y los retos desde la app (D3, D13, S17) | P1, P4, P6, P7, P9, P12–P14, P17, P22, P23 |
-| **2. Puede esperar** | Mapa 2D enlazado desde la agenda (E2, E3: forma a elección del equipo; plano del equipo mientras llega el de la organización, S16 y A6) · Anuncios como avisos de la organización (S2: falta confirmar qué son, A4) · Subir la foto de perfil (D5, S3: mientras tanto el perfil muestra las iniciales) · Modo invitado (S1) · Nooby en 8 bit (D12) · Datos del wifi del campus (A3) · Imagen opcional en cada reto (S18) | P2, P3, P11, P15, P16, P22 |
+| **2. Puede esperar** | Mapa 2D enlazado desde la agenda (E2, E3: forma a elección del equipo; plano del equipo mientras llega el de la organización, S16 y A6) · Anuncios como avisos de la organización (S2: falta confirmar qué son, A4) · Subir la foto de perfil (D5, S3: mientras tanto el perfil muestra las iniciales) · Modo invitado (S1) · Nooby en 8 bit (D12) · Datos del wifi del campus (A3) · Imagen opcional en cada reto (S18) · Aviso de prueba con notificación en el teléfono (S19) | P2, P3, P11, P15, P16, P22 |
 | **3. Queda fuera** | Publicidad (D10) · Roles de staff (D3) · Inscripción o entrega de retos (D7) · Beneficios para participantes (D9) · Lista pública de participantes (D4) · Mapa 3D y realidad aumentada (E3) · Actividades virtuales (P14) | P8, P13, P14, P18, P19–P21, P23 |
 
 **Prototipo del Avance 3.** De las seis partes del nivel 1, el prototipo construye completas el splash, el registro y el inicio de sesión, la agenda y los retos (con datos de prueba, S15), y el perfil sin foto. El mapa muestra el plano del Campus Cumbayá con 12 lugares (S16). Auspiciantes y mentores y anuncios ya aparecen en la navegación con una pantalla de espera que muestra a Nooby. El modo invitado (nivel 2) entra porque vive en la misma pantalla de acceso y no agrega secciones.
 
-**Entrega final (15 de diciembre).** Se suma que el admin global edite la agenda y los retos desde la app, con una imagen opcional por reto (S17, S18). Auspiciantes y mentores siguen en espera del contenido (A10), y Anuncios, de que se confirme qué son (A4).
+**Entrega final (15 de diciembre).** Se suma que el admin global edite la agenda y los retos desde la app, con una imagen opcional por reto (S17, S18). Auspiciantes y mentores siguen en espera del contenido (A10). Anuncios espera que se confirme qué son (A4); mientras tanto muestra un aviso de prueba que llega como notificación al teléfono (S19).
 
 ## 7. Requisitos no funcionales
 
@@ -139,6 +139,7 @@ El cliente no dio métricas. Estas son **propuestas del equipo** (supuesto S9) y
 | S16 | Decisión del equipo: el mapa es un plano pixel del Campus Cumbayá de la USFQ, dibujado a partir de OpenStreetMap (con su crédito en pantalla), con 12 lugares numerados elegidos por el equipo. El plano y los lugares van dentro de la app, no en Firestore, porque las posiciones dependen del dibujo | A2, A6 |
 | S17 | Decisión del equipo: el admin global edita el contenido desde la misma app, sin un panel aparte. La app lo reconoce porque existe `admins/{uid}` con su uid (se crea solo en la consola de Firebase). Con esa cuenta, la Agenda y los Retos muestran botones para crear, editar y borrar; el usuario registrado y el invitado no los ven, y las reglas de Firestore rechazan sus escrituras. Los avisos, auspiciantes y mentores se editarán igual cuando se construyan | A13 |
 | S18 | Decisión del equipo: cada reto puede tener una imagen opcional, que el admin elige de la galería de su teléfono y se ve en el detalle del reto. Se reduce a 800 px de ancho en JPEG y se guarda dentro del mismo documento del reto en Firestore, para no depender de Firebase Storage (pide el plan de pago Blaze). Sin imagen, el reto se ve como antes | A10 |
+| S19 | Decisión del equipo: para mostrar cómo llegaría un aviso, la pestaña Avisos tiene el botón «Enviar aviso de prueba». Crea en ese teléfono un aviso marcado como de prueba y lo muestra también como notificación del sistema. El aviso no se guarda en Firestore ni llega a otros teléfonos, y se borra al cerrar la app. Cualquier sesión puede usarlo, porque no cambia el contenido del evento. Mandar el aviso a todos los teléfonos (push) no funciona en Expo Go y pide una versión instalable de la app | A4, A14 |
 
 **Puntos abiertos.** Cada uno tiene a quién preguntarle y lo que el equipo hace mientras no hay respuesta.
 
@@ -157,6 +158,7 @@ El cliente no dio métricas. Estas son **propuestas del equipo** (supuesto S9) y
 | A11 | ¿Cuándo llegan los PNG oficiales de Nooby? | Cliente (equipo de diseño) | Se usan dos capas exportadas sin cambios de `ARTE MADRE.psd`; el docente ya los pidió al equipo de diseño | P1 |
 | A12 | En modo invitado, ¿qué secciones o acciones quedan solo para cuentas registradas? | Equipo y cliente | El invitado ve todo el contenido; solo el perfil le pide crear una cuenta (S1) | S1 |
 | A13 | ¿Quién de la organización maneja la cuenta admin global y quiere editar el contenido desde el teléfono durante el evento? | Organización | La cuenta admin edita la agenda y los retos desde la app (S17). Mientras no se defina la persona, la cuenta la crea el equipo y se entrega a la organización | P8 |
+| A14 | ¿La organización quiere que los avisos lleguen como notificación a todos los teléfonos, aunque la app esté cerrada? | Cliente | Solo el aviso de prueba local (S19). Las notificaciones push piden publicar una versión instalable de la app (development build), no Expo Go | S2 |
 
 ## 10. Tabla de cambios
 
@@ -175,3 +177,4 @@ El cliente no dio métricas. Estas son **propuestas del equipo** (supuesto S9) y
 | 1.3 | §4, §6, S16 y A6: el mapa muestra un plano pixel del Campus Cumbayá con 12 lugares elegidos por el equipo, fijos en la app | El prototipo necesita el mapa (HT.3) y la organización todavía no entrega el plano |
 | 1.4 | §3, §4, §6, S17 y A13: el admin global crea, edita y borra actividades y retos desde la misma app; el usuario y el invitado siguen igual | D3 dice que el admin actualiza el contenido, pero hasta ahora solo podía hacerlo con el script `npm run datos` |
 | 1.4 | §4, §6 y S18: imagen opcional en cada reto, guardada dentro del documento del reto | Pedido del equipo para la presentación final; Firebase Storage pide el plan Blaze |
+| 1.5 | §6, S19 y A14: la pestaña Avisos muestra un aviso de prueba, con un botón, que llega como notificación al teléfono | Pedido del equipo para la presentación final: mostrar cómo llegaría un aviso mientras se confirma A4 |

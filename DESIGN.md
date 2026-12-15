@@ -147,8 +147,9 @@ Todos viven en `src/componentes/`, con props en español y estilos que usan solo
 - **Solo informa** (PRD D7): no tiene botones de inscripción ni de entrega. Al tocarla se abre el detalle del reto.
 
 ### `TarjetaAnuncio`
-- Props: `titulo`, `mensaje`, `hora`, `leido`.
+- Props: `titulo`, `mensaje`, `hora`, `leido`, `alPresionar?`.
 - No leído: borde izquierdo de 6 en `primario` y la `Etiqueta` «● NUEVO». Leído: borde normal y el texto «Leído».
+- No leída, la tarjeta es tocable (mínimo 44) y al tocarla se marca como leída. Lectura accesible: «Aviso, Aviso de prueba, 14:05, nuevo».
 - Son avisos de la organización, nunca publicidad (PRD D10, S2).
 
 ### `TarjetaAliado`
@@ -230,13 +231,13 @@ Las mismas 8 secciones del PRD §4, con los mismos campos. La columna «Nivel» 
 | Mapa | Pestaña «Mapa» | 2 | `EncabezadoPantalla` · `PlanoMapa` con 12 `PuntoMapa` (S16) · línea con el lugar seleccionado · `LeyendaMapa` debajo · crédito de OpenStreetMap; si viene de la agenda, el punto llega seleccionado (E2, E3) · `BarraNavegacion`. No lee datos, así que no tiene estados de carga |
 | Editar actividad (solo admin) | «+ Nueva actividad» o «Editar» en la Agenda | 1 | `EncabezadoPantalla` «Nueva actividad» o «Editar actividad» con volver y sin avatar · `SelectorDia` · `CampoTexto` hora de inicio y de fin (`hora`), título, lugar y descripción (`parrafo`) · `MensajeError` · `Boton` primario «Guardar actividad» · `Boton` texto «Borrar actividad» al editar, con una alerta del sistema que confirma (PRD S17) |
 | Editar reto (solo admin) | «+ Nuevo reto» en Retos o «Editar reto» en el detalle | 1 (imagen: 2) | `EncabezadoPantalla` «Nuevo reto» o «Editar reto 02» con volver · `CampoTexto` número (`numero`), nombre, categoría y descripción (`parrafo`) · `SelectorImagen` (PRD S18) · `MensajeError` · `Boton` primario «Guardar reto» |
-| Anuncios | Pestaña «Avisos» | 2 | `EncabezadoPantalla` · lista de `TarjetaAnuncio` (título, texto, hora), el más reciente primero · vacío con `EstadoPantalla` (S2) · `BarraNavegacion` |
+| Anuncios | Pestaña «Avisos» | 2 | `EncabezadoPantalla` · `Etiqueta` «DATOS DE PRUEBA» si hay avisos · `Boton` secundario «Enviar aviso de prueba» (PRD S19) · `MensajeError` si el teléfono no deja notificar · lista de `TarjetaAnuncio` (título, texto, hora), el más reciente primero · vacío con `EstadoPantalla` (S2) · `BarraNavegacion` |
 
 **Cuenta admin (PRD S17).** Con la cuenta admin, la Agenda muestra un `Boton` secundario «+ Nueva actividad» sobre el `SelectorDia` y cada `TarjetaActividad` abierta muestra «Editar»; la lista de Retos muestra «+ Nuevo reto» arriba (y en su estado vacío); el detalle del reto termina con el `Boton` secundario «Editar reto» y el `Boton` texto «Borrar reto»; y el Perfil muestra la `Etiqueta` neutra «Cuenta admin» bajo el correo. Nada de esto usa lima. El usuario registrado y el invitado ven las pantallas sin ninguno de estos botones. Si alguien abre un formulario sin ser admin, ve `EstadoPantalla` error «✕ Solo para la cuenta admin».
 
 En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Las pantallas internas (las que usan `Pantalla`: pestañas, detalle de reto y Perfil) llevan abajo la `EscenaPixel` de fondo, animada y atenuada (§3). Sin internet, cada sección muestra lo último que cargó con `AvisoConexion` arriba; si nunca cargó, se reemplaza por `EstadoPantalla` `sinConexion` (PRD S8).
 
-**Secciones en espera.** Una sección que todavía no tiene contenido o no se construyó (en el prototipo: Aliados y Avisos) muestra `EncabezadoPantalla`, `EstadoPantalla` `vacio` con Nooby y su texto de la §6, y la `BarraNavegacion`. Nunca una pantalla en blanco.
+**Secciones en espera.** Una sección que todavía no tiene contenido o no se construyó (en el prototipo: Aliados) muestra `EncabezadoPantalla`, `EstadoPantalla` `vacio` con Nooby y su texto de la §6, y la `BarraNavegacion`. Nunca una pantalla en blanco.
 
 ## 5. Logo y Nooby
 
@@ -276,6 +277,7 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Las pa
   - Retos: «Todavía no hay retos publicados. Nooby te avisa aquí cuando estén listos».
   - Aliados en espera: «Pronto vas a conocer a los auspiciantes y a los mentores del evento».
   - Avisos: «Todavía no hay avisos. Nooby te cuenta cuando haya novedades».
+- Aviso de prueba (PRD S19): botón «Enviar aviso de prueba»; el aviso dice «Aviso de prueba» y «Así te llega un aviso de la organización durante el evento.». Si el teléfono no deja notificar: «✕ El teléfono no dejó mostrar la notificación. Activa las notificaciones de Expo Go en Ajustes y vuelve a intentar.».
 - Mapa: «Toca un punto o un lugar de la lista para ubicarlo» y, con un lugar seleccionado, «● 10 · Coliseo Alexandros». Al final, «Plano: © colaboradores de OpenStreetMap».
 - Datos de prueba: una `Etiqueta` neutra «DATOS DE PRUEBA» bajo el título de Agenda y Retos mientras el cliente no entregue el contenido (PRD S15).
 - Modo invitado: «Crea tu cuenta para ver tu perfil. Es gratis y toma un minuto».
