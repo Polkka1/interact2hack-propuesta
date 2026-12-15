@@ -1,8 +1,12 @@
+/** Imagen opcional del reto (PRD S18): data URI JPEG en base64, con su tamaño en píxeles. */
+export type ImagenReto = { uri: string; ancho: number; alto: number };
+
 export type Reto = {
   numero: number;
   nombre: string;
   categoria: string;
   descripcion: string;
+  imagen?: ImagenReto;
   esPrueba?: boolean;
 };
 

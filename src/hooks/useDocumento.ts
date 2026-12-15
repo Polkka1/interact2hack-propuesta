@@ -1,6 +1,7 @@
 import { doc, getDoc } from 'firebase/firestore';
 import { useCallback, useEffect, useState } from 'react';
 
+import { escucharCambios } from '@/servicios/cambios';
 import { obtenerDb } from '@/servicios/firebase';
 import { claveColeccion, claveDocumento, guardar, leerGuardado } from '@/servicios/guardado';
 import { estadoPorError, type ConId, type EstadoDatos } from './useColeccion';
@@ -86,6 +87,14 @@ export function useDocumento<T>(coleccion: string, id: string | undefined) {
       vigente = false;
     };
   }, [coleccion, id, conectado, intento]);
+
+  // H7.2: cuando la cuenta admin guarda este documento, se vuelve a leer. Si lo borra, la pantalla ya está volviendo a
+  // la lista: no se lee otra vez para no mostrar un instante «No encontramos este reto».
+  useEffect(
+    () =>
+      escucharCambios((cambio) => cambio.coleccion === coleccion && cambio.id === id && !cambio.borrado && setIntento((n) => n + 1)),
+    [coleccion, id],
+  );
 
   const reintentar = useCallback(() => setIntento((n) => n + 1), []);
   return { estado, dato, reintentar, guardado };

@@ -1,17 +1,21 @@
 import { useState } from 'react';
 import { TextInput, View, type TextInputProps } from 'react-native';
 
-import { colores, espacio, fuentes, grosor, tamanos, texto, toque } from '@/tema';
+import { colores, espacio, fuentes, grosor, medidas, tamanos, texto, toque } from '@/tema';
 import { ConSombra } from './ConSombra';
 import { Texto } from './Texto';
 
-type Tipo = 'texto' | 'correo' | 'telefono' | 'contrasena';
+type Tipo = 'texto' | 'correo' | 'telefono' | 'contrasena' | 'hora' | 'numero' | 'parrafo';
 
 const TECLADO: Record<Tipo, Partial<TextInputProps>> = {
   texto: { autoCapitalize: 'words', autoComplete: 'off' },
   correo: { keyboardType: 'email-address', autoCapitalize: 'none', autoComplete: 'email', textContentType: 'emailAddress' },
   telefono: { keyboardType: 'phone-pad', autoComplete: 'tel', textContentType: 'telephoneNumber' },
   contrasena: { secureTextEntry: true, autoCapitalize: 'none', autoComplete: 'password', textContentType: 'password' },
+  // Formularios del admin (H7.1, H7.2): la hora necesita «:», que el teclado numérico de iOS no tiene.
+  hora: { keyboardType: 'numbers-and-punctuation', autoComplete: 'off', maxLength: 5 },
+  numero: { keyboardType: 'number-pad', autoComplete: 'off', maxLength: 2 },
+  parrafo: { multiline: true, autoCapitalize: 'sentences', autoComplete: 'off', textAlignVertical: 'top' },
 };
 
 type Props = {
@@ -27,6 +31,7 @@ type Props = {
 /** CampoTexto de DESIGN.md §3. Con foco: borde primario y sombra dura. Con error: borde y mensaje «✕». */
 export function CampoTexto({ etiqueta, valor, alCambiar, tipo = 'texto', error, ayuda, autoComplete }: Props) {
   const [enfocado, setEnfocado] = useState(false);
+  const parrafo = tipo === 'parrafo';
   const borde = error ? colores.error : enfocado ? colores.primario : colores.bordeControl;
 
   return (
@@ -49,9 +54,10 @@ export function CampoTexto({ etiqueta, valor, alCambiar, tipo = 'texto', error, 
           style={[
             texto.cuerpo,
             {
-              height: toque.control,
+              height: parrafo ? undefined : toque.control,
+              minHeight: parrafo ? medidas.campoParrafo : undefined,
               paddingHorizontal: espacio.m,
-              paddingVertical: 0,
+              paddingVertical: parrafo ? espacio.s : 0,
               color: colores.texto,
               backgroundColor: colores.superficie,
               borderWidth: grosor.borde,

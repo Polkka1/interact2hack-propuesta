@@ -8,13 +8,13 @@ import { CajaNooby } from '@/componentes/CajaNooby';
 import { CampoTexto } from '@/componentes/CampoTexto';
 import { EscenaPixel } from '@/componentes/EscenaPixel';
 import { Logo } from '@/componentes/Logo';
+import { MensajeError } from '@/componentes/MensajeError';
 import { SelectorOpciones } from '@/componentes/SelectorOpciones';
-import { Texto } from '@/componentes/Texto';
 import { useSesion } from '@/hooks/useSesion';
 import { mensajeDeError } from '@/logica/errores';
 import { hayErrores, validarEntrada, validarRegistro, type CampoRegistro, type DatosRegistro, type ErroresCampos } from '@/logica/validar';
 import { crearCuenta, entrar, entrarComoInvitado, salir } from '@/servicios/sesion';
-import { colores, espacio, grosor, medidas, voz } from '@/tema';
+import { colores, espacio, medidas, voz } from '@/tema';
 
 type Modo = 'crear' | 'entrar';
 
@@ -123,15 +123,7 @@ export default function Acceso() {
           />
 
           {errorGeneral ? (
-            <View
-              accessible
-              accessibilityRole="alert"
-              style={{ backgroundColor: colores.errorFondo, borderWidth: grosor.borde, borderColor: colores.error, padding: espacio.m }}
-            >
-              <Texto estilo="nota" color="error">
-                {errorGeneral}
-              </Texto>
-            </View>
+            <MensajeError texto={errorGeneral} />
           ) : null}
 
           <Boton

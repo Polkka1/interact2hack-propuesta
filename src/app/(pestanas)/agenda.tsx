@@ -1,7 +1,9 @@
+import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
 import { AvisoConexion } from '@/componentes/AvisoConexion';
+import { Boton } from '@/componentes/Boton';
 import { EncabezadoPantalla } from '@/componentes/EncabezadoPantalla';
 import { EstadoPantalla } from '@/componentes/EstadoPantalla';
 import { NoobyFinal } from '@/componentes/NoobyDecoracion';
@@ -10,7 +12,9 @@ import { Pantalla } from '@/componentes/Pantalla';
 import { SelectorDia } from '@/componentes/SelectorDia';
 import { TarjetaActividad } from '@/componentes/TarjetaActividad';
 import { useColeccion } from '@/hooks/useColeccion';
+import { useSesion } from '@/hooks/useSesion';
 import { actividadesDelDia, ahoraDesde, DIAS_EVENTO, diaInicial, estadosDelDia, formatoHora, type Actividad } from '@/logica/agenda';
+import { escucharCambios } from '@/servicios/cambios';
 import { espacio, voz } from '@/tema';
 
 /** Cada minuto se recalcula qué actividad está «ahora». */
@@ -25,8 +29,12 @@ function useAhora() {
   return ahora;
 }
 
-/** Agenda (H3.1, PRD D13 y E1): actividades del día ordenadas por hora, con la de ahora marcada. */
+/**
+ * Agenda (H3.1, PRD D13 y E1): actividades del día ordenadas por hora, con la de ahora marcada. Con la cuenta
+ * admin (H7.1, S17): «+ Nueva actividad» y «Editar» en cada tarjeta abierta.
+ */
 export default function Agenda() {
+  const { esAdmin } = useSesion();
   const { estado, datos, reintentar, guardado } = useColeccion<Omit<Actividad, 'id'>>('actividades');
   const ahora = useAhora();
   const [dia, setDia] = useState(() => diaInicial(ahora));
@@ -37,6 +45,15 @@ export default function Agenda() {
   const estados = useMemo(() => estadosDelDia(delDia, ahora), [delDia, ahora]);
   const indiceAhora = estados.indexOf('ahora');
   const sonDePrueba = datos.some((a) => a.esPrueba);
+
+  // H7.1 CA4: al volver del formulario, la Agenda muestra el día en que quedó la actividad guardada.
+  useEffect(
+    () =>
+      escucharCambios((cambio) => {
+        if (cambio.coleccion === 'actividades' && cambio.dia) setDia(cambio.dia);
+      }),
+    [],
+  );
 
   // La actividad en curso se ve sin desplazarse (E1).
   useEffect(() => {
@@ -56,6 +73,15 @@ export default function Agenda() {
   } else {
     contenido = (
       <>
+        {esAdmin ? (
+          <View style={{ marginBottom: espacio.m }}>
+            <Boton
+              texto={voz.admin.nuevaActividad}
+              variante="secundario"
+              alPresionar={() => router.push({ pathname: '/editar/actividad', params: { dia } })}
+            />
+          </View>
+        ) : null}
         <SelectorDia dias={DIAS_EVENTO} seleccionado={dia} alCambiar={setDia} />
         <FlatList
           ref={lista}
@@ -76,6 +102,7 @@ export default function Agenda() {
               estado={estados[index]}
               expandida={abierta === item.id}
               alPresionar={() => setAbierta((actual) => (actual === item.id ? null : item.id))}
+              alEditar={esAdmin ? () => router.push({ pathname: '/editar/actividad', params: { id: item.id } }) : undefined}
             />
           )}
         />

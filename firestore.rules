@@ -15,15 +15,34 @@ service cloud.firestore {
       return haySesion() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
-    // Contenido del evento: lo lee cualquier sesión y lo escribe solo el admin global.
+    // Campos de una actividad (H3.1, H7.1). La descripción es opcional.
+    function actividadValida() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['titulo', 'lugar', 'descripcion', 'inicio', 'fin', 'esPrueba'])
+        && d.titulo is string && d.lugar is string && d.inicio is string && d.fin is string
+        && (!('descripcion' in d) || d.descripcion is string);
+    }
+
+    // Campos de un reto (S5, H7.2). La imagen (S18) es opcional y va dentro del documento, que admite 1 MiB.
+    function retoValido() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['numero', 'nombre', 'categoria', 'descripcion', 'esPrueba', 'imagen'])
+        && d.numero is int && d.nombre is string && d.categoria is string && d.descripcion is string
+        && (!('imagen' in d) || (d.imagen.uri is string && d.imagen.uri.size() < 900000));
+    }
+
+    // Contenido del evento: lo lee cualquier sesión y lo escribe solo el admin global, desde la app (S17) o con
+    // `npm run datos`.
     match /actividades/{id} {
       allow read: if haySesion();
-      allow write: if esAdmin();
+      allow create, update: if esAdmin() && actividadValida();
+      allow delete: if esAdmin();
     }
 
     match /retos/{id} {
       allow read: if haySesion();
-      allow write: if esAdmin();
+      allow create, update: if esAdmin() && retoValido();
+      allow delete: if esAdmin();
     }
 
     // Datos de cada persona (D2): solo su dueño y el admin global.
@@ -34,9 +53,11 @@ service cloud.firestore {
       allow delete: if esAdmin();
     }
 
-    // Marca de la cuenta admin: nadie la lee ni la escribe desde la app.
+    // Marca de la cuenta admin: cada cuenta solo puede leer la suya, para que la app sepa si es la admin (H7.1).
+    // Nadie la escribe desde la app: se crea en la consola de Firebase.
     match /admins/{uid} {
-      allow read, write: if false;
+      allow read: if haySesion() && request.auth.uid == uid;
+      allow write: if false;
     }
   }
 }

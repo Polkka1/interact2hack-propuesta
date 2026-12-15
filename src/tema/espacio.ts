@@ -51,6 +51,8 @@ export const medidas = {
   inicialesAvatar: { 44: 20, 56: 24, 96: 40 },
   logo: { minimo: 96, splash: 200, acceso: 160 },
   icono: { chico: 20, grande: 24 },
+  /** Alto mínimo del CampoTexto `parrafo` de los formularios del admin; crece con el texto. */
+  campoParrafo: 96,
   columnaHora: 64,
   columnaNumero: 48,
   bloqueCarga: 12,

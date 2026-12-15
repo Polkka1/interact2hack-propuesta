@@ -24,8 +24,8 @@ Salen del nivel 1 del MVP ([PRD §6](../prd/interact2hack.md#6-alcance-del-mvp))
 | [ET Transversal](ET-transversal.md) | HT.1 Seguir usando la app sin conexión | 1 | S8 | ★ | [HT.1](../specs/HT.1-sin-conexion.md) | Hecha |
 | | HT.2 Ver los avisos de la organización | 2 | S2 | — | — | Pendiente (A4) |
 | | HT.3 Ubicar los lugares en el mapa | 2 | E3, S16 | ★ | [HT.3](../specs/HT.3-mapa.md) | Hecha |
-| [E7 Contenido del admin](E7-admin.md) | H7.1 Editar la agenda | 1 | D3, D13, S17 | ★ | [H7.1](../specs/H7.1-editar-agenda.md) | Pendiente |
-| | H7.2 Editar los retos y su imagen | 1 (imagen: 2) | D3, D6, S17, S18 | ★ | [H7.2](../specs/H7.2-editar-retos.md) | Pendiente |
+| [E7 Contenido del admin](E7-admin.md) | H7.1 Editar la agenda | 1 | D3, D13, S17 | ★ | [H7.1](../specs/H7.1-editar-agenda.md) | Código listo (falta la prueba en Expo Go) |
+| | H7.2 Editar los retos y su imagen | 1 (imagen: 2) | D3, D6, S17, S18 | ★ | [H7.2](../specs/H7.2-editar-retos.md) | Código listo (falta la prueba en Expo Go) |
 
 **Por qué H1.4 entra al prototipo aunque es nivel 2:** vive en la misma pantalla de acceso que H1.2 y H1.3, no agrega secciones y permite recorrer la app sin crear una cuenta.
 

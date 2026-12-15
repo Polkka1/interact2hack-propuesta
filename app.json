@@ -28,6 +28,14 @@
           "image": "./assets/marca/icono-i2h.png",
           "imageWidth": 96
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Interact2Hack usa tus fotos solo para poner la imagen de un reto.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
       ]
     ],
     "experiments": {

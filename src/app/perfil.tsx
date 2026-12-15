@@ -7,6 +7,7 @@ import { Avatar } from '@/componentes/Avatar';
 import { Boton } from '@/componentes/Boton';
 import { EncabezadoPantalla } from '@/componentes/EncabezadoPantalla';
 import { EstadoPantalla } from '@/componentes/EstadoPantalla';
+import { Etiqueta } from '@/componentes/Etiqueta';
 import { Pantalla } from '@/componentes/Pantalla';
 import { Texto } from '@/componentes/Texto';
 import { usePerfilPropio } from '@/hooks/usePerfilPropio';
@@ -19,7 +20,7 @@ import { espacio, medidas, voz } from '@/tema';
  * sesión. La foto («Cambiar foto») llega con H6.2. No existe forma de ver el perfil de otra persona.
  */
 export default function Perfil() {
-  const { esInvitado } = useSesion();
+  const { esInvitado, esAdmin } = useSesion();
   const { estado, perfil, iniciales, reintentar, guardado } = usePerfilPropio();
   const [saliendo, setSaliendo] = useState(false);
   const volver = () => (router.canGoBack() ? router.back() : router.replace('/agenda'));
@@ -68,6 +69,8 @@ export default function Perfil() {
         <Texto estilo="nota" color="textoSuave">
           {perfil.correo}
         </Texto>
+        {/* H7.1 CA1: la cuenta admin global (PRD S17) lo ve en su perfil. */}
+        {esAdmin ? <Etiqueta texto={voz.admin.cuenta} /> : null}
         <View style={{ marginTop: espacio.xl }}>{botonSalir}</View>
       </View>
     );

@@ -34,6 +34,9 @@ export default function Raiz() {
             <Stack.Screen name="acceso" />
             <Stack.Screen name="(pestanas)" />
             <Stack.Screen name="perfil" options={{ animation: 'slide_from_right' }} />
+            {/* Formularios de la cuenta admin (H7.1, H7.2): sin barra de pestañas. */}
+            <Stack.Screen name="editar/actividad" options={{ animation: 'slide_from_right' }} />
+            <Stack.Screen name="editar/reto" options={{ animation: 'slide_from_right' }} />
           </Stack>
         </ProveedorSesion>
       ) : (

@@ -20,3 +20,11 @@ export function mensajeDeError(codigo: string | undefined): string {
       return voz.errores.general;
   }
 }
+
+/**
+ * Error al guardar o borrar contenido desde los formularios del admin (H7.1, H7.2). `permission-denied`: Firestore
+ * rechazó la escritura porque la cuenta no es la admin global.
+ */
+export function mensajeDeEdicion(codigo: string | undefined): string {
+  return codigo === 'permission-denied' ? voz.admin.sinPermiso : mensajeDeError(codigo);
+}

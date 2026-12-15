@@ -1,6 +1,7 @@
 import { collection, getDocs } from 'firebase/firestore';
 import { useCallback, useEffect, useState } from 'react';
 
+import { escucharCambios } from '@/servicios/cambios';
 import { obtenerDb } from '@/servicios/firebase';
 import { claveColeccion, guardar, leerGuardado } from '@/servicios/guardado';
 import { useConexion } from './useConexion';
@@ -76,6 +77,9 @@ export function useColeccion<T>(nombre: string) {
       vigente = false;
     };
   }, [nombre, conectado, intento]);
+
+  // H7.1, H7.2: cuando la cuenta admin guarda o borra en esta colección, se vuelve a leer.
+  useEffect(() => escucharCambios((cambio) => cambio.coleccion === nombre && setIntento((n) => n + 1)), [nombre]);
 
   const reintentar = useCallback(() => setIntento((n) => n + 1), []);
   return { estado, datos, reintentar, guardado };
