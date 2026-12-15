@@ -14,7 +14,7 @@ Salen del nivel 1 del MVP ([PRD §6](../prd/interact2hack.md#6-alcance-del-mvp))
 | | H1.4 Continuar como invitado | 2 | S1 | ★ | [H1.4](../specs/H1.4-invitado.md) | Hecha |
 | [E2 Navegación](E2-navegacion.md) | H2.1 Moverme entre las secciones | 1 | PRD §4, S11 | ★ | [H2.1](../specs/H2.1-navegacion.md) | Hecha |
 | [E3 Agenda](E3-agenda.md) | H3.1 Ver qué pasa ahora y qué sigue | 1 | D13, E1 | ★ | [H3.1](../specs/H3.1-agenda.md) | Hecha |
-| | H3.2 Ver el lugar de una actividad en el mapa | 2 | E2 | — | — | Pendiente (falta el plano, A6) |
+| | H3.2 Ver el lugar de una actividad en el mapa | 2 | E2 | — | — | Pendiente (el plano ya está; falta que la organización diga qué lugares usa la agenda, A6) |
 | [E4 Retos](E4-retos.md) | H4.1 Ver la lista de retos | 1 | D6, S5 | ★ | [H4.1](../specs/H4.1-lista-retos.md) | Hecha |
 | | H4.2 Ver el detalle de un reto | 1 | D7 | ★ | [H4.2](../specs/H4.2-detalle-reto.md) | Hecha |
 | [E5 Auspiciantes y mentores](E5-aliados.md) | H5.1 Ver la página de un auspiciante | 1 | D8, D9 | — | — | Pendiente (sin contenido, A10) |
@@ -29,6 +29,6 @@ Salen del nivel 1 del MVP ([PRD §6](../prd/interact2hack.md#6-alcance-del-mvp))
 
 **Por qué H1.4 entra al prototipo aunque es nivel 2:** vive en la misma pantalla de acceso que H1.2 y H1.3, no agrega secciones y permite recorrer la app sin crear una cuenta.
 
-**Por qué H5.1 y H5.2 no entran aunque son nivel 1:** el cliente todavía no entregó auspiciantes ni mentores (A10). La pestaña «Aliados» aparece con su pantalla de espera (H2.1) y las historias se construyen para el 15 de diciembre.
+**Por qué H5.1 y H5.2 no entran aunque son nivel 1:** el cliente todavía no entregó auspiciantes ni mentores (A10). La pestaña «Aliados» aparece con su pantalla de espera (H2.1). Para la entrega final del 15 de diciembre el contenido todavía no llegó, así que siguen pendientes; cuando llegue, la cuenta admin lo podrá editar como la agenda y los retos (S17).
 
 **Por qué entra E7:** D3 dice que el admin global actualiza el contenido, pero hasta ahora solo podía hacerlo con el script `npm run datos`. Con E7 lo hace desde la app (S17), y cada reto admite una imagen opcional (S18).

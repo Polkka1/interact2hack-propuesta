@@ -34,12 +34,13 @@ src/
     index.tsx             Splash
     acceso.tsx            Entrar, crear cuenta, continuar como invitado
     perfil.tsx            Perfil (se abre desde el avatar)
+    editar/               Formularios de la cuenta admin: actividad y reto (H7.1, H7.2)
     (pestanas)/           Las 5 pestañas con BarraNavegacion: agenda, retos, mapa, aliados, avisos
   tema/                   ÚNICO lugar con valores: colores, espacio, radio, grosor, sombra, texto, fuentes, toque y voz (textos)
   componentes/            Componentes de DESIGN.md §3 (Boton, CampoTexto, TarjetaActividad…)
   logica/                 Funciones puras con tests (validaciones, agenda, iniciales)
-  servicios/              Firebase: inicialización, sesión, lectura de colecciones
-  hooks/                  useSesion, useColeccion, useConexion
+  servicios/              Firebase: inicialización, sesión, escritura del admin (contenido.ts), avisos de cambio e imagen de los retos
+  hooks/                  useSesion (con esAdmin), useColeccion, useDocumento, useConexion
 assets/                   Fuentes y archivos de marca (copias sin modificar de docs/diseno/)
 datos-prueba/             JSON de ejemplo para Firestore, todos con esPrueba: true
 scripts/                  revisar-tokens.mjs (npm run revisar; el hook design-guard usa sus reglas) y cargar-datos-prueba.mjs
@@ -59,7 +60,8 @@ Importa con el alias `@/` (apunta a `src/`): `import { colores } from '@/tema'`.
 7. Cada sección que lee datos muestra los cuatro estados de `EstadoPantalla`: cargando, vacío, error y sin conexión. Sin conexión, si hay datos guardados se muestran con `AvisoConexion` arriba; `EstadoPantalla` `sinConexion` solo cuando no hay nada guardado (PRD S8).
 8. **Logo y Nooby:** el logo se usa sin modificar desde `assets/marca/`. Nooby pixel (`assets/nooby-pixel/`) va en su `CajaNooby` en el splash, el acceso y los estados. Fuera de la caja también decora, siempre que no tape información, no reciba toques y el lector de pantalla no lo anuncie (DESIGN.md §5).
 9. **Datos de prueba** marcados con `esPrueba: true` y la etiqueta «DATOS DE PRUEBA» en pantalla.
-10. **Privacidad (PRD D2, D4):** el documento `usuarios/{uid}` guarda solo nombre, apellido, correo y celular. La contraseña la maneja Firebase Authentication y nunca se guarda en Firestore.
+10. **Cuenta admin (PRD D3, S17):** la app la reconoce por `admins/{uid}`, que solo se crea en la consola de Firebase. Las acciones de editar se muestran solo con `esAdmin` de `useSesion`, y `firestore.rules` rechaza cualquier escritura de contenido de otra cuenta: las dos cosas, nunca solo la de la pantalla. Antes de escribir, revisa la conexión (Firestore deja la escritura en cola y la promesa no termina).
+11. **Privacidad (PRD D2, D4):** el documento `usuarios/{uid}` guarda solo nombre, apellido, correo y celular. La contraseña la maneja Firebase Authentication y nunca se guarda en Firestore.
 
 ## Secretos
 

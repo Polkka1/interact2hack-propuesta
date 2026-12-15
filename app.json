@@ -2,7 +2,7 @@
   "expo": {
     "name": "Interact2Hack",
     "slug": "interact2hack",
-    "version": "0.3.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/marca/icono-i2h.png",
     "scheme": "interact2hack",

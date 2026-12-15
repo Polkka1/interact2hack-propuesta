@@ -94,6 +94,8 @@ Tres niveles. El primero es lo que el cliente pidió de forma explícita en la s
 
 **Prototipo del Avance 3.** De las seis partes del nivel 1, el prototipo construye completas el splash, el registro y el inicio de sesión, la agenda y los retos (con datos de prueba, S15), y el perfil sin foto. El mapa muestra el plano del Campus Cumbayá con 12 lugares (S16). Auspiciantes y mentores y anuncios ya aparecen en la navegación con una pantalla de espera que muestra a Nooby. El modo invitado (nivel 2) entra porque vive en la misma pantalla de acceso y no agrega secciones.
 
+**Entrega final (15 de diciembre).** Se suma que el admin global edite la agenda y los retos desde la app, con una imagen opcional por reto (S17, S18). Auspiciantes y mentores siguen en espera del contenido (A10), y Anuncios, de que se confirme qué son (A4).
+
 ## 7. Requisitos no funcionales
 
 - **Plataformas:** teléfonos Android e iOS (supuesto S6).
