@@ -94,10 +94,25 @@ export const voz = {
       titulo: 'Muy pronto',
       mensaje: 'Pronto vas a conocer a los auspiciantes y a los mentores del evento.',
     },
-    avisos: {
-      titulo: 'Sin avisos',
-      mensaje: 'Todavía no hay avisos. Nooby te cuenta cuando haya novedades.',
+  },
+  /** Avisos (HT.4, PRD S19): aviso de prueba local con notificación del teléfono. */
+  avisos: {
+    vacioTitulo: 'Sin avisos',
+    vacioMensaje: 'Todavía no hay avisos. Nooby te cuenta cuando haya novedades.',
+    enviarPrueba: 'Enviar aviso de prueba',
+    prueba: {
+      titulo: 'Aviso de prueba',
+      mensaje: 'Así te llega un aviso de la organización durante el evento.',
     },
+    nuevo: '● Nuevo',
+    leido: 'Leído',
+    /** Lectura accesible de TarjetaAnuncio. */
+    etiquetaNuevo: 'Aviso, {titulo}, {hora}, nuevo',
+    etiquetaLeido: 'Aviso, {titulo}, {hora}, leído',
+    marcarLeido: 'Toca para marcarlo como leído',
+    sinPermiso: '✕ El teléfono no dejó mostrar la notificación. Activa las notificaciones de Expo Go en Ajustes y vuelve a intentar.',
+    /** Canal de notificaciones de Android, visible en los ajustes del teléfono. */
+    canal: 'Avisos',
   },
   perfil: {
     invitadoTitulo: 'Sin perfil',
