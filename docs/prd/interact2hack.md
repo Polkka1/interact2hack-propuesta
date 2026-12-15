@@ -1,6 +1,6 @@
 # PRD · App Interact2Hack
 
-- **Versión:** 1.3 · 11 de diciembre de 2026 (los cambios frente a la 1.0 están en la [§10](#10-tabla-de-cambios))
+- **Versión:** 1.4 · 15 de diciembre de 2026 (los cambios frente a la 1.0 están en la [§10](#10-tabla-de-cambios))
 - **Equipo:** Nikolai Enríquez
 - **Fuente:** [respuestas del cliente](../cliente/respuestas.md). Cada decisión cita la pregunta de la que sale (P1, P2…).
 - **Otras fuentes:**
@@ -33,7 +33,7 @@ El cliente no respondió preguntas sobre el evento en sí. Los datos de esta tab
 | --- | --- | --- |
 | Invitado | Entra sin cuenta y ve todas las secciones de contenido (agenda, retos, mapa, auspiciantes y mentores, anuncios). En lugar del perfil ve una invitación a crear su cuenta | S1 (decisión del equipo), propuesta de A12 |
 | Usuario registrado | Cualquier persona: se registra sola, inicia sesión y consulta agenda, retos, mapa, auspiciantes y mentores y anuncios. Ve y edita solo su propio perfil | P6, P8, P22, P23 |
-| Admin global | Una sola cuenta. Es la única que actualiza el contenido del evento y la única que puede ver el perfil de otra persona | P8, P23 |
+| Admin global | Una sola cuenta. Es la única que actualiza el contenido del evento y la única que puede ver el perfil de otra persona. Entra como cualquier usuario y, en la misma app, crea, edita y borra las actividades de la agenda y los retos (S17) | P8, P23 |
 
 - No hay rol de staff ni de organizador: las personas del staff, si usan la app, la usan como cualquier usuario registrado (P8).
 - Mentores y auspiciantes no son roles: aparecen en la app como contenido, cada uno con su ficha (P17).
@@ -46,8 +46,8 @@ Las 8 secciones se pueden alcanzar desde la app: dos son la entrada y seis está
 | --- | --- | --- | --- | --- |
 | Splash con Nooby | Al abrir la app | Abre la app con la identidad del evento | Nooby y el logo de Interact2Hack | Fijo (material del cliente, P1, P4) |
 | Registro e inicio de sesión | Después del splash si no hay sesión; desde «Entrar» en el encabezado si se usa como invitado | Crea una cuenta, entra a una existente o continúa como invitado (S1) | Registro: nombre, apellido, correo, celular y contraseña (D2), con las reglas S12 a S14. Inicio de sesión: correo y contraseña | La propia persona (P6, P7) |
-| Agenda | Pestaña «Agenda», la primera que se ve al entrar | Dice qué actividad hay ahora y cuáles siguen | Actividades de cada día con hora de inicio y fin, título, lugar y descripción | Admin global, con la agenda que entrega el cliente (P8, P9) |
-| Retos | Pestaña «Retos» | Presenta los retos del evento | Para cada reto: número, nombre, categoría y descripción (S5). Al tocarlo, su detalle | Admin global, antes del evento (P8, P12) |
+| Agenda | Pestaña «Agenda», la primera que se ve al entrar | Dice qué actividad hay ahora y cuáles siguen | Actividades de cada día con hora de inicio y fin, título, lugar y descripción | Admin global desde la app (S17), con la agenda que entrega el cliente (P8, P9) |
+| Retos | Pestaña «Retos» | Presenta los retos del evento | Para cada reto: número, nombre, categoría, descripción (S5) y una imagen opcional (S18). Al tocarlo, su detalle | Admin global desde la app (S17), antes del evento (P8, P12) |
 | Mapa | Pestaña «Mapa» | Ayuda a ubicar los lugares del evento | Plano 2D del lugar con puntos numerados y una leyenda | Fijo en la app mientras la organización no entregue el plano (S16, A6) |
 | Auspiciantes y mentores | Pestaña «Aliados» (S11) | Muestra quién apoya el evento y quién mentorea | Lista de auspiciantes con página propia (logo, descripción e información) y lista de mentores con perfil propio | Admin global (P8, P17) |
 | Anuncios | Pestaña «Avisos» (S11) | Comunica avisos durante el evento | Lista de avisos con título, texto y hora de publicación, el más reciente primero (S2) | Admin global (P8) |
@@ -88,8 +88,8 @@ Tres niveles. El primero es lo que el cliente pidió de forma explícita en la s
 
 | Nivel | Qué incluye | Fuente |
 | --- | --- | --- |
-| **1. Lo que pidió el cliente** | Splash con Nooby y el logo (D11) · Registro e inicio de sesión con los datos de D2 (D1, D2) · Agenda con el contenido que entrega el cliente, en la forma de E1 (D13) · Retos solo informativos (D6, D7) · Auspiciantes con página propia y mentores con perfil propio (D8, D9) · Perfil propio con nombre y correo, visible solo para su dueño (D4, D5) | P1, P4, P6, P7, P9, P12–P14, P17, P22, P23 |
-| **2. Puede esperar** | Mapa 2D enlazado desde la agenda (E2, E3: forma a elección del equipo; plano del equipo mientras llega el de la organización, S16 y A6) · Anuncios como avisos de la organización (S2: falta confirmar qué son, A4) · Subir la foto de perfil (D5, S3: mientras tanto el perfil muestra las iniciales) · Modo invitado (S1) · Nooby en 8 bit (D12) · Datos del wifi del campus (A3) | P2, P3, P11, P15, P16, P22 |
+| **1. Lo que pidió el cliente** | Splash con Nooby y el logo (D11) · Registro e inicio de sesión con los datos de D2 (D1, D2) · Agenda con el contenido que entrega el cliente, en la forma de E1 (D13) · Retos solo informativos (D6, D7) · Auspiciantes con página propia y mentores con perfil propio (D8, D9) · Perfil propio con nombre y correo, visible solo para su dueño (D4, D5) · El admin global actualiza la agenda y los retos desde la app (D3, D13, S17) | P1, P4, P6, P7, P9, P12–P14, P17, P22, P23 |
+| **2. Puede esperar** | Mapa 2D enlazado desde la agenda (E2, E3: forma a elección del equipo; plano del equipo mientras llega el de la organización, S16 y A6) · Anuncios como avisos de la organización (S2: falta confirmar qué son, A4) · Subir la foto de perfil (D5, S3: mientras tanto el perfil muestra las iniciales) · Modo invitado (S1) · Nooby en 8 bit (D12) · Datos del wifi del campus (A3) · Imagen opcional en cada reto (S18) | P2, P3, P11, P15, P16, P22 |
 | **3. Queda fuera** | Publicidad (D10) · Roles de staff (D3) · Inscripción o entrega de retos (D7) · Beneficios para participantes (D9) · Lista pública de participantes (D4) · Mapa 3D y realidad aumentada (E3) · Actividades virtuales (P14) | P8, P13, P14, P18, P19–P21, P23 |
 
 **Prototipo del Avance 3.** De las seis partes del nivel 1, el prototipo construye completas el splash, el registro y el inicio de sesión, la agenda y los retos (con datos de prueba, S15), y el perfil sin foto. El mapa muestra el plano del Campus Cumbayá con 12 lugares (S16). Auspiciantes y mentores y anuncios ya aparecen en la navegación con una pantalla de espera que muestra a Nooby. El modo invitado (nivel 2) entra porque vive en la misma pantalla de acceso y no agrega secciones.
@@ -135,6 +135,8 @@ El cliente no dio métricas. Estas son **propuestas del equipo** (supuesto S9) y
 | S14 | Un correo solo puede tener una cuenta. Nombre y apellido son obligatorios y el correo debe tener formato válido | A5 |
 | S15 | Mientras el cliente no entregue la agenda y los retos, la app usa datos de ejemplo, marcados como datos de prueba. Para la demostración se puede fijar una hora que simula estar durante el evento, para que se vea la actividad «AHORA» | A10 |
 | S16 | Decisión del equipo: el mapa es un plano pixel del Campus Cumbayá de la USFQ, dibujado a partir de OpenStreetMap (con su crédito en pantalla), con 12 lugares numerados elegidos por el equipo. El plano y los lugares van dentro de la app, no en Firestore, porque las posiciones dependen del dibujo | A2, A6 |
+| S17 | Decisión del equipo: el admin global edita el contenido desde la misma app, sin un panel aparte. La app lo reconoce porque existe `admins/{uid}` con su uid (se crea solo en la consola de Firebase). Con esa cuenta, la Agenda y los Retos muestran botones para crear, editar y borrar; el usuario registrado y el invitado no los ven, y las reglas de Firestore rechazan sus escrituras. Los avisos, auspiciantes y mentores se editarán igual cuando se construyan | A13 |
+| S18 | Decisión del equipo: cada reto puede tener una imagen opcional, que el admin elige de la galería de su teléfono y se ve en el detalle del reto. Se reduce a 800 px de ancho en JPEG y se guarda dentro del mismo documento del reto en Firestore, para no depender de Firebase Storage (pide el plan de pago Blaze). Sin imagen, el reto se ve como antes | A10 |
 
 **Puntos abiertos.** Cada uno tiene a quién preguntarle y lo que el equipo hace mientras no hay respuesta.
 
@@ -152,6 +154,7 @@ El cliente no dio métricas. Estas son **propuestas del equipo** (supuesto S9) y
 | A10 | ¿Cuándo y en qué formato llegan la agenda, los retos, los auspiciantes y los mentores? ¿Los mentores tienen foto? | Organización | Datos de prueba (S15). Proponer una hoja de cálculo (actividades: día, inicio, fin, título, lugar, descripción; retos: nombre, categoría, descripción) antes del 31 de enero de 2027. Mentores con iniciales hasta tener foto | P9, P17 |
 | A11 | ¿Cuándo llegan los PNG oficiales de Nooby? | Cliente (equipo de diseño) | Se usan dos capas exportadas sin cambios de `ARTE MADRE.psd`; el docente ya los pidió al equipo de diseño | P1 |
 | A12 | En modo invitado, ¿qué secciones o acciones quedan solo para cuentas registradas? | Equipo y cliente | El invitado ve todo el contenido; solo el perfil le pide crear una cuenta (S1) | S1 |
+| A13 | ¿Quién de la organización maneja la cuenta admin global y quiere editar el contenido desde el teléfono durante el evento? | Organización | La cuenta admin edita la agenda y los retos desde la app (S17). Mientras no se defina la persona, la cuenta la crea el equipo y se entrega a la organización | P8 |
 
 ## 10. Tabla de cambios
 
@@ -168,3 +171,5 @@ El cliente no dio métricas. Estas son **propuestas del equipo** (supuesto S9) y
 | 1.2 | §2, §7, S8 y A3: sin internet, la app muestra lo último que cargó con el aviso «! Sin conexión · datos de las 14:05» y «Reintentar». La pantalla «Estás sin conexión» queda solo para una sección que nunca cargó | Feedback del Avance 2: si el wifi del campus es débil, reemplazar todo por «Estás sin conexión» deja la app sin uso |
 | 1.2 | A3: pregunta más precisa (confiabilidad en las salas con todos conectados, zonas sin datos móviles) y prioridad antes del 15 de diciembre | Feedback del Avance 2: confirmar A3 con la organización |
 | 1.3 | §4, §6, S16 y A6: el mapa muestra un plano pixel del Campus Cumbayá con 12 lugares elegidos por el equipo, fijos en la app | El prototipo necesita el mapa (HT.3) y la organización todavía no entrega el plano |
+| 1.4 | §3, §4, §6, S17 y A13: el admin global crea, edita y borra actividades y retos desde la misma app; el usuario y el invitado siguen igual | D3 dice que el admin actualiza el contenido, pero hasta ahora solo podía hacerlo con el script `npm run datos` |
+| 1.4 | §4, §6 y S18: imagen opcional en cada reto, guardada dentro del documento del reto | Pedido del equipo para la presentación final; Firebase Storage pide el plan Blaze |

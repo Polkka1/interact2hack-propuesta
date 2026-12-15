@@ -94,7 +94,7 @@ Dos familias, las dos con licencia SIL OFL (archivos en `docs/diseno/fuentes/`; 
 
 ### 2.6 Medidas de componentes
 
-`medidas` reúne los tamaños fijos que nombran los componentes de la §3, para que ninguna pantalla los escriba a mano: `cajaNooby` 168 (splash) y 96 (estados), `noobyPixel` 160 (splash, ×2) y 80 (estados, ×1), `noobyCartel` 48 × 32 (×2, sobre un número) y 24 × 16 (×1, en la pestaña activa) con `solape` 4, `noobyCamina` 32, `avatar` 44, 56 y 96 (iniciales a 20, 24 y 40), `logo` 96 mínimo, 200 en el splash y 160 en el acceso, `icono` 20 y 24, `columnaHora` 64, `columnaNumero` 48, `bloqueCarga` 12, `puntoMapa` 28, `escena` 168 (splash), 96 (acceso) y 168 (fondo), y `opacidadEscenaFondo` 0,4. Se exporta junto con los demás tokens.
+`medidas` reúne los tamaños fijos que nombran los componentes de la §3, para que ninguna pantalla los escriba a mano: `cajaNooby` 168 (splash) y 96 (estados), `noobyPixel` 160 (splash, ×2) y 80 (estados, ×1), `noobyCartel` 48 × 32 (×2, sobre un número) y 24 × 16 (×1, en la pestaña activa) con `solape` 4, `noobyCamina` 32, `avatar` 44, 56 y 96 (iniciales a 20, 24 y 40), `logo` 96 mínimo, 200 en el splash y 160 en el acceso, `icono` 20 y 24, `campoParrafo` 96, `columnaHora` 64, `columnaNumero` 48, `bloqueCarga` 12, `puntoMapa` 28, `escena` 168 (splash), 96 (acceso) y 168 (fondo), y `opacidadEscenaFondo` 0,4. Se exporta junto con los demás tokens.
 
 ## 3. Componentes
 
@@ -109,7 +109,8 @@ Todos viven en `src/componentes/`, con props en español y estilos que usan solo
 - Texto en `texto.etiqueta` a 20, mayúsculas. Alto 48. `accessibilityRole="button"` y `accessibilityState={{ disabled, busy: cargando }}`.
 
 ### `CampoTexto`
-- Props: `etiqueta`, `valor`, `alCambiar`, `tipo` (`'texto' | 'correo' | 'telefono' | 'contrasena'`), `error?`, `ayuda?`.
+- Props: `etiqueta`, `valor`, `alCambiar`, `tipo` (`'texto' | 'correo' | 'telefono' | 'contrasena' | 'hora' | 'numero' | 'parrafo'`), `error?`, `ayuda?`.
+- `hora` y `numero` abren el teclado numérico (`hora` con «:»). `parrafo` es de varias líneas (al menos 96 de alto, crece con el texto) y escribe en mayúscula al inicio de cada frase. Los tres los usan solo los formularios del admin (PRD S17).
 - Etiqueta arriba en Sora 14/600. Campo de 48 de alto, fondo `superficie`, borde 2 `bordeControl`. Con foco: borde `primario` y `sombra.dura`.
 - Con error: borde `error` y mensaje debajo en `error` que empieza con «✕». `accessibilityLabel` = etiqueta; el error se anuncia como `accessibilityHint`.
 - Validaciones del registro (PRD D2, S12 a S14), con el mensaje que se muestra:
@@ -138,6 +139,7 @@ Todos viven en `src/componentes/`, con props en español y estilos que usan solo
 - Hora de inicio en `texto.hora` a la izquierda (64 de ancho), con la hora de fin debajo. Título en `texto.subtitulo` y el lugar como enlace `primario` con ícono de mapa: «Teatro · ver en el mapa» (PRD E2).
 - `ahora`: borde y `sombra.dura` en `acento`, hora en `acento` sostenida por `NoobyCartel` (§5) y la `Etiqueta` «● AHORA» (PRD E1). `pasada`: todo en `textoSuave` y «✓ Terminó».
 - Lectura accesible: «10:00 a 13:00, Mentorías por reto, en curso, Salas por reto».
+- `alEditar?` (solo la cuenta admin, PRD S17): la tarjeta se abre aunque no tenga descripción y, abierta, muestra el `Boton` texto «Editar» debajo de la descripción.
 
 ### `TarjetaReto`
 - Props: `numero`, `nombre`, `categoria`, `descripcion`, `alPresionar`.
@@ -153,6 +155,19 @@ Todos viven en `src/componentes/`, con props en español y estilos que usan solo
 - Props: `tipo` (`'auspiciante' | 'mentor'`), `nombre`, `detalle`, `logo?` o `iniciales?`, `alPresionar`.
 - Auspiciante: el logo sobre una placa blanca de 88 × 56 (los logos de las empresas suelen ser oscuros) y «Ver página». Mentor: `Avatar` de 56 con iniciales (o foto, pendiente A10) y la especialidad.
 - Abre la página del auspiciante o el perfil del mentor (PRD D8). Sin beneficios ni cupones (D9).
+
+### `ImagenReto`
+- Props: `imagen` (`{ uri, ancho, alto }`), `etiqueta`.
+- La imagen opcional de un reto (PRD S18) a todo el ancho, con la proporción de la imagen limitada entre 3:4 y 2:1 y `contentFit="cover"`. Borde 2 `borde`, sin radio. No se recolorea ni se le pone filtro. Se anuncia como imagen: «Imagen del reto 02, Datos e IA aplicada».
+- Va en el detalle del reto, arriba del número. La `TarjetaReto` de la lista no muestra imagen.
+
+### `SelectorImagen`
+- Props: `imagen` (o `null`), `etiquetaImagen` (lo que lee el lector de pantalla), `alElegir`, `alQuitar`, `cargando?` (mientras se abre y reduce la imagen).
+- Etiqueta «Imagen (opcional)» como la de `CampoTexto`. Con imagen: la `ImagenReto`. Sin imagen: un recuadro `superficie` de proporción 16:9 con borde 2 `bordeControl` y «Sin imagen» en `texto.nota` `textoSuave`. Debajo, la ayuda, el `Boton` secundario «Elegir imagen» (o «Cambiar imagen») y, si hay imagen, el `Boton` texto «Quitar imagen».
+
+### `MensajeError`
+- Props: `texto`.
+- Error de un formulario que no es de un campo (al entrar, al guardar o al borrar): caja `errorFondo` con borde 2 `error`, relleno `m` y el texto «✕ …» en `texto.nota` color `error`. `accessibilityRole="alert"`.
 
 ### `Etiqueta`
 - Props: `texto`, `variante` (`'neutra' | 'categoria' | 'ahora' | 'nuevo'`).
@@ -213,7 +228,11 @@ Las mismas 8 secciones del PRD §4, con los mismos campos. La columna «Nivel» 
 | Auspiciantes y mentores | Pestaña «Aliados» | 1 | `EncabezadoPantalla` · sección Auspiciantes y sección Mentores con `TarjetaAliado` · página del auspiciante y perfil del mentor (D8, D9) · `BarraNavegacion` |
 | Perfil | Avatar del encabezado | 1 (foto: 2) | `EncabezadoPantalla` con volver · `Avatar` de 96 (iniciales; con foto cuando exista) · nombre y correo (D5) · `Boton` secundario «Cambiar foto» (nivel 2) · `Boton` texto «Cerrar sesión», que también aparece en el error de carga del perfil y sin conexión (si el perfil nunca cargó), para que nadie quede atrapado en su sesión. Solo la propia persona (D4). En modo invitado: `EstadoPantalla` vacío con Nooby `saluda`, «Crea tu cuenta para ver tu perfil…» y `Boton` primario «Crear cuenta» |
 | Mapa | Pestaña «Mapa» | 2 | `EncabezadoPantalla` · `PlanoMapa` con 12 `PuntoMapa` (S16) · línea con el lugar seleccionado · `LeyendaMapa` debajo · crédito de OpenStreetMap; si viene de la agenda, el punto llega seleccionado (E2, E3) · `BarraNavegacion`. No lee datos, así que no tiene estados de carga |
+| Editar actividad (solo admin) | «+ Nueva actividad» o «Editar» en la Agenda | 1 | `EncabezadoPantalla` «Nueva actividad» o «Editar actividad» con volver y sin avatar · `SelectorDia` · `CampoTexto` hora de inicio y de fin (`hora`), título, lugar y descripción (`parrafo`) · `MensajeError` · `Boton` primario «Guardar actividad» · `Boton` texto «Borrar actividad» al editar, con una alerta del sistema que confirma (PRD S17) |
+| Editar reto (solo admin) | «+ Nuevo reto» en Retos o «Editar reto» en el detalle | 1 (imagen: 2) | `EncabezadoPantalla` «Nuevo reto» o «Editar reto 02» con volver · `CampoTexto` número (`numero`), nombre, categoría y descripción (`parrafo`) · `SelectorImagen` (PRD S18) · `MensajeError` · `Boton` primario «Guardar reto» |
 | Anuncios | Pestaña «Avisos» | 2 | `EncabezadoPantalla` · lista de `TarjetaAnuncio` (título, texto, hora), el más reciente primero · vacío con `EstadoPantalla` (S2) · `BarraNavegacion` |
+
+**Cuenta admin (PRD S17).** Con la cuenta admin, la Agenda muestra un `Boton` secundario «+ Nueva actividad» sobre el `SelectorDia` y cada `TarjetaActividad` abierta muestra «Editar»; la lista de Retos muestra «+ Nuevo reto» arriba (y en su estado vacío); el detalle del reto termina con el `Boton` secundario «Editar reto» y el `Boton` texto «Borrar reto»; y el Perfil muestra la `Etiqueta` neutra «Cuenta admin» bajo el correo. Nada de esto usa lima. El usuario registrado y el invitado ven las pantallas sin ninguno de estos botones. Si alguien abre un formulario sin ser admin, ve `EstadoPantalla` error «✕ Solo para la cuenta admin».
 
 En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Las pantallas internas (las que usan `Pantalla`: pestañas, detalle de reto y Perfil) llevan abajo la `EscenaPixel` de fondo, animada y atenuada (§3). Sin internet, cada sección muestra lo último que cargó con `AvisoConexion` arriba; si nunca cargó, se reemplaza por `EstadoPantalla` `sinConexion` (PRD S8).
 
@@ -260,6 +279,7 @@ En todas: fondo `fondo`, margen lateral 16 y área segura arriba y abajo. Las pa
 - Mapa: «Toca un punto o un lugar de la lista para ubicarlo» y, con un lugar seleccionado, «● 10 · Coliseo Alexandros». Al final, «Plano: © colaboradores de OpenStreetMap».
 - Datos de prueba: una `Etiqueta` neutra «DATOS DE PRUEBA» bajo el título de Agenda y Retos mientras el cliente no entregue el contenido (PRD S15).
 - Modo invitado: «Crea tu cuenta para ver tu perfil. Es gratis y toma un minuto».
+- Cuenta admin (PRD S17): botones «+ Nueva actividad», «+ Nuevo reto», «Editar», «Editar reto», «Guardar actividad», «Guardar reto», «Borrar actividad», «Borrar reto», «Elegir imagen», «Cambiar imagen» y «Quitar imagen». La alerta de borrar dice qué se pierde («“Cena” desaparece de la agenda para todos. No se puede deshacer.») y tiene «Cancelar» y «Borrar». Los errores de cada campo siguen la forma de `CampoTexto` («✕ Escribe la hora como 09:00.», «✕ Ya hay un reto 02. Usa otro número.»). Sin permiso: «✕ Esta cuenta no puede editar el contenido. Entra con la cuenta admin.».
 - Botones con la acción exacta: «Entrar», «Crear cuenta», «Ver en el mapa», «Reintentar». Nunca «Aceptar», «OK» ni «Enviar».
 - El guiño de juego está en lo visual y en palabras como «Continuar», nunca en chistes que retrasen la información.
 

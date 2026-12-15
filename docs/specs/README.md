@@ -15,17 +15,19 @@ Una spec por historia ★ de [docs/historias/](../historias/README.md), escrita 
 | [H6.1-perfil.md](H6.1-perfil.md) | Ver mi perfil |
 | [HT.1-sin-conexion.md](HT.1-sin-conexion.md) | Seguir usando la app sin conexión |
 | [HT.3-mapa.md](HT.3-mapa.md) | Ubicar los lugares en el mapa |
+| [H7.1-editar-agenda.md](H7.1-editar-agenda.md) | Editar la agenda (admin) |
+| [H7.2-editar-retos.md](H7.2-editar-retos.md) | Editar los retos y su imagen (admin) |
 
 ## Modelo de datos (común a todas las specs)
 
-Firestore, con las reglas de [`firestore.rules`](../../firestore.rules). Solo el admin global escribe el contenido (D3).
+Firestore, con las reglas de [`firestore.rules`](../../firestore.rules). Solo el admin global escribe el contenido (D3), desde la misma app (S17, H7.1 y H7.2) o con `npm run datos`.
 
 | Colección | Campos | Quién lee | Quién escribe |
 | --- | --- | --- | --- |
 | `actividades/{id}` | `titulo`, `lugar`, `descripcion`, `inicio` y `fin` (texto ISO con zona de Ecuador, `2027-02-19T09:00:00-05:00`), `esPrueba` | Cualquier sesión, también la de invitado | Admin global |
-| `retos/{id}` | `numero`, `nombre`, `categoria`, `descripcion`, `esPrueba` | Cualquier sesión | Admin global |
+| `retos/{id}` | `numero`, `nombre`, `categoria`, `descripcion`, `esPrueba` e `imagen` opcional (`{ uri, ancho, alto }`, JPEG en base64, S18) | Cualquier sesión | Admin global |
 | `usuarios/{uid}` | `nombre`, `apellido`, `correo`, `celular`, `creado` (D2; la contraseña no) | Su dueño y el admin global (D4) | Su dueño |
-| `admins/{uid}` | — (existe o no) | Nadie desde la app | Solo desde la consola de Firebase |
+| `admins/{uid}` | — (existe o no) | Solo su dueño, para que la app sepa si es la cuenta admin | Solo desde la consola de Firebase |
 
 El invitado entra con una sesión anónima de Firebase Authentication: puede leer el contenido, pero no tiene documento en `usuarios`.
 
